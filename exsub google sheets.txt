@@ -497,3 +497,26 @@ MaxValue → Highest allowed value
 IsActive → Setting is in force: Yes / No
 UpdatedDate → When the setting last changed
 UpdatedBy → Who changed it
+
+
+Ex-SubscriptionVerificationVideos
+SheetId : 1LGHL5-81G3FC-bICohAH67_9Jbp9DkqbUYUrrM89-kI
+SheetName : sheet1
+
+VerificationID	
+UserCode	
+VideoUrl	
+VideoFileId	
+DurationSeconds	
+ChannelsShown	
+RequiredChannels	
+Status	
+AdminRemarks	
+SubmittedAt	
+ReviewedAt	
+ReviewedBy	
+NewLimit	
+LimitBefore	
+Revoked											
+
+

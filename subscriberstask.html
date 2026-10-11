@@ -148,7 +148,6 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
 .task-card.invalid-task { border-color: #dc2626 !important; background: #fef2f2 !important; opacity: 0.55; filter: grayscale(0.3); }
 .task-card.invalid-task .task-overlay { background: rgba(254, 242, 242, 0.9); }
 
-/* Simple multi-upload zone */
 .upload-zone {
   border: 3px dashed #211F1F;
   border-radius: 20px;
@@ -212,7 +211,6 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
 .video-thumb-img { width: 100px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(33,31,31,0.15); background: #f3f4f6; flex-shrink: 0; }
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* Screenshot rules info box */
 .rules-info-box {
   background: #e0f2fe;
   border: 2px solid #0284c7;
@@ -240,7 +238,6 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
   font-weight: 800;
 }
 
-/* Detailed rules box (main page) */
 .rules-detail-box {
   background: linear-gradient(135deg, #F5F4EB 0%, #E8F0EC 100%);
   border: 2px solid #211F1F;
@@ -279,6 +276,43 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
   padding: 8px 12px; font-size: 11px; color: #92400e; font-weight: 600;
   margin-top: 10px;
 }
+
+/* Video preview meta row — keep Remove button inside */
+.ver-video-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 2px solid rgba(33,31,31,0.15);
+  border-radius: 12px;
+}
+.ver-video-meta-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.ver-video-remove {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #dc2626;
+  font-weight: 700;
+  cursor: pointer;
+  background: #fee2e2;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  padding: 4px 10px;
+  transition: 0.15s;
+  white-space: nowrap;
+}
+.ver-video-remove:hover { background: #fecaca; }
 </style>
 </head>
 <body>
@@ -334,7 +368,7 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
             </div>
             <p class="text-xs text-muted mt-3 leading-relaxed">📎 Verify your YouTube subscription list to unlock more slots.</p>
             <div id="lim-verify-wrap" class="hidden mt-3">
-                <button onclick="showLimitReachedAlert()" class="btn-teal w-full py-2.5 rounded-2xl text-sm font-semibold">🔍 Verify My Subscriptions</button>
+                <button onclick="showLimitReachedAlert()" class="btn-teal w-full py-2.5 rounded-2xl text-sm font-semibold">🎥 Upload Verification Video</button>
             </div>
         </div>
 
@@ -391,6 +425,21 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
             </div>
         </div>
 
+        <!-- VERIFICATION PENDING BANNER -->
+        <div id="verificationPendingBanner" class="hidden mb-6 rounded-3xl p-5" style="background:#fef3c7;border:2px solid #d97706;box-shadow:4px 4px 0px 0px #d97706;">
+            <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-2xl bg-amber-500/25 flex items-center justify-center text-xl flex-shrink-0">⏳</div>
+                <div class="flex-1">
+                    <h3 class="font-semibold text-amber-800 mb-1">Verification Video Under Review</h3>
+                    <p class="text-amber-800/80 text-sm leading-relaxed">
+                        Your subscription verification video is being reviewed by the admin.
+                        Your promotion is <strong>paused</strong> until it's approved. Expected review: 24–48 hours.
+                    </p>
+                    <p id="verPendingMeta" class="text-xs text-amber-700 mt-2 font-mono"></p>
+                </div>
+            </div>
+        </div>
+
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-7">
             <div>
                 <h2 class="text-2xl font-bold" id="taskSectionTitle">My Tasks</h2>
@@ -402,7 +451,6 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
             </div>
         </div>
 
-        <!-- HOW IT WORKS + DETAILED RULES -->
         <div class="card rounded-3xl p-5 mb-6">
             <h3 class="font-semibold text-sm text-purple-700 mb-3">📋 How Subscriber Tasks Work</h3>
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -412,7 +460,6 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
                 <div class="step-item"><div class="step-num">4</div><div>Click <strong class="text-[#211F1F]">📤 Submit Proof</strong> and upload all screenshots + comment</div></div>
             </div>
 
-            <!-- Detailed rules box -->
             <div class="rules-detail-box">
                 <div class="rules-detail-title">📸 Required Screenshots (4 milestones)</div>
                 <div class="rule-step">
@@ -544,7 +591,7 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
     </div>
 </div>
 
-<!-- PROOF UPLOAD MODAL (SIMPLIFIED, NO CHECKBOXES) -->
+<!-- PROOF UPLOAD MODAL -->
 <div id="proofUploadModal" class="modal-bg" onclick="if(event.target===this)closeProofUploadModal()">
     <div class="modal-box max-w-[600px]">
         <div class="flex items-center justify-between mb-4">
@@ -552,7 +599,6 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
             <button onclick="closeProofUploadModal()" class="w-9 h-9 rounded-full bg-white border border-[#211F1F]/15 flex items-center justify-center text-muted hover:text-[#211F1F] text-lg">✕</button>
         </div>
 
-        <!-- Task + video meta -->
         <div class="bg-white border border-[#211F1F]/15 rounded-2xl p-3 mb-4 text-xs space-y-1">
             <div class="flex justify-between"><span class="text-muted">Task ID:</span> <span id="pu-task-id" class="font-mono font-semibold"></span></div>
             <div class="flex justify-between"><span class="text-muted">Channel:</span> <span id="pu-channel" class="font-semibold"></span></div>
@@ -560,7 +606,6 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
             <div class="flex justify-between"><span class="text-muted">Duration:</span> <span id="pu-video-duration" class="font-semibold"></span></div>
         </div>
 
-        <!-- Screenshot guidance -->
         <div class="rules-info-box mb-4">
             <p class="rules-title">📸 Required Screenshots</p>
             <p class="rules-item"><strong>Initial</strong> — Pause at 0s, do NOT subscribe yet</p>
@@ -570,7 +615,6 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
             <p class="rules-item" style="color:#dc2626;font-weight:700;">All screenshots needed before submitting — you can upload them together</p>
         </div>
 
-        <!-- Multi-file upload zone -->
         <label for="pu-files-input" class="upload-zone block" id="pu-upload-zone">
             <div class="upload-icon">📸</div>
             <div class="upload-title">Click to select screenshots</div>
@@ -579,12 +623,9 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
         </label>
         <div id="pu-files-preview" class="file-preview-grid"></div>
 
-        <!-- Comment section -->
         <label class="block text-xs text-muted mb-1.5 font-semibold mt-4">💬 Comment you posted on the video:</label>
         <textarea id="pu-comment" rows="2" placeholder="Paste the exact comment text here…"
             class="w-full bg-white border border-[#211F1F]/15 rounded-2xl px-4 py-3 text-sm outline-none focus:border-purple-500/60 transition resize-none mb-3"></textarea>
-
-        <!-- Note: no confirmation checkboxes — member must have done all 3 steps to submit proof -->
 
         <div id="pu-result" class="hidden rounded-2xl p-3 mb-3 text-sm"></div>
         <div id="pu-progress" class="hidden mb-3">
@@ -595,6 +636,68 @@ input::placeholder, textarea::placeholder { color: #8a8f9e; }
         <div class="flex gap-3 mt-4">
             <button onclick="closeProofUploadModal()" class="btn-outline flex-1 py-3 rounded-2xl text-sm font-medium">Cancel</button>
             <button id="pu-submit" onclick="submitProofUpload()" class="btn-purple flex-1 py-3 rounded-2xl text-sm font-semibold">📤 Submit Proof</button>
+        </div>
+    </div>
+</div>
+
+<!-- SUBSCRIPTION VERIFICATION VIDEO MODAL -->
+<div id="verificationModal" class="modal-bg" onclick="if(event.target===this)closeVerificationModal()">
+    <div class="modal-box max-w-[600px]">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold">🎥 Subscription Verification Video</h2>
+            <button onclick="closeVerificationModal()" class="w-9 h-9 rounded-full bg-white border border-[#211F1F]/15 flex items-center justify-center text-muted hover:text-[#211F1F] text-lg">✕</button>
+        </div>
+
+        <div style="background:#fef3c7;border:2px solid #d97706;border-radius:14px;padding:12px 14px;margin-bottom:16px;">
+            <p style="font-size:12px;font-weight:800;color:#92400e;margin-bottom:4px;">⚠️ You've hit your subscription limit</p>
+            <p style="font-size:11px;color:#92400e;line-height:1.6;">
+                Record a <strong>single continuous video</strong> showing your YouTube subscriptions page.
+                Your promotion is <strong>paused</strong> until an admin reviews it.
+            </p>
+        </div>
+
+        <div class="rules-info-box mb-4">
+            <p class="rules-title">📋 How to record</p>
+            <p class="rules-item">Open YouTube → Subscriptions → <strong>Manage</strong> or <strong>All subscriptions</strong></p>
+            <p class="rules-item">Start screen recording, then <strong>slowly scroll</strong> through every subscribed channel</p>
+            <p class="rules-item">Each channel must be clearly visible for at least 1 second</p>
+            <p class="rules-item">Video must be <strong>one continuous take</strong> — no cuts or edits</p>
+            <p class="rules-item">Show all <strong id="ver-required-count">—</strong> required channels</p>
+            <p class="rules-item" style="color:#dc2626;font-weight:700;">Max file size: 50 MB</p>
+        </div>
+
+        <div class="bg-white border border-[#211F1F]/15 rounded-2xl p-3 mb-4 text-xs space-y-1">
+            <div class="flex justify-between"><span class="text-muted">Subscribed:</span> <span id="ver-subscribed" class="font-semibold"></span></div>
+            <div class="flex justify-between"><span class="text-muted">Current Limit:</span> <span id="ver-limit" class="font-semibold"></span></div>
+            <div class="flex justify-between"><span class="text-muted">Required in video:</span> <span id="ver-required" class="font-semibold text-purple-700"></span></div>
+        </div>
+
+        <label for="ver-video-input" class="upload-zone block" id="ver-upload-zone">
+            <div class="upload-icon">🎬</div>
+            <div class="upload-title">Click to select your video</div>
+            <div class="upload-desc">MP4 / WebM / MOV — max 50 MB</div>
+            <input type="file" id="ver-video-input" accept="video/*" onchange="onVerificationVideoSelected(event)">
+        </label>
+
+        <div id="ver-video-preview" class="hidden mt-3">
+            <video id="ver-video-player" controls style="width:100%;border-radius:14px;border:2px solid #211F1F;"></video>
+            <div class="ver-video-meta-row">
+                <span id="ver-video-meta" class="ver-video-meta-name">—</span>
+                <button onclick="removeVerificationVideo()" class="ver-video-remove">Remove</button>
+            </div>
+        </div>
+
+        <div id="ver-result" class="hidden rounded-2xl p-3 mb-3 text-sm" style="margin-top:12px;"></div>
+        <div id="ver-progress" class="hidden mb-3" style="margin-top:12px;">
+            <div class="w-full bg-white border-2 border-[#211F1F] rounded-full h-3 overflow-hidden">
+                <div id="ver-progress-bar" class="h-full bg-[#ACD1C0] transition-all" style="width:0%"></div>
+            </div>
+            <p id="ver-progress-text" class="text-xs text-muted mt-1 text-center"></p>
+        </div>
+
+        <div class="flex gap-3 mt-4">
+            <button onclick="closeVerificationModal()" class="btn-outline flex-1 py-3 rounded-2xl text-sm font-medium">Cancel</button>
+            <button id="ver-submit" onclick="submitVerificationVideo()" class="btn-purple flex-1 py-3 rounded-2xl text-sm font-semibold">📤 Submit Video</button>
         </div>
     </div>
 </div>
@@ -637,7 +740,7 @@ if (!savedUsername || !savedPassword) window.location.href = "signin.html";
 </script>
 
 <script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzx9fMRWbap0Tv3vrYtk_8q6YQUtR2_4FspAflK4f8E4RvbuJSh904D7-NPIYz7tRNu/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxcZVl0GTEOrDeOBhEdhE78s3zTvnrAx2UmdwWEauJlsQemsnF4o-F_s6hr9o2wt_QF/exec';
 const USER_CODE  = savedUserCode;
 
 const CACHE_KEY_TASKS = 'subscriber_tasks_data';
@@ -650,6 +753,8 @@ const CACHE_KEY_UNSUB_COUNT = 'subscriber_tasks_unsubCount';
 const CACHE_KEY_HAS_UNSUB = 'subscriber_tasks_hasUnsub';
 const CACHE_KEY_MEMBER = 'subscriber_tasks_member';
 const CACHE_TTL = 5 * 60 * 1000;
+
+const VERIFICATION_MAX_MB = 50;
 
 let allTasks = [];
 let member = null;
@@ -671,8 +776,11 @@ let selectedInterests = [], selectedCountries = [];
 let interestOptions = [], countryOptions = [];
 const MAX_PREF_EACH = 5;
 
-// Holds selected proof files
 let proofFiles = [];
+
+// Verification video state
+let verificationVideoFile = null;
+let verificationVideoDataUrl = '';
 
 function fmtDuration(sec) {
   sec = parseInt(sec) || 0;
@@ -680,6 +788,14 @@ function fmtDuration(sec) {
   const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
   if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   return `${m}:${String(s).padStart(2,'0')}`;
+}
+
+function truncateMiddle(str, max) {
+  if (!str) return '';
+  if (str.length <= max) return str;
+  const head = Math.ceil((max - 1) / 2);
+  const tail = Math.floor((max - 1) / 2);
+  return str.slice(0, head) + '…' + str.slice(str.length - tail);
 }
 
 /* ── Cache ── */
@@ -833,6 +949,7 @@ async function init() {
             applyServerData(priorityResult);
             saveTasksToCache({ tasks: allTasks, fullStats: stats, exchangeStats, perfStats, focusedStatus: currentStatus, hasUnsub, unsubCount: priorityResult.unsubCount || 0, member, channelNames: channelNameCache, channelHandles: channelHandleCache, channelImages: channelImageCache, channelIds: channelIdCache });
             hideLoader(); loadPreferenceOptions(); checkBlock(); checkUnsubscribed(); renderLimitCard(); renderList(); updateStatusLabel();
+            checkVerificationStatus();
             if (perfStats && perfStats.LimitReached === 'Yes') setTimeout(showLimitReachedAlert, 800);
             refreshTasksInBackground(); return;
         }
@@ -845,6 +962,7 @@ async function init() {
             if (cachedData.channelImages) channelImageCache = cachedData.channelImages;
             if (cachedData.channelIds) channelIdCache = cachedData.channelIds;
             hideLoader(); loadPreferenceOptions(); checkBlock(); checkUnsubscribed(); renderLimitCard(); renderList(); updateStatusLabel();
+            checkVerificationStatus();
             if (perfStats && perfStats.LimitReached === 'Yes') setTimeout(showLimitReachedAlert, 800);
             refreshTasksInBackground(); return;
         }
@@ -906,6 +1024,7 @@ async function fetchTasksFromServer(showLoader = true) {
         }
         applyServerData(data); saveTasksToCache(data);
         loadPreferenceOptions(); checkBlock(); checkUnsubscribed(); renderLimitCard(); renderList(); updateStatusLabel();
+        checkVerificationStatus();
         if (perfStats && perfStats.LimitReached === 'Yes') setTimeout(showLimitReachedAlert, 800);
     } catch (e) { if (showLoader) { hideLoader(); clearSkeletons(); } showToast('Could not connect.', true); }
 }
@@ -919,6 +1038,7 @@ async function refreshTasksInBackground() {
             if (hasPriority && data.tasks && data.tasks.length > 0) {
                 applyServerData(data); saveTasksToCache(data);
                 checkBlock(); checkUnsubscribed(); renderLimitCard(); renderList(); updateStatusLabel();
+                checkVerificationStatus();
                 return;
             }
             if (data.fullStats) {
@@ -937,7 +1057,7 @@ async function refreshTasks() {
     if (isLoading) return;
     isLoading = true;
     document.getElementById('taskList').innerHTML = `<div class="skeleton h-[200px]"></div><div class="skeleton h-[200px]"></div><div class="skeleton h-[200px]"></div>`;
-    try { await fetchTasksFromServer(false); showToast('✅ Tasks refreshed!'); } catch (e) { showToast('Error', true); }
+    try { await fetchTasksFromServer(false); await checkVerificationStatus(); showToast('✅ Tasks refreshed!'); } catch (e) { showToast('Error', true); }
     isLoading = false;
 }
 
@@ -1074,20 +1194,69 @@ function renderLimitCard() {
 }
 
 async function showLimitReachedAlert() {
+    try {
+        const res = await fetch(`${SCRIPT_URL}?action=getMyVerificationStatus&userCode=${USER_CODE}`);
+        const data = await res.json();
+        if (data.success && data.verifications && data.verifications.length > 0) {
+            const latest = data.verifications[0];
+            const status = String(latest.Status).trim();
+            if (status === 'Pending') {
+                return Swal.fire({
+                    title: '⏳ Verification Pending',
+                    html: `<div style="text-align:left;line-height:1.7;font-size:14px;color:#4b5563;">
+                        <p style="margin-bottom:8px;">Your verification video is being reviewed by the admin. After verification you can continue work.</p>
+                        <p style="margin-bottom:8px;">Your promotion is paused until approval.</p>
+                        <p style="font-size:12px;color:#92400e;background:#fef3c7;padding:8px 12px;border-radius:10px;">
+                            Verification ID: <strong>${latest.VerificationID}</strong><br>
+                            Submitted: ${new Date(latest.SubmittedAt).toLocaleString()}
+                        </p>
+                    </div>`,
+                    icon: 'info', confirmButtonText: 'OK'
+                });
+            }
+            if (status === 'Rejected') {
+                const r = await Swal.fire({
+                    title: '❌ Verification Rejected',
+                    html: `<div style="text-align:left;line-height:1.7;font-size:14px;color:#4b5563;">
+                        <p style="margin-bottom:12px;">Your previous verification was rejected.</p>
+                        <p style="font-size:12px;color:#991b1b;background:#fee2e2;padding:8px 12px;border-radius:10px;">
+                            Reason: <strong>${latest.AdminRemarks || 'No reason given'}</strong>
+                        </p>
+                        <p style="margin-top:12px;">You can record and submit a new video.</p>
+                    </div>`,
+                    icon: 'error', showCancelButton: true,
+                    confirmButtonText: '📤 Upload New Video', cancelButtonText: 'Close'
+                });
+                if (r.isConfirmed) openVerificationModal();
+                return;
+            }
+        }
+    } catch (e) { /* fall through */ }
+
     const limit = perfStats ? (parseInt(perfStats.SubscribersLimit) || 50) : 50;
+    const subscribed = perfStats ? (parseInt(perfStats.TotalSubscribeChannels) || 0) : 0;
+
     const result = await Swal.fire({
         title: '🔒 Subscription Limit Reached',
         html: `<div style="text-align:left;line-height:1.7;font-size:14px;color:#4b5563;">
-            <p style="margin-bottom:12px;">Reached limit of <strong>${limit} channels</strong>.</p>
-            <p style="margin-bottom:12px;">To continue:</p>
+            <p style="margin-bottom:12px;">You've reached your limit of <strong>${limit} channels</strong>.</p>
+            <p style="margin-bottom:12px;">To unlock more slots, record a <strong>single continuous video</strong> showing your YouTube subscriptions page:</p>
             <ol style="margin-left:16px;list-style:decimal;margin-bottom:14px;">
-                <li style="margin-bottom:6px;">Verify your YouTube subscription list below</li>
-                <li style="margin-bottom:6px;">System re-checks all your subscribed channels</li>
-                <li style="margin-bottom:6px;">If all good, limit unlocks</li>
-            </ol></div>`,
-        showCancelButton: true, confirmButtonText: '🔍 Verify My Subscriptions', cancelButtonText: 'Close', allowOutsideClick: true
+                <li style="margin-bottom:6px;">Open YouTube → Subscriptions → Manage/All</li>
+                <li style="margin-bottom:6px;">Start screen recording</li>
+                <li style="margin-bottom:6px;">Slowly scroll through <strong>all ${subscribed} channels</strong></li>
+                <li style="margin-bottom:6px;">Upload the video below</li>
+            </ol>
+            <p style="font-size:12px;color:#92400e;background:#fef3c7;padding:8px 12px;border-radius:10px;">
+                ⚠️ Your promotion will be <strong>paused</strong> until an admin reviews your video.
+            </p>
+        </div>`,
+        showCancelButton: true,
+        confirmButtonText: '🎥 Upload Video',
+        cancelButtonText: 'Close',
+        allowOutsideClick: true
     });
-    if (result.isConfirmed) await doVerifySubscriptions();
+    if (result.isConfirmed) openVerificationModal();
 }
 
 async function doVerifySubscriptions() {
@@ -1108,8 +1277,164 @@ async function doVerifySubscriptions() {
                 Swal.fire({ title: '🎉 All Verified!', html: `<div style="text-align:left;line-height:1.7;"><p>✅ All <strong>${verifiedSub}</strong> subscriptions confirmed.</p>${data.newLimit ? `<p>🚀 Limit: <strong>${data.newLimit}</strong></p>` : ''}</div>`, icon: 'success', confirmButtonText: 'Great!' });
             }
             await refreshTasks();
+        } else if (data.limitReached) {
+            Swal.close();
+            showLimitReachedAlert();
         } else Swal.fire({ title: 'Verification Failed', html: `<p>${data.message || 'Error'}</p>`, icon: 'error', confirmButtonText: 'OK' });
     } catch (e) { Swal.fire({ title: 'Connection Error', html: '<p>Could not reach server.</p>', icon: 'error', confirmButtonText: 'OK' }); }
+}
+
+/* ════════════════════════════════════════
+   SUBSCRIPTION VERIFICATION VIDEO
+════════════════════════════════════════ */
+function openVerificationModal() {
+    if (!perfStats) { showToast('Stats not loaded.', true); return; }
+    const subscribed = parseInt(perfStats.TotalSubscribeChannels) || 0;
+    const limit = parseInt(perfStats.SubscribersLimit) || 50;
+
+    document.getElementById('ver-subscribed').textContent = subscribed;
+    document.getElementById('ver-limit').textContent = limit;
+    document.getElementById('ver-required').textContent = subscribed;
+    document.getElementById('ver-required-count').textContent = subscribed;
+
+    verificationVideoFile = null;
+    verificationVideoDataUrl = '';
+    document.getElementById('ver-video-input').value = '';
+    document.getElementById('ver-video-preview').classList.add('hidden');
+    document.getElementById('ver-result').classList.add('hidden');
+    document.getElementById('ver-progress').classList.add('hidden');
+    document.getElementById('ver-upload-zone').classList.remove('has-files');
+
+    document.getElementById('verificationModal').classList.add('open');
+}
+
+function closeVerificationModal() {
+    document.getElementById('verificationModal').classList.remove('open');
+}
+
+function onVerificationVideoSelected(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('video/')) { showToast('Please select a video file.', true); return; }
+
+    const sizeMb = file.size / 1024 / 1024;
+    if (sizeMb > VERIFICATION_MAX_MB) {
+        showToast(`Video too large (${sizeMb.toFixed(1)} MB). Max ${VERIFICATION_MAX_MB} MB.`, true);
+        event.target.value = '';
+        return;
+    }
+
+    verificationVideoFile = file;
+    const reader = new FileReader();
+    reader.onload = e => {
+        verificationVideoDataUrl = e.target.result;
+        document.getElementById('ver-video-player').src = verificationVideoDataUrl;
+
+        const shownName = truncateMiddle(file.name, 34);
+        document.getElementById('ver-video-meta').textContent = `${shownName} · ${sizeMb.toFixed(1)} MB`;
+        document.getElementById('ver-video-meta').title = file.name;
+
+        document.getElementById('ver-video-preview').classList.remove('hidden');
+        document.getElementById('ver-upload-zone').classList.add('has-files');
+    };
+    reader.readAsDataURL(file);
+}
+
+function removeVerificationVideo() {
+    verificationVideoFile = null;
+    verificationVideoDataUrl = '';
+    document.getElementById('ver-video-input').value = '';
+    document.getElementById('ver-video-preview').classList.add('hidden');
+    document.getElementById('ver-upload-zone').classList.remove('has-files');
+}
+
+async function submitVerificationVideo() {
+    if (!verificationVideoFile || !verificationVideoDataUrl) {
+        showToast('Please select a video first.', true); return;
+    }
+
+    const btn = document.getElementById('ver-submit');
+    btn.disabled = true; btn.textContent = 'Uploading…';
+
+    const progressWrap = document.getElementById('ver-progress');
+    const progressBar = document.getElementById('ver-progress-bar');
+    const progressText = document.getElementById('ver-progress-text');
+    progressWrap.classList.remove('hidden');
+    progressBar.style.width = '15%';
+    progressText.textContent = 'Uploading video… (this may take a while)';
+
+    const videoEl = document.getElementById('ver-video-player');
+    const durationSeconds = Math.round(videoEl.duration || 0);
+
+    const payload = {
+        action: 'submitVerificationVideo',
+        userCode: USER_CODE,
+        videoDataUrl: verificationVideoDataUrl,
+        durationSeconds
+    };
+
+    try {
+        const res = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+        });
+        progressBar.style.width = '90%';
+        progressText.textContent = 'Processing…';
+        const data = await res.json();
+        progressBar.style.width = '100%';
+
+        if (data.success) {
+            showToast(`✅ Video submitted (${data.verificationId})`);
+            closeVerificationModal();
+            await refreshTasks();
+            renderLimitCard();
+            checkVerificationStatus();
+            Swal.fire({
+                title: '⏳ Submitted for Review',
+                html: `<div style="text-align:left;line-height:1.7;font-size:14px;color:#4b5563;">
+                    <p style="margin-bottom:10px;">Your verification video is now with the admin.</p>
+                    <p style="margin-bottom:10px;">Your <strong>promotion is paused</strong> until it's approved.</p>
+                    <p style="margin-bottom:10px;">Once approved, your limit will increase and you can create new tasks.</p>
+                    <p style="font-size:12px;color:#92400e;background:#fef3c7;padding:8px 12px;border-radius:10px;">
+                        Verification ID: <strong>${data.verificationId}</strong><br>
+                        Expected review: 24–48 hours
+                    </p>
+                </div>`,
+                icon: 'success', confirmButtonText: 'Got it'
+            });
+        } else {
+            const box = document.getElementById('ver-result');
+            box.classList.remove('hidden');
+            box.textContent = data.message || 'Upload failed.';
+            box.className = 'rounded-2xl p-3 mb-3 text-sm bg-red-500/10 border border-red-500/25 text-red-600';
+            showToast(data.message || 'Upload failed', true);
+        }
+    } catch (e) { showToast('Connection error.', true); }
+
+    btn.disabled = false; btn.textContent = '📤 Submit Video';
+}
+
+async function checkVerificationStatus() {
+    const banner = document.getElementById('verificationPendingBanner');
+    if (!banner) return;
+    try {
+        const res = await fetch(`${SCRIPT_URL}?action=getMyVerificationStatus&userCode=${USER_CODE}`);
+        const data = await res.json();
+        if (!data.success || !data.verifications || data.verifications.length === 0) {
+            banner.classList.add('hidden'); return;
+        }
+        const latest = data.verifications[0];
+        const status = String(latest.Status).trim();
+        if (status === 'Pending') {
+            banner.classList.remove('hidden');
+            document.getElementById('verPendingMeta').textContent =
+                `${latest.VerificationID} · submitted ${new Date(latest.SubmittedAt).toLocaleString()}`;
+        } else {
+            banner.classList.add('hidden');
+        }
+    } catch (e) { banner.classList.add('hidden'); }
 }
 
 function renderList() {
@@ -1347,7 +1672,7 @@ function taskCard(t) {
 }
 
 /* ════════════════════════════════════════
-   PROOF UPLOAD — Simplified multi-file
+   PROOF UPLOAD
 ════════════════════════════════════════ */
 let currentProofTask = null;
 
@@ -1365,7 +1690,6 @@ function openProofUploadModal(taskId) {
     document.getElementById('pu-video-title').textContent = t.TargetVideoTitle || '(any video)';
     document.getElementById('pu-video-duration').textContent = fmtDuration(durationSec);
 
-    // Reset
     proofFiles = [];
     renderProofFilesPreview();
     document.getElementById('pu-files-input').value = '';
@@ -1464,8 +1788,6 @@ async function submitProofUpload() {
         };
     });
 
-    // Frontend sends liked/subscribed/commented = true by default
-    // (member had to complete all 3 to submit proof — they're no longer checkboxes)
     const payload = {
         action: 'submitTaskProof',
         taskId: t.TaskID, userCode: USER_CODE, targetUserCode: t.TargetUserCode,
