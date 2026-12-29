@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Members – Exsub Group</title>
+<title>Groups – Exsub Group</title>
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" type="images/png" href="/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="images/png" href="/favicon-16x16.png" sizes="16x16">
@@ -12,187 +12,8 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
-
-<style>
-/* =========================================================
-   MEMBERS.HTML — namespaced `mem-` styles only.
-   Follows the neo-brutalist tokens used across the app:
-   bg #F5F4EB · ink #211F1F · mint #ACD1C0 · sand #DBD4B7
-========================================================= */
-
-/* ── TOOLBAR / SEARCH ── */
-.mem-toolbar{
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-  gap:12px; margin-bottom:22px;
-}
-.mem-search-wrap{
-  position:relative; flex:1; min-width:220px; max-width:360px;
-}
-.mem-search-input{
-  width:100%; box-sizing:border-box;
-  padding:0 16px 0 40px; height:42px;
-  font-family:system-ui,-apple-system,sans-serif; font-size:13px; font-weight:600;
-  background:#fff; color:#211F1F;
-  border:2px solid #211F1F; border-radius:16px;
-  box-shadow:4px 4px 0px 0px #211F1F;
-  outline:none;
-}
-.mem-search-input::placeholder{ color:#8a8578; font-weight:500; }
-.mem-search-icon{
-  position:absolute; left:14px; top:50%; transform:translateY(-50%);
-  font-size:14px; pointer-events:none;
-}
-
-/* ── GRID ── */
-.mem-grid{
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));
-  gap:18px;
-}
-
-/* ── CARD ── */
-.mem-card{
-  background:#fff;
-  border:2px solid #211F1F;
-  border-radius:20px;
-  box-shadow:4px 4px 0px 0px #211F1F;
-  padding:18px;
-  transition:transform .15s ease, box-shadow .15s ease;
-}
-.mem-card:hover{
-  transform:translate(-2px,-2px);
-  box-shadow:6px 6px 0px 0px #211F1F;
-}
-
-/* ── CARD HEAD ── */
-.mem-card-head{ display:flex; align-items:flex-start; gap:12px; }
-.mem-avatar-ring{
-  width:58px; height:58px; border-radius:50%;
-  border:2px solid #211F1F; flex-shrink:0;
-  overflow:hidden; background:#F5F4EB;
-  display:flex; align-items:center; justify-content:center;
-}
-.mem-avatar-ring img{ width:100%; height:100%; object-fit:cover; display:block; }
-
-.mem-name{ font-weight:800; font-size:15px; color:#211F1F; line-height:1.25; overflow-wrap:anywhere; }
-
-/* ── SUBTITLE: channel name ── */
-.mem-code{
-  font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
-  font-size:11px; color:#6b7280; margin-top:2px;
-}
-.mem-code.mem-channel{
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  color: #211F1F;
-  margin-top: 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 180px;
-}
-
-/* ── SUBTITLE: new user pill ── */
-.mem-code.mem-new-user{
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  margin-top: 4px;
-  padding: 2px 9px;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #6b7280;
-  background: #F5F4EB;
-  border: 1.5px solid #d8d3c4;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-/* ── STATUS PILL ── */
-.mem-status-pill{
-  margin-left:auto; flex-shrink:0;
-  padding:0.2rem 0.6rem; border-radius:9999px;
-  font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.03em;
-  border:1px solid #211F1F; white-space:nowrap;
-}
-.mem-status-active   { background:#ACD1C0; color:#211F1F; }
-.mem-status-blocked  { background:#ef4444; color:#fff; }
-.mem-status-pending  { background:#fbbf24; color:#211F1F; }
-.mem-status-default  { background:#DBD4B7; color:#211F1F; }
-
-/* ── STATS BLOCK ── */
-.mem-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
-.mem-stat-box{
-  background:#F5F4EB; border:2px solid #211F1F; border-radius:14px;
-  padding:8px 10px;
-  min-width: 0;
-  overflow: hidden;
-}
-.mem-stat-label{
-  font-size:9.5px; font-weight:800; text-transform:uppercase; letter-spacing:.04em;
-  color:#6b7280; margin-bottom:2px;
-}
-.mem-stat-value{
-  font-size:12.5px;
-  font-weight:700;
-  color:#211F1F;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  max-width: 100%;
-  display: block;
-}
-
-/* ── GROUP CHIPS ── */
-.mem-groups-row{
-  display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;
-}
-.mem-group-chip{
-  font-size:10px; font-weight:700;
-  padding:3px 9px; border-radius:999px;
-  background:#211F1F; color:#DBD4B7;
-  border:1px solid #211F1F;
-}
-.mem-group-chip.mem-chip-off{
-  background:#fff; color:#b8b2a1; border-color:#d8d3c4;
-}
-
-/* ── EMPTY STATE ── */
-.mem-empty{
-  grid-column:1 / -1;
-  text-align:center; padding:64px 24px;
-  border:2px dashed #211F1F; border-radius:20px;
-}
-
-/* ── PAGINATION ── */
-.mem-pagination{ display:flex; justify-content:center; gap:8px; margin-top:32px; flex-wrap:wrap; }
-.mem-page-btn{
-  min-width:40px; height:40px; padding:0 12px;
-  font-weight:800; font-size:13px;
-  background:#fff; color:#211F1F;
-  border:2px solid #211F1F; border-radius:12px;
-  box-shadow:3px 3px 0px 0px #211F1F;
-  cursor:pointer; transition:transform .12s ease, box-shadow .12s ease;
-}
-.mem-page-btn:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0px 0px #211F1F; }
-.mem-page-btn.mem-page-active{ background:#211F1F; color:#F5F4EB; }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 480px) {
-  .mem-stat-value {
-    font-size: 10px;
-    white-space: normal;
-    word-break: break-word;
-  }
-  .mem-stats { gap: 6px; }
-  .mem-stat-box { padding: 6px 8px; }
-  .mem-code.mem-channel { max-width: 130px; font-size: 11px; }
-}
-</style>
-
+<script src="bg-rotator.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
 
@@ -208,132 +29,129 @@
   <!-- LOADING -->
   <div id="loadingState" class="flex flex-col items-center justify-center py-32 gap-5">
     <div class="spinner"></div>
-    <div class="text-gray-400 text-sm">Loading members…</div>
+    <div class="text-gray-400 text-sm">Loading groups…</div>
   </div>
 
   <!-- ERROR -->
   <div id="errorState" class="hidden text-center py-32">
     <div class="text-5xl mb-4">⚠️</div>
-    <div class="text-xl font-bold mb-2">Could not load members</div>
+    <div class="text-xl font-bold mb-2">Could not load groups</div>
     <div id="errorMsg" class="text-gray-400 text-sm mb-6"></div>
-    <button onclick="loadMembers(currentPage)"
-      class="btn-retro btn-charcoal">Retry</button>
+    <button onclick="loadGroups()" class="btn-retro btn-charcoal">Retry</button>
   </div>
 
   <!-- CONTENT -->
   <div id="dashContent" class="hidden">
 
     <!-- ── HEADER ── -->
-    <div class="nb-dashboard-header">
+    <div class="nb-dashboard-header groups-page-header">
       <div class="nb-badge-container">
         <div class="nb-status-card nb-status-static">
-          <span class="nb-card-title">Members Directory</span>
+          <span class="nb-card-title">Groups Directory</span>
         </div>
         <div class="nb-status-card">
-          <span class="nb-card-icon">👥</span>
-          <span class="nb-card-title">Total</span>
-          <span id="memberCount" class="nb-pill nb-pill-warning" style="background:#ACD1C0;">0</span>
+          <span class="nb-card-icon">✅</span>
+          <span class="nb-card-title">Joined</span>
+          <span id="joinedCount" class="nb-pill nb-pill-warning" style="background:#ACD1C0;">0</span>
         </div>
         <div class="nb-status-card">
-          <span class="nb-card-icon">📄</span>
-          <span class="nb-card-title">Page</span>
-          <span id="pageInfo" class="nb-pill nb-pill-warning" style="background:#DBD4B7;">1 / 1</span>
+          <span class="nb-card-icon">🎯</span>
+          <span class="nb-card-title">Available</span>
+          <span id="availableCount" class="nb-pill nb-pill-warning" style="background:#DBD4B7;">0</span>
         </div>
       </div>
 
-      <h1 class="text-3xl sm:text-4xl font-black text-[#211F1F]">Community Members</h1>
-      <div class="text-gray-400 text-sm mt-1">Browse everyone registered on Exsub Group</div>
+      <h1 class="text-3xl sm:text-4xl font-black text-[#211F1F]">Community Groups</h1>
+      <div class="text-gray-400 text-sm mt-1">Join groups that match your channel eligibility</div>
     </div>
 
-
-<!-- ── STATS SECTION ── -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-  <div class="card p-4 text-center bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-    <div class="text-lg mb-1">👥</div>
-    <div class="text-xs text-gray-500 font-bold uppercase">Subscribers Work</div>
-    <div id="statSubsWork" class="text-xl font-black text-[#211F1F]">0</div>
-  </div>
-  <div class="card p-4 text-center bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-    <div class="text-lg mb-1">🎬</div>
-    <div class="text-xs text-gray-500 font-bold uppercase">Video Task</div>
-    <div id="statVideoWork" class="text-xl font-black text-[#211F1F]">0</div>
-  </div>
-  <div class="card p-4 text-center bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-    <div class="text-lg mb-1">⏱️</div>
-    <div class="text-xs text-gray-500 font-bold uppercase">Watchtime</div>
-    <div id="statWatchtimeWork" class="text-xl font-black text-[#211F1F]">0</div>
-  </div>
-  <div class="card p-4 text-center bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-    <div class="text-lg mb-1">💬</div>
-    <div class="text-xs text-gray-500 font-bold uppercase">Like & Comment</div>
-    <div id="statEngageWork" class="text-xl font-black text-[#211F1F]">0</div>
-  </div>
-</div>
-
-<!-- ── COUNTRY STATS ── -->
-<div class="card p-5 mb-6 bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-  <h3 class="text-sm font-black uppercase tracking-wider text-[#211F1F] mb-3">🌍 Members by Country</h3>
-  <div id="countryStats" class="flex flex-wrap gap-2">
-    <span class="text-gray-400 text-sm">Loading...</span>
-  </div>
-</div>
-
-
-    <!-- ── TOOLBAR ── -->
-    <div class="mem-toolbar">
-      <div class="mem-search-wrap">
-        <span class="mem-search-icon">🔍</span>
-        <input id="memSearchInput" class="mem-search-input" type="text"
-          placeholder="Search by name, channel, country…" oninput="filterVisibleMembers()">
-      </div>
+    <!-- ── TABS ── -->
+    <div class="tabbar" id="groupsTabbar">
+      <button class="tab active" data-tab="all" onclick="switchTab('all')">
+        <span class="flap" style="background:#B9CC93;"></span>
+        <span class="card">
+          <span class="swatch" style="background:#B9CC93;">🗂️</span>
+          <span class="meta">
+            <span class="name">All Groups</span>
+            <span class="count" id="tabAllCount">—</span>
+          </span>
+        </span>
+      </button>
+      <button class="tab" data-tab="joined" onclick="switchTab('joined')">
+        <span class="flap" style="background:#C6ADD9;"></span>
+        <span class="card">
+          <span class="swatch" style="background:#C6ADD9;">✅</span>
+          <span class="meta">
+            <span class="name">My Groups</span>
+            <span class="count" id="tabJoinedCount">—</span>
+          </span>
+        </span>
+      </button>
+      <button class="tab" data-tab="available" onclick="switchTab('available')">
+        <span class="flap" style="background:#EBA66C;"></span>
+        <span class="card">
+          <span class="swatch" style="background:#EBA66C;">🎯</span>
+          <span class="meta">
+            <span class="name">Available</span>
+            <span class="count" id="tabAvailableCount">—</span>
+          </span>
+        </span>
+      </button>
     </div>
 
     <!-- ── GRID ── -->
-    <div id="membersContainer" class="mem-grid"></div>
-
-    <!-- ── PAGINATION ── -->
-    <div id="pagination" class="mem-pagination"></div>
+    <div id="groupsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
   </div><!-- /dashContent -->
 
 </div>
 </main>
 </main>
+
 <script>
 'use strict';
 
 /* ── CONFIG ── */
-var API = "https://script.google.com/macros/s/AKfycbzEidOlcjI1OZnjwAWiquteM1cwLq5ZL0Njypt-byOoW8tAYseFV6Djstg7Uv6wYd_5Cw/exec";
+var API = "https://script.google.com/macros/s/AKfycby_EYb-6TH95qV62z4g-_MUv49-02vRawpmsHftZGQH7GyZxk-m8BhwOaQTYanaee8/exec";
 
 /* ── SESSION ── */
 var usercode = (localStorage.getItem("usercode") || "").trim().toUpperCase();
 var username = localStorage.getItem("username") || "";
 if (!usercode || !username) { window.location.replace("signin.html"); }
 
-var currentPage = 1;
-var lastMembers = [];
+/* ── STATE ── */
+var lastGroups = {};
+var currentTab = "all";
 
-var DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/1384/1384060.png";
+/* ── GROUP META (icon + accent) ── */
+var GROUP_META = {
+  subscribers: { icon: "👥", accent: "mint",     desc: "Subscribe to each other's channels." },
+  video:       { icon: "🎬", accent: "peach",    desc: "Watch and search long-form videos." },
+  watchtime:   { icon: "⏱️", accent: "lavender", desc: "Boost playlist watch time together." },
+  engagement:  { icon: "💬", accent: "blue",     desc: "Like and comment on each other's videos." },
+  shorts:      { icon: "📱", accent: "yellow",   desc: "Boost short videos for virality." },
+  adwatching:  { icon: "📺", accent: "rose",     desc: "Watch ads on monetized channels." }
+};
+
+var GROUP_ORDER = ["subscribers", "video", "watchtime", "engagement", "shorts", "adwatching"];
 
 /* ══════════════════ LOAD ══════════════════ */
-async function loadMembers(page) {
-  page = page || 1;
-  currentPage = page;
+async function loadGroups() {
   show("loadingState"); hide("errorState"); hide("dashContent");
 
   try {
-    var res = await fetch(API + "?action=members&page=" + page);
+    var res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ action: "getGroupsStatus", usercode: usercode })
+    });
     var data = await res.json();
-    if (!data.success) throw new Error(data.message || "Failed to load members");
+    if (!data.success) throw new Error(data.message || "Failed to load groups");
 
-    lastMembers = data.members || [];
+    lastGroups = (data.data && data.data.groups) || {};
 
-    setText("memberCount", fmt(data.totalMembers));
-    setText("pageInfo", data.currentPage + " / " + data.totalPages);
-
-    renderMembers(lastMembers);
-    renderStats(data.stats);
-    renderPagination(data.totalPages, data.currentPage);
+    renderGroups(lastGroups);
+    updateCounts(lastGroups);
 
     hide("loadingState"); show("dashContent");
   } catch (err) {
@@ -341,175 +159,371 @@ async function loadMembers(page) {
     setText("errorMsg", err.message || "Network error. Please try again.");
   }
 }
-/* ══════════════════ RENDER MEMBERS ══════════════════ */
-function statusPillClass(status) {
-  var s = (status || "").toLowerCase();
-  if (s === "active")  return "mem-status-active";
-  if (s === "blocked") return "mem-status-blocked";
-  if (s === "pending") return "mem-status-pending";
-  return "mem-status-default";
+
+/* ══════════════════ COUNTS ══════════════════ */
+function updateCounts(groups) {
+  var total = 0, joined = 0, available = 0;
+
+  GROUP_ORDER.forEach(function(key) {
+    var g = groups[key];
+    if (!g) return;
+    if (!g.visible) return;
+    total++;
+    if (g.joined) joined++;
+    else if (g.eligible) available++;
+  });
+
+  setText("joinedCount", joined);
+  setText("availableCount", available);
+  setText("tabAllCount", total);
+  setText("tabJoinedCount", joined);
+  setText("tabAvailableCount", available);
 }
 
-function groupChips(m) {
-  var groups = [
-    { on: m.InSubscribersWork === "Yes",    label: "👥 Subs" },
-    { on: m.InVideoTaskWork === "Yes",      label: "🎬 Video" },
-    { on: m.InWatchtimeWork === "Yes",      label: "⏱ Watchtime" },
-    { on: m.InLikeAndCommentWork === "Yes", label: "💬 Engage" }
-  ];
-  return groups.map(function(g){
-    return '<span class="mem-group-chip' + (g.on ? '' : ' mem-chip-off') + '">' + g.label + '</span>';
-  }).join("");
-}
-
-function memberCardHTML(m) {
-  var avatar = (m.ProfilePicture && String(m.ProfilePicture).trim()) ? m.ProfilePicture : DEFAULT_AVATAR;
-  var status = m.Status || "—";
-
-  /* ── Decide what to show under the username ──
-     - Has ChannelName  → show "📺 Channel Name"
-     - No ChannelName   → show "✨ New User" badge */
-  var hasChannel = m.ChannelName && String(m.ChannelName).trim() !== "";
-
-  var subtitle = hasChannel
-    ? '📺 ' + m.ChannelName
-    : '✨ New User';
-
-  var subtitleClass = hasChannel ? "mem-code mem-channel" : "mem-code mem-new-user";
-
-  /* Search index: include username, channel, country.
-     Skip user code entirely since it's no longer displayed. */
-  var searchBlob = (
-    (m.UserName    || "") + " " +
-    (m.Country     || "") + " " +
-    (m.ChannelName || "") + " " +
-    (!hasChannel ? "new user" : "")
-  ).toLowerCase().replace(/"/g, "");
-
-  return '<div class="mem-card" data-search="' + searchBlob + '">' +
-    '<div class="mem-card-head">' +
-      '<div class="mem-avatar-ring"><img src="' + avatar + '" onerror="this.src=\'' + DEFAULT_AVATAR + '\'"></div>' +
-      '<div class="min-w-0">' +
-        '<div class="mem-name">' + (m.UserName || "Unknown") + '</div>' +
-        '<div class="' + subtitleClass + '">' + subtitle + '</div>' +
-      '</div>' +
-      '<span class="mem-status-pill ' + statusPillClass(status) + '">' + status + '</span>' +
-    '</div>' +
-    '<div class="mem-stats">' +
-      '<div class="mem-stat-box">' +
-        '<div class="mem-stat-label">Country</div>' +
-        '<div class="mem-stat-value">' + (m.Country || "—") + '</div>' +
-      '</div>' +
-      '<div class="mem-stat-box">' +
-        '<div class="mem-stat-label">Joined</div>' +
-        '<div class="mem-stat-value">' + fmtDate(m.DateOfJoin) + '</div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="mem-groups-row">' + groupChips(m) + '</div>' +
-  '</div>';
-}
-
-function renderMembers(members) {
-  var container = document.getElementById("membersContainer");
+/* ══════════════════ RENDER ══════════════════ */
+function renderGroups(groups) {
+  var container = document.getElementById("groupsContainer");
   if (!container) return;
-  document.getElementById("memSearchInput").value = "";
 
-  if (!members || members.length === 0) {
-    container.innerHTML = '<div class="mem-empty">' +
+  var keys = GROUP_ORDER.filter(function(k) { return groups[k] && groups[k].visible; });
+
+  if (keys.length === 0) {
+    container.innerHTML = '<div class="grp-empty" style="grid-column:1/-1;">' +
       '<div class="text-5xl mb-4">📭</div>' +
-      '<div class="text-xl font-bold mb-2">No members found</div>' +
-      '<div class="text-gray-400 text-sm">Try a different page.</div>' +
+      '<div class="text-xl font-bold mb-2">No groups available</div>' +
+      '<div class="text-gray-400 text-sm">Groups are not currently enabled.</div>' +
     '</div>';
     return;
   }
 
-  container.innerHTML = members.map(memberCardHTML).join("");
+  container.innerHTML = keys.map(function(key) {
+    return groupCardHTML(key, groups[key]);
+  }).join("");
 }
 
-/* ══════════════════ RENDER STATS ══════════════════ */
-function renderStats(stats) {
-  if (!stats) return;
+/* ══════════════════ CARD HTML ══════════════════ */
+function groupCardHTML(key, g) {
+  var meta = GROUP_META[key] || { icon: "📁", accent: "mint", desc: "" };
+  var name = g.displayName || key;
 
-  setText("statSubsWork",      fmt(stats.inSubscribersWork    || 0));
-  setText("statVideoWork",     fmt(stats.inVideoTaskWork      || 0));
-  setText("statWatchtimeWork", fmt(stats.inWatchtimeWork      || 0));
-  setText("statEngageWork",    fmt(stats.inLikeAndCommentWork || 0));
+  /* ── Status pill ── */
+  var pillClass, pillText;
+  if (g.joined && g.removalRequested) {
+    pillClass = "grp-status-pending";
+    pillText = "Removing…";
+  } else if (g.joined) {
+    pillClass = "grp-status-joined";
+    pillText = "Joined";
+  } else if (g.eligible) {
+    pillClass = "grp-status-available";
+    pillText = "Available";
+  } else {
+    pillClass = "grp-status-ineligible";
+    pillText = "Not Eligible";
+  }
 
-  renderCountryStats(stats.countries || {});
+  /* ── Notice ── */
+  var noticeHTML = "";
+  if (g.joined && g.removalRequested) {
+    noticeHTML = '<div class="grp-notice grp-notice--removal">' +
+      '<span>⏳</span>' +
+      '<span>Removal requested. You have ' + fmt(g.pendingCount) +
+      ' pending work item(s). You will be removed automatically once completed.</span>' +
+    '</div>';
+  } else if (g.joined && g.pendingCount > 0) {
+    noticeHTML = '<div class="grp-notice grp-notice--pending">' +
+      '<span>📋</span>' +
+      '<span>' + fmt(g.pendingCount) + ' pending work item(s) in this group.</span>' +
+    '</div>';
+  }
+
+  /* ── Requirements (only for not-joined, not-eligible) ── */
+  var reqsHTML = "";
+  if (!g.joined && Array.isArray(g.requirements) && g.requirements.length > 0) {
+    reqsHTML = '<div class="grp-reqs">' +
+      '<div class="grp-reqs-title">Requirements to join</div>' +
+      g.requirements.map(function(r) {
+        var met = !!r.met;
+        return '<div class="grp-req-item ' + (met ? 'met' : 'unmet') + '">' +
+          '<span class="grp-req-mark">' + (met ? '✓' : '✕') + '</span>' +
+          '<span class="grp-req-text">' + escapeHTML(r.label || "") + '</span>' +
+          (r.detail ? '<span class="grp-req-detail">' + escapeHTML(String(r.detail)) + '</span>' : '') +
+        '</div>';
+      }).join("") +
+    '</div>';
+  }
+
+  /* ── Actions ── */
+  var actionsHTML = "";
+  if (g.joined && g.removalRequested) {
+    actionsHTML = '<div class="grp-actions">' +
+      '<button class="grp-btn grp-btn--ghost" disabled>Removal Pending</button>' +
+    '</div>';
+  } else if (g.joined) {
+    actionsHTML = '<div class="grp-actions">' +
+      '<button class="grp-btn grp-btn--leave" onclick="handleLeave(\'' + key + '\')">Leave Group</button>' +
+    '</div>';
+  } else if (g.eligible) {
+    actionsHTML = '<div class="grp-actions">' +
+      '<button class="grp-btn grp-btn--join" onclick="handleJoin(\'' + key + '\')">Join Group</button>' +
+    '</div>';
+  } else {
+    actionsHTML = '<div class="grp-actions">' +
+      '<button class="grp-btn grp-btn--ghost" onclick="handleJoin(\'' + key + '\')">Check Requirements</button>' +
+    '</div>';
+  }
+
+  return '<div class="grp-card grp-accent-' + meta.accent + (g.joined ? ' is-joined' : '') + '">' +
+    '<div class="grp-card-head">' +
+      '<div class="grp-icon">' + meta.icon + '</div>' +
+      '<div class="grp-title-wrap">' +
+        '<div class="grp-name">' + escapeHTML(name) + '</div>' +
+        '<div class="grp-desc">' + escapeHTML(meta.desc) + '</div>' +
+      '</div>' +
+      '<span class="grp-status-pill ' + pillClass + '">' +
+        '<span class="grp-status-dot"></span>' + pillText +
+      '</span>' +
+    '</div>' +
+    noticeHTML +
+    reqsHTML +
+    actionsHTML +
+  '</div>';
 }
 
-function renderCountryStats(countries) {
-  const container = document.getElementById("countryStats");
-  if (!container) return;
+/* ══════════════════ JOIN ══════════════════ */
+async function handleJoin(groupKey) {
+  var g = lastGroups[groupKey];
+  if (!g) return;
 
-  const entries = Object.entries(countries);
-
-  if (entries.length === 0) {
-    container.innerHTML = '<span class="text-gray-400 text-sm">No country data available</span>';
+  /* If already known ineligible, just show requirements */
+  if (!g.eligible) {
+    showRequirementsPopup(groupKey, g);
     return;
   }
 
-  const topCountries = entries.slice(0, 10);
+  var confirmRes = await Swal.fire({
+    title: "Join " + (g.displayName || groupKey) + "?",
+    text: "You'll start receiving work for this group.",
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonText: "Yes, join",
+    cancelButtonText: "Cancel",
+    customClass: { popup: "swal-promo-popup" }
+  });
+  if (!confirmRes.isConfirmed) return;
 
-  container.innerHTML = topCountries.map(([country, count]) => {
-    return `<span class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#F5F4EB] border-2 border-[#211F1F] rounded-full text-sm font-bold text-[#211F1F]">
-      <span>${country}</span>
-      <span class="bg-[#211F1F] text-[#F5F4EB] px-2 py-0.5 rounded-full text-xs">${count}</span>
-    </span>`;
-  }).join("");
+  Swal.fire({
+    title: "Joining…",
+    allowOutsideClick: false,
+    didOpen: function() { Swal.showLoading(); },
+    customClass: { popup: "swal-promo-popup" }
+  });
 
-  if (entries.length > 10) {
-    container.innerHTML += `<span class="inline-flex items-center px-3 py-1.5 bg-[#DBD4B7] border-2 border-[#211F1F] rounded-full text-sm font-bold text-[#211F1F]">
-      +${entries.length - 10} more
-    </span>`;
+  try {
+    var res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ action: "joinGroup", usercode: usercode, group: groupKey })
+    });
+    var data = await res.json();
+
+    if (!data.success) {
+      /* If server says requirements not met, show them */
+      var reqs = (data.data && data.data.requirements) || [];
+      if (reqs.length > 0) {
+        Swal.close();
+        showRequirementsPopup(groupKey, { displayName: g.displayName, requirements: reqs, reason: data.message });
+        return;
+      }
+      throw new Error(data.message || "Could not join group");
+    }
+
+    Swal.fire({
+      icon: "success",
+      title: "Joined!",
+      text: "You are now part of " + (g.displayName || groupKey) + ".",
+      timer: 1800,
+      showConfirmButton: false,
+      customClass: { popup: "swal-promo-popup" }
+    });
+
+    loadGroups();
+  } catch (err) {
+    Swal.fire({
+      icon: "error",
+      title: "Failed to join",
+      text: err.message || "Network error",
+      customClass: { popup: "swal-promo-popup" }
+    });
   }
 }
 
+/* ══════════════════ LEAVE ══════════════════ */
+async function handleLeave(groupKey) {
+  var g = lastGroups[groupKey];
+  if (!g) return;
 
-/* Client-side filter across the currently loaded page of members */
-function filterVisibleMembers() {
-  var q = (document.getElementById("memSearchInput").value || "").toLowerCase().trim();
-  document.querySelectorAll("#membersContainer .mem-card").forEach(function(card){
-    var hay = card.getAttribute("data-search") || "";
-    card.style.display = (!q || hay.indexOf(q) !== -1) ? "" : "none";
+  var confirmRes = await Swal.fire({
+    title: "Leave " + (g.displayName || groupKey) + "?",
+    text: g.pendingCount > 0
+      ? "You still have " + g.pendingCount + " pending item(s). You'll be removed automatically once completed."
+      : "You will stop receiving work for this group.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, leave",
+    cancelButtonText: "Cancel",
+    confirmButtonColor: "#B84A52",
+    customClass: { popup: "swal-promo-popup" }
+  });
+  if (!confirmRes.isConfirmed) return;
+
+  Swal.fire({
+    title: "Leaving…",
+    allowOutsideClick: false,
+    didOpen: function() { Swal.showLoading(); },
+    customClass: { popup: "swal-promo-popup" }
+  });
+
+  try {
+    var res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ action: "removeFromGroup", usercode: usercode, group: groupKey })
+    });
+    var data = await res.json();
+
+    if (!data.success) throw new Error(data.message || "Could not leave group");
+
+    var status = data.data && data.data.status;
+    if (status === "pending") {
+      Swal.fire({
+        icon: "info",
+        title: "Removal Pending",
+        text: data.data.message || "You will be removed automatically once pending work is completed.",
+        customClass: { popup: "swal-promo-popup" }
+      });
+    } else {
+      Swal.fire({
+        icon: "success",
+        title: "Left Group",
+        text: "You have been removed from " + (g.displayName || groupKey) + ".",
+        timer: 1800,
+        showConfirmButton: false,
+        customClass: { popup: "swal-promo-popup" }
+      });
+    }
+
+    loadGroups();
+  } catch (err) {
+    Swal.fire({
+      icon: "error",
+      title: "Failed to leave",
+      text: err.message || "Network error",
+      customClass: { popup: "swal-promo-popup" }
+    });
+  }
+}
+
+/* ══════════════════ REQUIREMENTS POPUP ══════════════════ */
+function showRequirementsPopup(groupKey, g) {
+  var name = g.displayName || groupKey;
+  var reqs = g.requirements || [];
+
+  var html = '<div style="text-align:left;">';
+  if (g.reason) {
+    html += '<p style="font-size:13px;font-weight:600;color:#4A433B;margin:0 0 12px;line-height:1.5;">' +
+      escapeHTML(g.reason) + '</p>';
+  }
+  if (reqs.length > 0) {
+    html += '<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8C8275;margin-bottom:8px;">Requirements</div>';
+    html += reqs.map(function(r) {
+      var met = !!r.met;
+      return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12.5px;font-weight:700;color:#4A433B;">' +
+        '<span style="width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;border:1px solid #2B2622;background:' +
+          (met ? '#B9CC93' : '#E5A29A') + ';color:' + (met ? '#2B2622' : '#6B1D1D') + ';">' +
+          (met ? '✓' : '✕') +
+        '</span>' +
+        '<span>' + escapeHTML(r.label || "") + '</span>' +
+        (r.detail ? '<span style="margin-left:auto;font-size:11px;color:#8C8275;">' + escapeHTML(String(r.detail)) + '</span>' : '') +
+      '</div>';
+    }).join("");
+  }
+  html += '</div>';
+
+  Swal.fire({
+    title: "Cannot Join Yet",
+    html: html,
+    confirmButtonText: "Got it",
+    customClass: { popup: "swal-promo-popup" }
   });
 }
 
-/* ══════════════════ PAGINATION ══════════════════ */
-function renderPagination(totalPages, current) {
-  var el = document.getElementById("pagination");
-  if (!el) return;
-  if (!totalPages || totalPages <= 1) { el.innerHTML = ""; return; }
+/* ══════════════════ TABS ══════════════════ */
+function switchTab(tab) {
+  currentTab = tab;
 
-  var html = "";
-  for (var i = 1; i <= totalPages; i++) {
-    html += '<button class="mem-page-btn' + (i === current ? ' mem-page-active' : '') +
-      '" onclick="loadMembers(' + i + ')">' + i + '</button>';
+  document.querySelectorAll("#groupsTabbar .tab").forEach(function(el) {
+    el.classList.toggle("active", el.getAttribute("data-tab") === tab);
+  });
+
+  var container = document.getElementById("groupsContainer");
+  if (!container) return;
+
+  if (tab === "all") {
+    renderGroups(lastGroups);
+  } else if (tab === "joined") {
+    var joined = {};
+    GROUP_ORDER.forEach(function(k) {
+      if (lastGroups[k] && lastGroups[k].visible && lastGroups[k].joined) joined[k] = lastGroups[k];
+    });
+    renderFiltered(joined, "You haven't joined any group yet.");
+  } else if (tab === "available") {
+    var avail = {};
+    GROUP_ORDER.forEach(function(k) {
+      if (lastGroups[k] && lastGroups[k].visible && !lastGroups[k].joined && lastGroups[k].eligible) {
+        avail[k] = lastGroups[k];
+      }
+    });
+    renderFiltered(avail, "No groups available right now. Check your requirements.");
   }
-  el.innerHTML = html;
 }
 
-/* ══════════════════ DOM HELPERS ══════════════════ */
+function renderFiltered(filtered, emptyMsg) {
+  var container = document.getElementById("groupsContainer");
+  if (!container) return;
+
+  var keys = GROUP_ORDER.filter(function(k) { return filtered[k]; });
+
+  if (keys.length === 0) {
+    container.innerHTML = '<div class="grp-empty" style="grid-column:1/-1;">' +
+      '<div class="text-5xl mb-4">📭</div>' +
+      '<div class="text-xl font-bold mb-2">Nothing here</div>' +
+      '<div class="text-gray-400 text-sm">' + escapeHTML(emptyMsg) + '</div>' +
+    '</div>';
+    return;
+  }
+
+  container.innerHTML = keys.map(function(key) {
+    return groupCardHTML(key, filtered[key]);
+  }).join("");
+}
+
+/* ══════════════════ HELPERS ══════════════════ */
 function show(id) { var el = document.getElementById(id); if (el) { el.classList.remove("hidden"); if (el.style.display === "none") el.style.display = ""; } }
 function hide(id) { var el = document.getElementById(id); if (el) el.classList.add("hidden"); }
 function setText(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; }
 function fmt(n) { var num = parseFloat(n); return isNaN(num) ? "0" : num.toLocaleString(); }
-function fmtDate(d) {
-  if (!d) return "—";
-  var dt = new Date(d);
-  if (isNaN(dt.getTime())) return String(d);
-  return dt.toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-/* ══════════════════ LOGOUT ══════════════════ */
-function logoutUser() {
-  if (!confirm("Are you sure you want to logout?")) return;
-  localStorage.clear(); sessionStorage.clear();
-  window.location.replace("signin.html");
-}
-
-/* ── KICK OFF ── */
-loadMembers(1);
+/* ══════════════════ KICK OFF ══════════════════ */
+loadGroups();
 </script>
 
 <script>

@@ -12,185 +12,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
-
-<style>
-/* =========================================================
-   MEMBERS.HTML — namespaced `mem-` styles only.
-   Follows the same neo-brutalist tokens used across the app:
-   bg #F5F4EB · ink #211F1F · mint #ACD1C0 · sand #DBD4B7
-========================================================= */
-
-.mem-toolbar{
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-  gap:12px; margin-bottom:22px;
-}
-.mem-search-wrap{
-  position:relative; flex:1; min-width:220px; max-width:360px;
-}
-.mem-search-input{
-  width:100%; box-sizing:border-box;
-  padding:0 16px 0 40px; height:42px;
-  font-family:system-ui,-apple-system,sans-serif; font-size:13px; font-weight:600;
-  background:#fff; color:#211F1F;
-  border:2px solid #211F1F; border-radius:16px;
-  box-shadow:4px 4px 0px 0px #211F1F;
-  outline:none;
-}
-.mem-search-input::placeholder{ color:#8a8578; font-weight:500; }
-.mem-search-icon{
-  position:absolute; left:14px; top:50%; transform:translateY(-50%);
-  font-size:14px; pointer-events:none;
-}
-
-.mem-grid{
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));
-  gap:18px;
-}
-
-.mem-card{
-  background:#fff;
-  border:2px solid #211F1F;
-  border-radius:20px;
-  box-shadow:4px 4px 0px 0px #211F1F;
-  padding:18px;
-  transition:transform .15s ease, box-shadow .15s ease;
-}
-.mem-card:hover{
-  transform:translate(-2px,-2px);
-  box-shadow:6px 6px 0px 0px #211F1F;
-}
-
-.mem-card-head{ display:flex; align-items:flex-start; gap:12px; }
-.mem-avatar-ring{
-  width:58px; height:58px; border-radius:50%;
-  border:2px solid #211F1F; flex-shrink:0;
-  overflow:hidden; background:#F5F4EB;
-  display:flex; align-items:center; justify-content:center;
-}
-.mem-avatar-ring img{ width:100%; height:100%; object-fit:cover; display:block; }
-
-.mem-name{ font-weight:800; font-size:15px; color:#211F1F; line-height:1.25; overflow-wrap:anywhere; }
-.mem-code{
-  font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
-  font-size:11px; color:#6b7280; margin-top:2px;
-}
-.mem-code.mem-channel{
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  color: #211F1F;
-  margin-top: 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 180px;
-}
-.mem-code.mem-new-user{
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  margin-top: 4px;
-  padding: 2px 9px;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #6b7280;
-  background: #F5F4EB;
-  border: 1.5px solid #d8d3c4;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.mem-status-pill{
-  margin-left:auto; flex-shrink:0;
-  padding:0.2rem 0.6rem; border-radius:9999px;
-  font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.03em;
-  border:1px solid #211F1F; white-space:nowrap;
-}
-.mem-status-active   { background:#ACD1C0; color:#211F1F; }
-.mem-status-blocked  { background:#ef4444; color:#fff; }
-.mem-status-pending  { background:#fbbf24; color:#211F1F; }
-.mem-status-default  { background:#DBD4B7; color:#211F1F; }
-
-.mem-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
-.mem-stat-box{
-  background:#F5F4EB; border:2px solid #211F1F; border-radius:14px;
-  padding:8px 10px;
-}
-.mem-stat-label{
-  font-size:9.5px; font-weight:800; text-transform:uppercase; letter-spacing:.04em;
-  color:#6b7280; margin-bottom:2px;
-}
-.mem-stat-value{
-  font-size:12.5px; font-weight:700; color:#211F1F;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-}
-
-.mem-groups-row{
-  display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;
-}
-.mem-group-chip{
-  font-size:10px; font-weight:700;
-  padding:3px 9px; border-radius:999px;
-  background:#211F1F; color:#DBD4B7;
-  border:1px solid #211F1F;
-}
-.mem-group-chip.mem-chip-off{
-  background:#fff; color:#b8b2a1; border-color:#d8d3c4;
-}
-
-.mem-empty{
-  grid-column:1 / -1;
-  text-align:center; padding:64px 24px;
-  border:2px dashed #211F1F; border-radius:20px;
-}
-
-.mem-pagination{ display:flex; justify-content:center; gap:8px; margin-top:32px; flex-wrap:wrap; }
-.mem-page-btn{
-  min-width:40px; height:40px; padding:0 12px;
-  font-weight:800; font-size:13px;
-  background:#fff; color:#211F1F;
-  border:2px solid #211F1F; border-radius:12px;
-  box-shadow:3px 3px 0px 0px #211F1F;
-  cursor:pointer; transition:transform .12s ease, box-shadow .12s ease;
-}
-.mem-page-btn:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0px 0px #211F1F; }
-.mem-page-btn.mem-page-active{ background:#211F1F; color:#F5F4EB; }
-
-.mem-stat-value {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #211F1F;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-  display: block;
-}
-
-.mem-stat-box {
-  background: #F5F4EB;
-  border: 2px solid #211F1F;
-  border-radius: 14px;
-  padding: 8px 10px;
-  min-width: 0;
-  overflow: hidden;
-}
-
-@media (max-width: 480px) {
-  .mem-stat-value {
-    font-size: 10px;
-    white-space: normal;
-    word-break: break-word;
-  }
-  .mem-stats { gap: 6px; }
-  .mem-stat-box { padding: 6px 8px; }
-  .mem-code.mem-channel { max-width: 130px; font-size: 11px; }
-}
-</style>
-
+<script src="bg-rotator.js"></script>
 </head>
 <body>
 
@@ -243,39 +65,37 @@
       <div class="text-gray-400 text-sm mt-1">Browse everyone registered on Exsub Group</div>
     </div>
 
+    <!-- ── STATS SECTION ── -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div class="mem-summary-card">
+        <div class="mem-summary-icon">👥</div>
+        <div class="mem-summary-label">Subscribers Work</div>
+        <div id="statSubsWork" class="mem-summary-value">0</div>
+      </div>
+      <div class="mem-summary-card">
+        <div class="mem-summary-icon">🎬</div>
+        <div class="mem-summary-label">Video Task</div>
+        <div id="statVideoWork" class="mem-summary-value">0</div>
+      </div>
+      <div class="mem-summary-card">
+        <div class="mem-summary-icon">⏱️</div>
+        <div class="mem-summary-label">Watchtime</div>
+        <div id="statWatchtimeWork" class="mem-summary-value">0</div>
+      </div>
+      <div class="mem-summary-card">
+        <div class="mem-summary-icon">💬</div>
+        <div class="mem-summary-label">Like & Comment</div>
+        <div id="statEngageWork" class="mem-summary-value">0</div>
+      </div>
+    </div>
 
-<!-- ── STATS SECTION ── -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-  <div class="card p-4 text-center bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-    <div class="text-lg mb-1">👥</div>
-    <div class="text-xs text-gray-500 font-bold uppercase">Subscribers Work</div>
-    <div id="statSubsWork" class="text-xl font-black text-[#211F1F]">0</div>
-  </div>
-  <div class="card p-4 text-center bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-    <div class="text-lg mb-1">🎬</div>
-    <div class="text-xs text-gray-500 font-bold uppercase">Video Task</div>
-    <div id="statVideoWork" class="text-xl font-black text-[#211F1F]">0</div>
-  </div>
-  <div class="card p-4 text-center bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-    <div class="text-lg mb-1">⏱️</div>
-    <div class="text-xs text-gray-500 font-bold uppercase">Watchtime</div>
-    <div id="statWatchtimeWork" class="text-xl font-black text-[#211F1F]">0</div>
-  </div>
-  <div class="card p-4 text-center bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-    <div class="text-lg mb-1">💬</div>
-    <div class="text-xs text-gray-500 font-bold uppercase">Like & Comment</div>
-    <div id="statEngageWork" class="text-xl font-black text-[#211F1F]">0</div>
-  </div>
-</div>
-
-<!-- ── COUNTRY STATS ── -->
-<div class="card p-5 mb-6 bg-white border-2 border-[#211F1F] rounded-2xl shadow-[3px_3px_0px_0px_#211F1F]">
-  <h3 class="text-sm font-black uppercase tracking-wider text-[#211F1F] mb-3">🌍 Members by Country</h3>
-  <div id="countryStats" class="flex flex-wrap gap-2">
-    <span class="text-gray-400 text-sm">Loading...</span>
-  </div>
-</div>
-
+    <!-- ── COUNTRY STATS ── -->
+    <div class="mem-country-panel">
+      <h3 class="text-sm font-black uppercase tracking-wider text-[#211F1F] mb-3">🌍 Members by Country</h3>
+      <div id="countryStats" class="flex flex-wrap gap-2">
+        <span class="text-gray-400 text-sm">Loading...</span>
+      </div>
+    </div>
 
     <!-- ── TOOLBAR ── -->
     <div class="mem-toolbar">
@@ -450,14 +270,14 @@ function renderCountryStats(countries) {
   const topCountries = entries.slice(0, 10);
 
   container.innerHTML = topCountries.map(([country, count]) => {
-    return `<span class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#F5F4EB] border-2 border-[#211F1F] rounded-full text-sm font-bold text-[#211F1F]">
+    return `<span class="mem-country-chip">
       <span>${country}</span>
-      <span class="bg-[#211F1F] text-[#F5F4EB] px-2 py-0.5 rounded-full text-xs">${count}</span>
+      <span class="mem-country-count">${count}</span>
     </span>`;
   }).join("");
 
   if (entries.length > 10) {
-    container.innerHTML += `<span class="inline-flex items-center px-3 py-1.5 bg-[#DBD4B7] border-2 border-[#211F1F] rounded-full text-sm font-bold text-[#211F1F]">
+    container.innerHTML += `<span class="mem-country-chip mem-country-more">
       +${entries.length - 10} more
     </span>`;
   }

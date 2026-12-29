@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Watch Task Guide — Exsub Group</title>
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="images/favicon-16x16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="images/android-chrome-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="navbar.css">
+<link rel="stylesheet" href="style.css">
+<script src="bg-rotator.js"></script>
+<style>
+:root { --cream:#F5F4EB; --mint:#ACD1C0; --sand:#DBD4B7; --ink:#211F1F; }
+* { font-family:'Inter',sans-serif; box-sizing:border-box; }
+body { background:var(--cream); color:var(--ink); overflow-x:hidden; }
+
+.guide-card { background:var(--cream); border:2px solid var(--ink); border-radius:20px; box-shadow:4px 4px 0px 0px var(--ink); padding:20px; margin-bottom:20px; }
+
+.video-wrap {
+  position:relative; width:100%; aspect-ratio:16/9;
+  border:3px solid var(--ink); border-radius:20px;
+  overflow:hidden; background:#111;
+  box-shadow:6px 6px 0px 0px var(--ink);
+  margin-bottom:20px;
+}
+.video-wrap iframe,
+.video-wrap video {
+  position:absolute; inset:0; width:100%; height:100%; border:0; display:block;
+}
+.video-placeholder {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:12px;
+  color:var(--cream); background:#211F1F; text-align:center; padding:20px;
+}
+.video-placeholder .icon { font-size:52px; }
+.video-placeholder .title { font-size:16px; font-weight:800; }
+.video-placeholder .desc { font-size:12px; opacity:0.75; max-width:400px; line-height:1.5; }
+
+.step {
+  display:flex; gap:14px; padding:14px;
+  border:2px solid var(--ink); border-radius:14px;
+  background:#fff; margin-bottom:12px;
+  box-shadow:3px 3px 0px 0px var(--ink);
+  transition:0.15s;
+}
+.step:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0px 0px var(--ink); }
+.step-num {
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800; color:#fff; flex-shrink:0;
+  border:2.5px solid var(--ink);
+}
+.step-num.s1 { background:#3b82f6; }
+.step-num.s2 { background:#8b5cf6; }
+.step-num.s3 { background:#f59e0b; }
+.step-num.s4 { background:#ef4444; }
+
+.step-body { flex:1; min-width:0; }
+.step-title { font-size:14px; font-weight:800; margin-bottom:4px; color:var(--ink); }
+.step-desc { font-size:12px; color:#6b7280; line-height:1.6; }
+.step-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; font-size:11px; color:#6b7280; }
+.step-meta .chip {
+  display:inline-flex; align-items:center; gap:4px;
+  background:var(--cream); border:1.5px solid var(--ink);
+  padding:3px 8px; border-radius:999px; font-weight:600;
+}
+
+.shot-example {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));
+  gap:10px; margin-top:10px;
+}
+.shot-example .shot {
+  position:relative; aspect-ratio:16/10;
+  border:2px solid var(--ink); border-radius:12px;
+  overflow:hidden; background:#f0f0f0;
+  cursor:pointer; transition:0.15s;
+}
+.shot-example .shot:hover { transform:translate(-2px,-2px); box-shadow:4px 4px 0px 0px var(--ink); }
+.shot-example .shot img { width:100%; height:100%; object-fit:cover; display:block; }
+.shot-example .shot .label {
+  position:absolute; top:6px; left:6px;
+  background:rgba(33,31,31,0.9); color:var(--cream);
+  font-size:10px; font-weight:700; padding:3px 8px; border-radius:6px;
+}
+.shot-placeholder {
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:6px; height:100%;
+  background:repeating-linear-gradient(45deg, #EAE9DF 0 10px, #F5F4EB 10px 20px);
+  color:#6b7280; font-size:11px; font-weight:600; text-align:center; padding:12px;
+}
+.shot-placeholder .icon { font-size:26px; }
+
+.callout {
+  border:2px solid var(--ink); border-radius:12px;
+  padding:12px 14px; font-size:12px; line-height:1.6;
+  margin-top:10px; font-weight:600;
+}
+.callout.warn   { background:#fef3c7; color:#92400e; }
+.callout.danger { background:#fee2e2; color:#991b1b; }
+.callout.ok     { background:#d1fae5; color:#065f46; }
+.callout.info   { background:#e0f2fe; color:#075985; }
+
+.tips { list-style:none; padding:0; }
+.tips li {
+  display:flex; gap:8px; padding:8px 0;
+  font-size:12.5px; color:#4b5563; line-height:1.55;
+  border-bottom:1px dashed rgba(33,31,31,0.15);
+}
+.tips li:last-child { border-bottom:none; }
+.tips li .icon { flex-shrink:0; font-size:14px; }
+
+.guide-section-title {
+  display:flex; align-items:center; gap:10px;
+  font-size:16px; font-weight:900; color:var(--ink);
+  margin-bottom:14px;
+}
+.guide-section-title .badge-ico {
+  width:32px; height:32px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--mint); border:2px solid var(--ink);
+  font-size:16px;
+}
+
+.back-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:10px 20px; background:var(--ink); color:var(--sand);
+  border:2px solid var(--ink); border-radius:14px;
+  font-size:13px; font-weight:700; text-decoration:none;
+  box-shadow:4px 4px 0px 0px var(--ink); transition:0.15s;
+}
+.back-btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0px 0px var(--ink); }
+
+.lightbox { position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; display:none; align-items:center; justify-content:center; padding:20px; flex-direction:column; gap:14px; }
+.lightbox.open { display:flex; }
+.lightbox img { max-width:min(95vw, 1400px); max-height:80vh; border-radius:12px; background:#111; }
+.lightbox .lb-close { position:absolute; top:20px; right:24px; width:44px; height:44px; background:var(--cream); color:var(--ink); border:2px solid var(--ink); border-radius:12px; font-size:22px; font-weight:800; cursor:pointer; box-shadow:3px 3px 0px 0px var(--mint); }
+
+#sessionGate {
+  position:fixed; inset:0; background:var(--cream); z-index:999;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px;
+  transition:opacity 0.35s ease;
+}
+#sessionGate.hide { opacity:0; pointer-events:none; }
+#sessionGate .spin { width:44px; height:44px; border:3px solid rgba(33,31,31,0.15); border-top-color:var(--ink); border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div id="sessionGate">
+  <div class="spin"></div>
+  <p style="color:#6b7280; font-size:13px; font-weight:500;">Loading…</p>
+</div>
+
+<div id="navbar-root"></div>
+<script src="navbar.js"></script>
+<script src="session-manager.js"></script>
+
+<main class="page-content relative z-10 pb-20 px-4">
+<main class="relative z-10 pt-5 pb-20 px-4">
+<div class="max-w-[900px] mx-auto">
+
+  <!-- HEADER -->
+  <div class="nb-dashboard-header">
+    <div class="nb-badge-container">
+      <div class="nb-status-card nb-status-static">
+        <span class="nb-card-icon">📘</span>
+        <span class="nb-card-title">Video Task Guide</span>
+      </div>
+      <a href="videotasks.html" class="nb-status-card nb-status-link">
+        <span class="nb-card-icon">📋</span>
+        <span class="nb-card-title">Back to Tasks</span>
+      </a>
+    </div>
+    <h1 class="text-4xl font-black text-[#211F1F]">Video Watch Task Guide</h1>
+    <div class="text-gray-400 text-sm mt-1 max-w-[700px]">
+      Watch the guide video below, then follow each step carefully. You must upload at least 3 screenshots, plus paste the comment you posted on the video.
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="video-wrap" id="guideVideo">
+    <!--
+      ═══════════════════════════════════════════════════════════════
+      ADMIN: replace the placeholder with your embed
+
+      YouTube:
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+
+      Local MP4:
+      <video controls src="video-guide.mp4"></video>
+      ═══════════════════════════════════════════════════════════════
+    -->
+    <div class="video-placeholder">
+      <div class="icon">🎬</div>
+      <div class="title">Guide Video</div>
+      <div class="desc">Admin will embed the walkthrough video here soon.</div>
+    </div>
+  </div>
+
+  <!-- WARNING -->
+  <div class="callout danger" style="margin-bottom:20px;">
+    ⚠️ <strong>Read this first:</strong> Do NOT skip watching the video. Do NOT submit fake screenshots. Your partner will watch your video back and must see the same level of activity — otherwise the exchange breaks.
+  </div>
+
+  <!-- WHAT YOU'LL DO -->
+  <div class="guide-card">
+    <div class="guide-section-title">
+      <span class="badge-ico">🎯</span>
+      <span>What you'll do for each task</span>
+    </div>
+    <ul class="tips">
+      <li><span class="icon">1️⃣</span><div>Click <strong>Open Task</strong> to validate and unlock it.</div></li>
+      <li><span class="icon">2️⃣</span><div>Watch the assigned video on YouTube — the full duration, without skipping.</div></li>
+      <li><span class="icon">3️⃣</span><div>Take <strong>at least 3 screenshots</strong> during the watch (start, middle, end).</div></li>
+      <li><span class="icon">4️⃣</span><div>Post a comment on the video (required — paste it when you submit proof).</div></li>
+      <li><span class="icon">5️⃣</span><div>Click <strong>Submit Proof</strong>, upload all screenshots, and paste your comment text.</div></li>
+      <li><span class="icon">6️⃣</span><div>Your partner then watches your video back — the exchange completes when both sides do.</div></li>
+    </ul>
+  </div>
+
+  <!-- THE SCREENSHOTS -->
+  <div class="guide-card">
+    <div class="guide-section-title">
+      <span class="badge-ico">📸</span>
+      <span>Required screenshots (minimum 3, but 4 is best)</span>
+    </div>
+
+    <!-- 1. Start -->
+    <div class="step">
+      <div class="step-num s1">1</div>
+      <div class="step-body">
+        <div class="step-title">Start Screenshot — Video at 0:00 / beginning</div>
+        <div class="step-desc">
+          Open the video. Take a screenshot at the very beginning showing the video title + player at 0:00.
+        </div>
+        <div class="step-meta">
+          <span class="chip">⏱ At 0:00</span>
+          <span class="chip">📺 Full player visible</span>
+          <span class="chip">🎬 Title visible</span>
+        </div>
+        <div class="shot-example">
+          <div class="shot" onclick="openLightbox(this)">
+            <div class="shot-placeholder">
+              <span class="icon">🖼️</span>
+              <span>Start screenshot example</span>
+              <span style="font-size:9px; opacity:.7;">Admin: replace with image</span>
+            </div>
+            <span class="label">Start</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Middle -->
+    <div class="step">
+      <div class="step-num s2">2</div>
+      <div class="step-body">
+        <div class="step-title">Middle Screenshot — Around Halfway</div>
+        <div class="step-desc">
+          Let the video play for a while. Take a screenshot showing the red playback bar near the middle of the video.
+        </div>
+        <div class="step-meta">
+          <span class="chip">⏱ Around halfway</span>
+          <span class="chip">▶ Still playing</span>
+        </div>
+        <div class="shot-example">
+          <div class="shot" onclick="openLightbox(this)">
+            <div class="shot-placeholder">
+              <span class="icon">🖼️</span>
+              <span>Middle screenshot example</span>
+              <span style="font-size:9px; opacity:.7;">Admin: replace with image</span>
+            </div>
+            <span class="label">Middle</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Progress -->
+    <div class="step">
+      <div class="step-num s3">3</div>
+      <div class="step-body">
+        <div class="step-title">Progress Screenshot — Optional, for longer videos</div>
+        <div class="step-desc">
+          If the video is long (10+ minutes), add extra screenshots between the middle and the end. Helps show continuous watching.
+        </div>
+        <div class="step-meta">
+          <span class="chip">⏱ Anywhere between middle and end</span>
+          <span class="chip">📸 Optional but recommended</span>
+        </div>
+        <div class="shot-example">
+          <div class="shot" onclick="openLightbox(this)">
+            <div class="shot-placeholder">
+              <span class="icon">🖼️</span>
+              <span>Progress screenshot example</span>
+              <span style="font-size:9px; opacity:.7;">Admin: replace with image</span>
+            </div>
+            <span class="label">Progress</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. End -->
+    <div class="step">
+      <div class="step-num s4">4</div>
+      <div class="step-body">
+        <div class="step-title">End Screenshot — Near the End (last 10s)</div>
+        <div class="step-desc">
+          Let the video play to the last few seconds. Take the final screenshot showing the red playback bar near the end.
+          <strong>Recommended:</strong> also post a comment on the video before taking this screenshot.
+        </div>
+        <div class="step-meta">
+          <span class="chip">⏱ Last 5–10s</span>
+          <span class="chip">▶ Playback near end</span>
+          <span class="chip">💬 Comment visible (recommended)</span>
+        </div>
+        <div class="shot-example">
+          <div class="shot" onclick="openLightbox(this)">
+            <div class="shot-placeholder">
+              <span class="icon">🖼️</span>
+              <span>End screenshot example</span>
+              <span style="font-size:9px; opacity:.7;">Admin: replace with image</span>
+            </div>
+            <span class="label">End</span>
+          </div>
+        </div>
+        <div class="callout warn" style="margin-top:14px;">
+          💬 <strong>Comment is required</strong> — paste the same comment text into the Submit Proof modal. It must be at least 5 words and relevant to the video.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="guide-card">
+    <div class="guide-section-title">
+      <span class="badge-ico">✅</span>
+      <span>Before you click Submit Proof — checklist</span>
+    </div>
+    <ul class="tips">
+      <li><span class="icon">☑️</span><div>Screenshot #1 shows the video at the very start (0:00).</div></li>
+      <li><span class="icon">☑️</span><div>Screenshot #2 shows the video at the middle of its duration.</div></li>
+      <li><span class="icon">☑️</span><div>Screenshot #3 shows the video near the end with the red playback bar almost complete.</div></li>
+      <li><span class="icon">☑️</span><div>All screenshots show the video player clearly — no cropping, no other app windows in front.</div></li>
+      <li><span class="icon">☑️</span><div>You posted a real comment on the video and pasted it into the comment box.</div></li>
+      <li><span class="icon">☑️</span><div>All screenshots are captured from the same video session (same video, same watch session).</div></li>
+    </ul>
+    <div class="callout ok">
+      🎯 Upload at least 3 screenshots together + paste the comment text when you submit proof.
+      Minimum 3 is required — but 4 or 5 screenshots make your proof much stronger.
+    </div>
+  </div>
+
+  <!-- COMMON MISTAKES -->
+  <div class="guide-card">
+    <div class="guide-section-title">
+      <span class="badge-ico">🚫</span>
+      <span>Common mistakes that get you flagged</span>
+    </div>
+    <ul class="tips">
+      <li><span class="icon">❌</span><div>Screenshots are blurry or cropped so the video player can't be seen.</div></li>
+      <li><span class="icon">❌</span><div>All screenshots look identical (same timestamp) — you didn't actually watch.</div></li>
+      <li><span class="icon">❌</span><div>Video title is different across screenshots (mixed from another task).</div></li>
+      <li><span class="icon">❌</span><div>No comment posted on the video.</div></li>
+      <li><span class="icon">❌</span><div>Video was played at 5x speed or skipped forward — easy to spot.</div></li>
+      <li><span class="icon">❌</span><div>Screenshots taken with a completely different device than usual (hard to verify).</div></li>
+    </ul>
+  </div>
+
+  <!-- BACK -->
+  <div style="text-align:center; margin-top:24px;">
+    <a href="videotasks.html" class="back-btn">← Back to Video Tasks</a>
+  </div>
+
+</div>
+</main>
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="Screenshot example">
+</div>
+
+<script>
+/* ── SESSION GUARD ── */
+(function () {
+  const uname = localStorage.getItem("username") || "";
+  const pwd   = localStorage.getItem("password") || "";
+  const ucode = localStorage.getItem("usercode") || "";
+  if (!uname || !pwd || !ucode) {
+    window.location.replace("signin.html");
+    return;
+  }
+  const gate = document.getElementById('sessionGate');
+  if (gate) {
+    gate.classList.add('hide');
+    setTimeout(() => gate.style.display = 'none', 400);
+  }
+})();
+
+/* ── LOGOUT ── */
+function logoutUser() {
+  if (!confirm("Are you sure you want to logout?")) return;
+  localStorage.clear();
+  sessionStorage.clear();
+  window.location.replace("signin.html");
+}
+
+/* ── LIGHTBOX ── */
+function openLightbox(shotEl) {
+  const img = shotEl.querySelector('img');
+  const ph  = shotEl.querySelector('.shot-placeholder');
+  const lb  = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  if (img && img.src) { lbImg.src = img.src; }
+  else if (ph) { return; }
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>

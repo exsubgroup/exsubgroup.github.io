@@ -509,3 +509,48 @@ svg {
     justify-content: flex-start;
   }
 }
+/* ══════════ SOFT 3D THEME (overrides) ══════════ */
+.sidebar{
+  background:linear-gradient(180deg,#F4EBDF,#E9DDCC);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:var(--shadow-lg);
+}
+.sidebar-brand{ background:transparent; border-bottom:1px solid var(--edge); }
+.sidebar-user-panel{ background:transparent; border-bottom:1px solid var(--edge); }
+.sidebar::-webkit-scrollbar-track{ background:transparent; }
+.sidebar::-webkit-scrollbar-thumb{ background:#B9A38A; border:0; border-radius:9px; }
+.sidebar-link,.sidebar-submenu a,.dropdown-item,.user-profile-trigger{ border:1px solid transparent; border-radius:14px; }
+.sidebar-link:hover,.sidebar-submenu a:hover,.dropdown-item:hover,.user-profile-trigger:hover{
+  background:linear-gradient(180deg,#FAF3EA,#EFE3D2); border-color:var(--edge);
+  transform:translateY(-1px); box-shadow:var(--shadow-sm);
+}
+.sidebar-link.active,.sidebar-submenu a.active,.user-profile-trigger.expanded{
+  background:linear-gradient(180deg,#DCCDEB,#CBB6DF);
+  border:1px solid var(--purple); box-shadow:var(--shadow-sm);
+}
+.sidebar-submenu{ border-left:2px solid var(--edge); }
+.sidebar-submenu.open{ max-height:700px; padding-right:4px; }
+/* stop flex from squashing menu items */
+.sidebar > *, .sidebar-nav > *{ flex-shrink:0; }
+.sidebar-link .link-icon-wrap svg{
+  box-sizing:content-box; padding:6px; border-radius:10px;
+  background:#F8F1E7; box-shadow:var(--shadow-xs);
+}
+.sidebar-link{ padding:8px 10px; }
+#navProfilePic{ border:2px solid #fff; box-shadow:var(--shadow-xs); }
+
+#mobileTopBar{
+  top:8px; left:8px; right:8px; border-radius:18px;
+  background:linear-gradient(180deg,#F6EEE3,#E9DDCC);
+  border:1px solid rgba(255,255,255,.55); box-shadow:var(--shadow-md);
+}
+#mobileTopBar button,#sidebarCloseBtn{
+  background:linear-gradient(180deg,#9483C7,#7A68B0); border-color:transparent; box-shadow:var(--shadow-xs);
+}
+#sidebarOverlay{ border:0; background:rgba(50,30,20,.5); }
+
+/* floating sidebar + matching content offset on desktop */
+@media (min-width:768px){
+  .sidebar{ top:16px; left:16px; height:calc(100vh - 32px); border-radius:24px; }
+  .page-content{ margin-left:calc(var(--sidebar-w) + 16px); }
+}

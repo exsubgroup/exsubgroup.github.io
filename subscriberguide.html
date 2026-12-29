@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscriber Task Guide — Exsub Group</title>
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="images/favicon-16x16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="images/android-chrome-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="navbar.css">
+<link rel="stylesheet" href="style.css">
+<script src="bg-rotator.js"></script>
+<style>
+:root { --cream:#F5F4EB; --mint:#ACD1C0; --sand:#DBD4B7; --ink:#211F1F; }
+* { font-family:'Inter',sans-serif; box-sizing:border-box; }
+body { background:var(--cream); color:var(--ink); overflow-x:hidden; }
+
+.guide-card { background:var(--cream); border:2px solid var(--ink); border-radius:20px; box-shadow:4px 4px 0px 0px var(--ink); padding:20px; margin-bottom:20px; }
+
+/* Video wrapper */
+.video-wrap {
+  position:relative; width:100%; aspect-ratio:16/9;
+  border:3px solid var(--ink); border-radius:20px;
+  overflow:hidden; background:#111;
+  box-shadow:6px 6px 0px 0px var(--ink);
+  margin-bottom:20px;
+}
+.video-wrap iframe,
+.video-wrap video {
+  position:absolute; inset:0; width:100%; height:100%; border:0; display:block;
+}
+.video-placeholder {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:12px;
+  color:var(--cream); background:#211F1F; text-align:center; padding:20px;
+}
+.video-placeholder .icon { font-size:52px; }
+.video-placeholder .title { font-size:16px; font-weight:800; }
+.video-placeholder .desc { font-size:12px; opacity:0.75; max-width:400px; line-height:1.5; }
+
+/* Steps */
+.step {
+  display:flex; gap:14px; padding:14px;
+  border:2px solid var(--ink); border-radius:14px;
+  background:#fff; margin-bottom:12px;
+  box-shadow:3px 3px 0px 0px var(--ink);
+  transition:0.15s;
+}
+.step:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0px 0px var(--ink); }
+.step-num {
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800; color:#fff; flex-shrink:0;
+  border:2.5px solid var(--ink);
+}
+.step-num.initial { background:#3b82f6; }
+.step-num.like    { background:#8b5cf6; }
+.step-num.subscribe { background:#f59e0b; }
+.step-num.final   { background:#ef4444; }
+
+.step-body { flex:1; min-width:0; }
+.step-title { font-size:14px; font-weight:800; margin-bottom:4px; color:var(--ink); }
+.step-desc { font-size:12px; color:#6b7280; line-height:1.6; }
+.step-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; font-size:11px; color:#6b7280; }
+.step-meta .chip {
+  display:inline-flex; align-items:center; gap:4px;
+  background:var(--cream); border:1.5px solid var(--ink);
+  padding:3px 8px; border-radius:999px; font-weight:600;
+}
+
+/* Screenshot example tiles */
+.shot-example {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));
+  gap:10px; margin-top:10px;
+}
+.shot-example .shot {
+  position:relative; aspect-ratio:16/10;
+  border:2px solid var(--ink); border-radius:12px;
+  overflow:hidden; background:#f0f0f0;
+  cursor:pointer; transition:0.15s;
+}
+.shot-example .shot:hover { transform:translate(-2px,-2px); box-shadow:4px 4px 0px 0px var(--ink); }
+.shot-example .shot img { width:100%; height:100%; object-fit:cover; display:block; }
+.shot-example .shot .label {
+  position:absolute; top:6px; left:6px;
+  background:rgba(33,31,31,0.9); color:var(--cream);
+  font-size:10px; font-weight:700; padding:3px 8px; border-radius:6px;
+}
+.shot-placeholder {
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:6px; height:100%;
+  background:repeating-linear-gradient(45deg, #EAE9DF 0 10px, #F5F4EB 10px 20px);
+  color:#6b7280; font-size:11px; font-weight:600; text-align:center; padding:12px;
+}
+.shot-placeholder .icon { font-size:26px; }
+
+/* Callouts */
+.callout {
+  border:2px solid var(--ink); border-radius:12px;
+  padding:12px 14px; font-size:12px; line-height:1.6;
+  margin-top:10px; font-weight:600;
+}
+.callout.warn   { background:#fef3c7; color:#92400e; }
+.callout.danger { background:#fee2e2; color:#991b1b; }
+.callout.ok     { background:#d1fae5; color:#065f46; }
+.callout.info   { background:#e0f2fe; color:#075985; }
+
+/* Tips list */
+.tips { list-style:none; padding:0; }
+.tips li {
+  display:flex; gap:8px; padding:8px 0;
+  font-size:12.5px; color:#4b5563; line-height:1.55;
+  border-bottom:1px dashed rgba(33,31,31,0.15);
+}
+.tips li:last-child { border-bottom:none; }
+.tips li .icon { flex-shrink:0; font-size:14px; }
+
+/* Section headers */
+.guide-section-title {
+  display:flex; align-items:center; gap:10px;
+  font-size:16px; font-weight:900; color:var(--ink);
+  margin-bottom:14px;
+}
+.guide-section-title .badge-ico {
+  width:32px; height:32px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--mint); border:2px solid var(--ink);
+  font-size:16px;
+}
+
+.back-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:10px 20px; background:var(--ink); color:var(--sand);
+  border:2px solid var(--ink); border-radius:14px;
+  font-size:13px; font-weight:700; text-decoration:none;
+  box-shadow:4px 4px 0px 0px var(--ink); transition:0.15s;
+}
+.back-btn:hover { transform:translate(2px,2px); box-shadow:2px 2px 0px 0px var(--ink); }
+
+/* Lightbox */
+.lightbox { position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; display:none; align-items:center; justify-content:center; padding:20px; flex-direction:column; gap:14px; }
+.lightbox.open { display:flex; }
+.lightbox img { max-width:min(95vw, 1400px); max-height:80vh; border-radius:12px; background:#111; }
+.lightbox .lb-close { position:absolute; top:20px; right:24px; width:44px; height:44px; background:var(--cream); color:var(--ink); border:2px solid var(--ink); border-radius:12px; font-size:22px; font-weight:800; cursor:pointer; box-shadow:3px 3px 0px 0px var(--mint); }
+
+/* Skeleton while session loads */
+#sessionGate {
+  position:fixed; inset:0; background:var(--cream); z-index:999;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px;
+  transition:opacity 0.35s ease;
+}
+#sessionGate.hide { opacity:0; pointer-events:none; }
+#sessionGate .spin { width:44px; height:44px; border:3px solid rgba(33,31,31,0.15); border-top-color:var(--ink); border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- Session gate (removed once verified) -->
+<div id="sessionGate">
+  <div class="spin"></div>
+  <p style="color:#6b7280; font-size:13px; font-weight:500;">Loading…</p>
+</div>
+
+<div id="navbar-root"></div>
+<script src="navbar.js"></script>
+<script src="session-manager.js"></script>
+
+<main class="page-content relative z-10 pb-20 px-4">
+<main class="relative z-10 pt-5 pb-20 px-4">
+<div class="max-w-[900px] mx-auto">
+
+  <!-- HEADER -->
+  <div class="nb-dashboard-header">
+    <div class="nb-badge-container">
+      <div class="nb-status-card nb-status-static">
+        <span class="nb-card-icon">📘</span>
+        <span class="nb-card-title">Subscriber Task Guide</span>
+      </div>
+      <a href="subscriberstask.html" class="nb-status-card nb-status-link">
+        <span class="nb-card-icon">📋</span>
+        <span class="nb-card-title">Back to Tasks</span>
+      </a>
+    </div>
+    <h1 class="text-4xl font-black text-[#211F1F]">Subscriber Task Guide</h1>
+    <div class="text-gray-400 text-sm mt-1 max-w-[700px]">
+      Watch the guide video below, then follow each step carefully. Take screenshots at each milestone — otherwise your proof will be rejected.
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="video-wrap" id="guideVideo">
+    <!--
+      ═══════════════════════════════════════════════════════════════
+      ADMIN: replace the placeholder with your embed
+
+      YouTube:
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+
+      Local MP4:
+      <video controls src="subscriber-guide.mp4"></video>
+      ═══════════════════════════════════════════════════════════════
+    -->
+    <div class="video-placeholder">
+      <div class="icon">🎬</div>
+      <div class="title">Guide Video</div>
+      <div class="desc">Admin will embed the walkthrough video here soon.</div>
+    </div>
+  </div>
+
+  <!-- WARNING -->
+  <div class="callout danger" style="margin-bottom:20px;">
+    ⚠️ <strong>Read this first:</strong> Do NOT unsubscribe anyone. Do NOT skip steps. Do NOT upload fake screenshots. Any of these = instant Cheating flag = suspension.
+  </div>
+
+  <!-- WHAT YOU'LL DO -->
+  <div class="guide-card">
+    <div class="guide-section-title">
+      <span class="badge-ico">🎯</span>
+      <span>What you'll do for each task</span>
+    </div>
+    <ul class="tips">
+      <li><span class="icon">1️⃣</span><div>Open the task and click <strong>Open Task</strong> to unlock it.</div></li>
+      <li><span class="icon">2️⃣</span><div>Subscribe to the target YouTube channel + turn on the 🔔 bell.</div></li>
+      <li><span class="icon">3️⃣</span><div>Watch the assigned video (at least 95% of its duration).</div></li>
+      <li><span class="icon">4️⃣</span><div>Like 👍 the video, post a comment, and take <strong>4 required screenshots</strong>.</div></li>
+      <li><span class="icon">5️⃣</span><div>Submit all 4 screenshots as one proof upload.</div></li>
+    </ul>
+  </div>
+
+  <!-- THE 4 SCREENSHOTS -->
+  <div class="guide-card">
+    <div class="guide-section-title">
+      <span class="badge-ico">📸</span>
+      <span>The 4 required screenshots</span>
+    </div>
+
+    <!-- 1. Initial -->
+    <div class="step">
+      <div class="step-num initial">1</div>
+      <div class="step-body">
+        <div class="step-title">Initial Screenshot — Video at 0:00</div>
+        <div class="step-desc">
+          Open the video. Pause it at the very start. Do <strong>NOT</strong> subscribe yet.
+          Take the screenshot only when the video title + player + 0:00 timestamp are all visible.
+        </div>
+        <div class="step-meta">
+          <span class="chip">⏱ At 0:00</span>
+          <span class="chip">🔕 Not subscribed yet</span>
+          <span class="chip">📺 Full player visible</span>
+        </div>
+        <div class="shot-example">
+          <div class="shot" onclick="openLightbox(this)">
+            <div class="shot-placeholder">
+              <span class="icon">🖼️</span>
+              <span>Initial screenshot example</span>
+              <span style="font-size:9px; opacity:.7;">Admin: replace with image</span>
+            </div>
+            <span class="label">Initial</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Like -->
+    <div class="step">
+      <div class="step-num like">2</div>
+      <div class="step-body">
+        <div class="step-title">Like Screenshot — 👍 Blue Thumbs-Up</div>
+        <div class="step-desc">
+          Click the Like button. It should turn <strong>blue</strong> (highlighted). Take a screenshot showing the
+          video title and the Like button in its active state.
+        </div>
+        <div class="step-meta">
+          <span class="chip">👍 Blue Like</span>
+          <span class="chip">📺 Video still playing</span>
+        </div>
+        <div class="shot-example">
+          <div class="shot" onclick="openLightbox(this)">
+            <div class="shot-placeholder">
+              <span class="icon">🖼️</span>
+              <span>Like screenshot example</span>
+              <span style="font-size:9px; opacity:.7;">Admin: replace with image</span>
+            </div>
+            <span class="label">Like</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Subscribe + Bell -->
+    <div class="step">
+      <div class="step-num subscribe">3</div>
+      <div class="step-body">
+        <div class="step-title">Subscribe + Bell Screenshot — 🔔</div>
+        <div class="step-desc">
+          Click <strong>Subscribe</strong>, then click the 🔔 <strong>Bell</strong> and choose <strong>All notifications</strong>.
+          Take a screenshot showing both icons — "Subscribed" state + the bell icon.
+        </div>
+        <div class="step-meta">
+          <span class="chip">✓ Subscribed</span>
+          <span class="chip">🔔 Bell enabled</span>
+          <span class="chip">📺 Channel name visible</span>
+        </div>
+        <div class="shot-example">
+          <div class="shot" onclick="openLightbox(this)">
+            <div class="shot-placeholder">
+              <span class="icon">🖼️</span>
+              <span>Subscribe + Bell example</span>
+              <span style="font-size:9px; opacity:.7;">Admin: replace with image</span>
+            </div>
+            <span class="label">Subscribe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Final -->
+    <div class="step">
+      <div class="step-num final">4</div>
+      <div class="step-body">
+        <div class="step-title">Final Screenshot — Near the End + Comment Posted</div>
+        <div class="step-desc">
+          Let the video play to the last few seconds. Post your comment.
+          Take the final screenshot showing:
+          <strong>Red playback bar near the end</strong> + Comment posted + Like (blue) + Subscribed state + Bell visible.
+        </div>
+        <div class="step-meta">
+          <span class="chip">⏱ Last 5–10s</span>
+          <span class="chip">💬 Comment visible</span>
+          <span class="chip">👍 Blue Like</span>
+          <span class="chip">🔔 Subscribed</span>
+        </div>
+        <div class="shot-example">
+          <div class="shot" onclick="openLightbox(this)">
+            <div class="shot-placeholder">
+              <span class="icon">🖼️</span>
+              <span>Final screenshot example</span>
+              <span style="font-size:9px; opacity:.7;">Admin: replace with image</span>
+            </div>
+            <span class="label">Final</span>
+          </div>
+        </div>
+        <div class="callout warn" style="margin-top:14px;">
+          💬 <strong>Comment requirement:</strong> Your comment must be at least 5 words, relevant to the video, and NOT a copy-paste generic line.
+          Spam comments will be flagged.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="guide-card">
+    <div class="guide-section-title">
+      <span class="badge-ico">✅</span>
+      <span>Before you click Submit Proof — checklist</span>
+    </div>
+    <ul class="tips">
+      <li><span class="icon">☑️</span><div>Screenshot 1 shows the video paused at <strong>0:00</strong> — no subscribe yet.</div></li>
+      <li><span class="icon">☑️</span><div>Screenshot 2 shows the video playing with <strong>blue Like</strong> active.</div></li>
+      <li><span class="icon">☑️</span><div>Screenshot 3 shows <strong>Subscribe + Bell</strong> both visible.</div></li>
+      <li><span class="icon">☑️</span><div>Screenshot 4 shows the video near the end + <strong>comment posted</strong> + Like + Subscribe + Bell all visible.</div></li>
+      <li><span class="icon">☑️</span><div>Comment text is at least 5 words, relevant, and not spam.</div></li>
+      <li><span class="icon">☑️</span><div>All 4 screenshots are captured <strong>from the same video session</strong> (no editing, no cropping).</div></li>
+    </ul>
+    <div class="callout ok">
+      🎯 Upload all 4 screenshots together + paste the same comment text into the comment box when you submit proof.
+    </div>
+  </div>
+
+  <!-- COMMON MISTAKES -->
+  <div class="guide-card">
+    <div class="guide-section-title">
+      <span class="badge-ico">🚫</span>
+      <span>Common mistakes that get you flagged</span>
+    </div>
+    <ul class="tips">
+      <li><span class="icon">❌</span><div>Screenshot too small / cropped so the video title can't be seen.</div></li>
+      <li><span class="icon">❌</span><div>Like button not blue (not actually liked).</div></li>
+      <li><span class="icon">❌</span><div>Bell icon not visible (only Subscribe was clicked, bell was skipped).</div></li>
+      <li><span class="icon">❌</span><div>Comment is missing from the final screenshot.</div></li>
+      <li><span class="icon">❌</span><div>Video still at the start in the "final" screenshot.</div></li>
+      <li><span class="icon">❌</span><div>Different videos in the 4 screenshots (screenshots from another task).</div></li>
+      <li><span class="icon">❌</span><div>Unsubscribing after submitting (instant suspension).</div></li>
+    </ul>
+  </div>
+
+  <!-- BACK -->
+  <div style="text-align:center; margin-top:24px;">
+    <a href="subscriberstask.html" class="back-btn">← Back to Subscriber Tasks</a>
+  </div>
+
+</div>
+</main>
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="Screenshot example">
+</div>
+
+<script>
+/* ── SESSION GUARD ── */
+(function () {
+  const uname = localStorage.getItem("username") || "";
+  const pwd   = localStorage.getItem("password") || "";
+  const ucode = localStorage.getItem("usercode") || "";
+  if (!uname || !pwd || !ucode) {
+    window.location.replace("signin.html");
+    return;
+  }
+  // Hide gate after session confirmed
+  const gate = document.getElementById('sessionGate');
+  if (gate) {
+    gate.classList.add('hide');
+    setTimeout(() => gate.style.display = 'none', 400);
+  }
+})();
+
+/* ── LOGOUT (used by navbar/session) ── */
+function logoutUser() {
+  if (!confirm("Are you sure you want to logout?")) return;
+  localStorage.clear();
+  sessionStorage.clear();
+  window.location.replace("signin.html");
+}
+
+/* ── LIGHTBOX ── */
+function openLightbox(shotEl) {
+  const img = shotEl.querySelector('img');
+  const ph  = shotEl.querySelector('.shot-placeholder');
+  const lb  = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  if (img && img.src) { lbImg.src = img.src; }
+  else if (ph) { return; }
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
