@@ -16,136 +16,16 @@
 <link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
 <script src="bg-rotator.js"></script>
-<style>
-:root { --bg:#F5F4EB; --ink:#211F1F; --mint:#ACD1C0; --sand:#DBD4B7; --muted:#6b7280; }
-* { font-family:'Inter',sans-serif; box-sizing:border-box; margin:0; padding:0; }
-body { background:var(--bg); color:var(--ink); overflow-x:hidden; }
-
-.card { background:#F5F4EB; border:2px solid #211F1F; border-radius:20px; box-shadow:4px 4px 0px 0px #211F1F; }
-.video-card { background:#fff; border:2px solid #211F1F; border-radius:20px; box-shadow:4px 4px 0px 0px #211F1F; transition:0.2s ease; overflow:hidden; display:flex; flex-direction:column; }
-.video-card:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0px 0px #211F1F; }
-.video-card.selected-card { border-color:#16a34a; background:#f0fdf4; box-shadow:4px 4px 0px 0px #16a34a; }
-.video-card.selected-card:hover { box-shadow:6px 6px 0px 0px #16a34a; transform:none; }
-.text-muted { color:var(--muted); }
-
-.btn-purple { background:#211F1F; color:#DBD4B7; border:2px solid #211F1F; border-radius:14px; box-shadow:3px 3px 0 0 #211F1F; transition:.15s; cursor:pointer; font-weight:700; }
-.btn-purple:hover:not(:disabled) { transform:translate(-1px,-1px); box-shadow:4px 4px 0 0 #211F1F; }
-.btn-purple:disabled { opacity:.4; cursor:not-allowed; }
-
-.btn-outline { background:#F5F4EB; border:2px solid #211F1F; color:#211F1F; border-radius:14px; transition:.15s; cursor:pointer; font-weight:700; }
-.btn-outline:hover:not(:disabled) { background:var(--sand); }
-.btn-outline:disabled { opacity:.4; cursor:not-allowed; }
-
-.btn-teal { background:var(--mint); color:#211F1F; border:2px solid #211F1F; border-radius:14px; box-shadow:3px 3px 0 0 #211F1F; transition:.15s; cursor:pointer; font-weight:700; }
-.btn-teal:hover:not(:disabled) { transform:translate(-1px,-1px); box-shadow:4px 4px 0 0 #211F1F; }
-
-.btn-amber { background:#fbbf24; color:#211F1F; border:2px solid #211F1F; border-radius:14px; box-shadow:3px 3px 0 0 #211F1F; transition:.15s; cursor:pointer; font-weight:700; }
-.btn-amber:hover:not(:disabled) { transform:translate(-1px,-1px); box-shadow:4px 4px 0 0 #211F1F; }
-
-.btn-green { background:#16a34a; color:#fff; border:2px solid #211F1F; border-radius:14px; box-shadow:3px 3px 0 0 #211F1F; transition:.15s; cursor:pointer; font-weight:700; }
-.btn-green:hover:not(:disabled) { transform:translate(-1px,-1px); box-shadow:4px 4px 0 0 #211F1F; }
-
-.btn-red { background:#ef4444; color:#fff; border:2px solid #211F1F; border-radius:14px; box-shadow:3px 3px 0 0 #211F1F; transition:.15s; cursor:pointer; font-weight:700; }
-
-.filter-tab { background:#fff; border:2px solid #211F1F; transition:.2s; color:var(--ink); cursor:pointer; white-space:nowrap; }
-.filter-tab:hover { background:var(--sand); }
-.filter-tab.active { background:#211F1F; border-color:#211F1F; color:#fff; }
-
-.status-badge { display:inline-flex; align-items:center; gap:5px; font-size:11px; padding:3px 10px; border-radius:999px; font-weight:700; border:1px solid #211F1F; }
-.dot { width:7px; height:7px; border-radius:50%; display:inline-block; flex-shrink:0; }
-
-.skeleton { background:linear-gradient(90deg,#eceadd 25%,#ddd9c4 50%,#eceadd 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:20px; border:2px solid #211F1F; }
-@keyframes shimmer { 0% { background-position:200% 0 } 100% { background-position:-200% 0 } }
-
-.spinner { width:44px; height:44px; border-radius:50%; border:3px solid rgba(33,31,31,0.15); border-top-color:#211F1F; animation:spin .8s linear infinite; }
-@keyframes spin { to { transform:rotate(360deg); } }
-
-#toast { position:fixed; bottom:24px; right:24px; z-index:999; background:#211F1F; color:#DBD4B7; padding:13px 22px; border-radius:14px; font-size:13px; font-weight:700; border:2px solid #211F1F; transform:translateY(80px); opacity:0; transition:.3s; pointer-events:none; max-width:340px; }
-#toast.show { transform:translateY(0); opacity:1; }
-#toast.error { background:#ef4444; color:#fff; }
-
-#pageLoader { position:fixed; inset:0; background:var(--bg); z-index:300; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; transition:opacity .4s; }
-#pageLoader.hidden { opacity:0; pointer-events:none; }
-
-.video-thumb-wrap { position:relative; width:100%; aspect-ratio:16/9; background:#e8e5d8; border-bottom:2px solid #211F1F; overflow:hidden; }
-.video-thumb-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
-.video-thumb-wrap .play-badge { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(33,31,31,0.08); font-size:30px; }
-.duration-chip { position:absolute; bottom:8px; right:8px; background:#211F1F; color:#fff; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:6px; }
-.type-chip { position:absolute; bottom:8px; left:8px; background:rgba(255,255,255,0.92); color:#211F1F; font-size:10px; font-weight:800; padding:2px 8px; border-radius:6px; border:1px solid #211F1F; text-transform:uppercase; }
-
-.selected-badge-corner {
-  position:absolute; top:8px; right:8px;
-  background:#16a34a; color:#fff; font-size:10px; font-weight:800;
-  padding:3px 9px; border-radius:6px; border:1px solid #211F1F;
-  letter-spacing:0.03em; text-transform:uppercase;
-}
-
-.hashtag-callout { background:#fef3c7; border:2px solid #d97706; border-radius:16px; box-shadow:4px 4px 0 0 #d97706; padding:16px 20px; margin-bottom:20px; display:flex; align-items:flex-start; gap:12px; }
-.hashtag-callout .icon { font-size:26px; flex-shrink:0; }
-.hashtag-callout .text { font-size:13px; line-height:1.55; color:#78350f; }
-.hashtag-callout .text strong { color:#92400e; }
-
-.rule-item { display:flex; align-items:flex-start; gap:8px; margin-top:6px; }
-.rule-item .rule-num { flex-shrink:0; width:20px; height:20px; border-radius:50%; background:#d97706; color:#fff; font-weight:800; font-size:11px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
-
-.action-bar {
-  background:var(--mint);
-  border:2px solid #211F1F;
-  border-radius:16px;
-  box-shadow:4px 4px 0 0 #211F1F;
-  padding:16px 20px;
-  margin-bottom:20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  flex-wrap:wrap;
-}
-.action-bar .ab-title { font-weight:800; font-size:14px; color:#211F1F; }
-.action-bar .ab-sub { font-size:12px; color:#4b5563; margin-top:2px; }
-.action-bar .ab-btns { display:flex; gap:10px; flex-wrap:wrap; }
-
-.stat-box { background:#fff; border:2px solid #211F1F; border-radius:14px; padding:12px 16px; text-align:center; min-width:110px; }
-.stat-box .k { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#6b7280; margin-bottom:4px; }
-.stat-box .v { font-size:18px; font-weight:800; color:#211F1F; }
-.stat-box .gained { font-size:11px; font-weight:700; color:#16a34a; margin-top:2px; }
-
-.countdown-bar {
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
-  background:#F5F4EB; border:2px dashed #211F1F; border-radius:14px;
-  padding:10px 14px; margin-top:12px;
-}
-.countdown-bar .cd-days { font-size:22px; font-weight:900; color:#211F1F; }
-.countdown-bar .cd-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#6b7280; }
-
-.history-item {
-  background:#fff; border:2px solid #211F1F; border-radius:14px;
-  padding:12px 16px; margin-bottom:10px;
-  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-}
-.history-item .h-idx {
-  flex-shrink:0; width:28px; height:28px; border-radius:50%;
-  background:#211F1F; color:#DBD4B7; font-weight:800; font-size:12px;
-  display:flex; align-items:center; justify-content:center;
-}
-.history-item .h-body { flex:1; min-width:0; }
-.history-item .h-title { font-size:13px; font-weight:800; color:#211F1F; }
-
-.swal2-popup { background:#F5F4EB !important; border:2px solid #211F1F !important; color:#211F1F !important; border-radius:20px !important; box-shadow:6px 6px 0 0 #211F1F !important; font-family:'Inter',sans-serif !important; }
-.swal2-title { color:#211F1F !important; }
-.swal2-html-container { color:#4b5563 !important; }
-.swal2-confirm { background:#211F1F !important; color:#DBD4B7 !important; border-radius:12px !important; font-weight:700 !important; }
-.swal2-cancel { background:#F5F4EB !important; border:2px solid #211F1F !important; color:#211F1F !important; border-radius:12px !important; font-weight:700 !important; }
-</style>
 </head>
 <body>
 
-<div id="pageLoader">
+<!-- PAGE LOADER -->
+<div id="pageLoader" class="eng-loader">
   <div class="spinner"></div>
-  <p class="text-muted text-sm">Loading your engagement videos…</p>
+  <p class="eng-loader-text">Loading your engagement videos…</p>
 </div>
 
-<div id="toast"></div>
+<div id="toast" class="vid-toast"></div>
 
 <div id="navbar-root"></div>
 <script src="navbar.js"></script>
@@ -155,7 +35,7 @@ body { background:var(--bg); color:var(--ink); overflow-x:hidden; }
 <main class="relative z-10 pt-5 pb-5 px-4">
 <div class="max-w-[1200px] mx-auto">
 
-  <!-- HEADER -->
+  <!-- ── HEADER ── -->
   <div class="nb-dashboard-header">
     <div class="nb-badge-container">
       <div class="nb-status-card nb-status-static">
@@ -165,67 +45,68 @@ body { background:var(--bg); color:var(--ink); overflow-x:hidden; }
       <div class="nb-status-card">
         <span class="nb-card-icon">🎯</span>
         <span class="nb-card-title">Selected</span>
-        <span id="badgeSelected" class="nb-pill" style="background:#dcfce7;color:#166534;border-color:#166534;">No</span>
+        <span id="badgeSelected" class="nb-pill" style="background: var(--mint); color: #1F4A2D;">No</span>
       </div>
-      <a href="channels.html"  target="_blank" rel="noopener noreferrer" class="nb-status-card nb-status-link">
+      <a href="channels.html" target="_blank" rel="noopener noreferrer" class="nb-status-card nb-status-link">
         <span class="nb-card-icon">📢</span>
         <span class="nb-card-title">Channel Settings</span>
       </a>
     </div>
-    <h1 class="text-4xl font-black text-[#211F1F]">Engagement Videos</h1>
-    <div class="text-gray-500 text-sm mt-1 leading-6">
-      Pick <strong class="text-[#211F1F]">one video</strong> for the Engagement Group — your video will receive likes and comments from other members.
-      Once selected, your video stays locked for <strong class="text-[#211F1F]">30 days</strong>.
+    <h1 class="text-4xl font-black" style="color: var(--ink);">Engagement Videos</h1>
+    <div class="text-sm mt-1 leading-6" style="color: var(--muted);">
+      Pick <strong style="color: var(--ink);">one video</strong> for the Engagement Group — your video will receive likes and comments from other members.
+      Once selected, your video stays locked for <strong style="color: var(--ink);">30 days</strong>.
     </div>
   </div>
 
-  <!-- RULES CALLOUT -->
-  <div class="hashtag-callout">
-    <span class="icon">📌</span>
-    <div class="text">
+  <!-- ── RULES CALLOUT ── -->
+  <div class="vid-callout">
+    <span class="vid-callout-icon">📌</span>
+    <div class="vid-callout-text">
       <strong>Engagement Video Rules:</strong>
-      <div class="rule-item">
-        <span class="rule-num">1</span>
+      <div class="vid-rule-item">
+        <span class="vid-rule-num">1</span>
         <span>You must have <strong>at least one video</strong> (long or short) on your promotional channel.</span>
       </div>
-      <div class="rule-item">
-        <span class="rule-num">2</span>
+      <div class="vid-rule-item">
+        <span class="vid-rule-num">2</span>
         <span>Only <strong>one video</strong> can be active at a time.</span>
       </div>
-      <div class="rule-item">
-        <span class="rule-num">3</span>
+      <div class="vid-rule-item">
+        <span class="vid-rule-num">3</span>
         <span>Once selected, your video is <strong>locked for 30 days</strong>. After that, you can switch.</span>
       </div>
-      <div class="rule-item">
-        <span class="rule-num">4</span>
+      <div class="vid-rule-item">
+        <span class="vid-rule-num">4</span>
         <span>You can pick <strong>Manually</strong> or let the <strong>System pick randomly</strong> for you.</span>
       </div>
     </div>
   </div>
 
-  <!-- TABS -->
-  <div class="flex flex-wrap gap-2 mb-6">
-    <button id="tab-selected" class="filter-tab active px-5 py-2.5 rounded-2xl text-sm font-medium" data-tab="selected" onclick="switchTab('selected')">🎯 My Selected Video</button>
-    <button id="tab-videos" class="filter-tab px-5 py-2.5 rounded-2xl text-sm font-medium" data-tab="videos" onclick="switchTab('videos')">🎬 My Videos</button>
+  <!-- ── TABS ── -->
+  <div class="vid-tabs">
+    <button id="tab-selected" class="vid-tab active" data-tab="selected" onclick="switchTab('selected')">🎯 My Selected Video</button>
+    <button id="tab-videos" class="vid-tab" data-tab="videos" onclick="switchTab('videos')">🎬 My Videos</button>
   </div>
 
   <!-- ═══════════ TAB 1: SELECTED ═══════════ -->
   <div id="pane-selected">
-    <div id="selectedLoading" class="skeleton h-[300px] mb-6"></div>
 
-    <div id="noSelection" class="hidden card rounded-3xl p-14 text-center">
-      <div class="text-6xl mb-4">🎯</div>
-      <h3 class="text-xl font-semibold mb-2">No Video Selected Yet</h3>
-      <p class="text-muted text-sm mb-7 leading-relaxed max-w-lg mx-auto">
-        You haven't picked an engagement video yet. Head to the <strong class="text-[#211F1F]">My Videos</strong> tab and pick one — or let the system pick randomly.
+    <div id="selectedLoading" class="vid-skeleton" style="height: 300px; margin-bottom: 24px;"></div>
+
+    <div id="noSelection" class="hidden eng-empty">
+      <span class="eng-empty-icon">🎯</span>
+      <h3 class="eng-empty-title">No Video Selected Yet</h3>
+      <p class="eng-empty-desc">
+        You haven't picked an engagement video yet. Head to the <strong style="color: var(--ink);">My Videos</strong> tab and pick one — or let the system pick randomly.
       </p>
-      <button onclick="switchTab('videos')" class="btn-purple px-8 py-3 rounded-2xl font-semibold text-sm">Choose a Video →</button>
+      <button onclick="switchTab('videos')" class="btn-retro btn-charcoal">Choose a Video →</button>
     </div>
 
     <div id="selectedContent" class="hidden"></div>
 
-    <div id="historyWrap" class="hidden mt-8">
-      <h3 class="text-xl font-bold mb-4">📜 History</h3>
+    <div id="historyWrap" class="hidden" style="margin-top: 32px;">
+      <h3 class="text-xl font-black" style="color: var(--ink); margin-bottom: 16px;">📜 History</h3>
       <div id="historyList"></div>
     </div>
   </div>
@@ -233,49 +114,53 @@ body { background:var(--bg); color:var(--ink); overflow-x:hidden; }
   <!-- ═══════════ TAB 2: MY VIDEOS ═══════════ -->
   <div id="pane-videos" class="hidden">
 
-    <!-- ACTION BAR -->
-    <div id="actionBar" class="action-bar">
-      <div>
-        <div class="ab-title">🎯 How do you want to select?</div>
-        <div class="ab-sub">Pick a specific video yourself, or let the system choose one randomly.</div>
+    <!-- ── ACTION BAR ── -->
+    <div id="actionBar" class="eng-action-bar">
+      <div class="eng-action-bar-text">
+        <div class="eng-action-bar-title">🎯 How do you want to select?</div>
+        <div class="eng-action-bar-sub">Pick a specific video yourself, or let the system choose one randomly.</div>
       </div>
-      <div class="ab-btns">
-        <button onclick="switchTab('videos')" class="btn-outline px-5 py-2.5 rounded-2xl text-sm">✋ Pick Manually (browse below)</button>
-        <button onclick="doAutoPick()" id="autoPickBtn" class="btn-purple px-5 py-2.5 rounded-2xl text-sm">🎲 Let System Pick</button>
+      <div class="eng-action-bar-btns">
+        <button onclick="switchTab('videos')" class="btn-retro btn-sand">✋ Pick Manually</button>
+        <button onclick="doAutoPick()" id="autoPickBtn" class="btn-retro btn-charcoal">🎲 Let System Pick</button>
       </div>
     </div>
 
-    <!-- SEARCH + FILTER -->
-    <div class="flex flex-col sm:flex-row gap-3 mb-5">
-      <div class="relative flex-1">
-        <input id="searchInput" type="text" placeholder="Search by title…" oninput="onSearch()" style="width:100%;padding:11px 16px 11px 42px;border:2px solid #211F1F;border-radius:14px;background:#fff;font-size:13px;font-weight:600;outline:none;" />
-        <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;opacity:0.6;">🔍</span>
+    <!-- ── SEARCH + FILTER ── -->
+    <div class="eng-filter-bar">
+      <div class="eng-search-wrap">
+        <span class="eng-search-icon">🔍</span>
+        <input id="searchInput" type="text" class="eng-search-input" placeholder="Search by title…" oninput="onSearch()">
       </div>
-      <select id="typeFilter" onchange="onFilter()" style="padding:11px 16px;border:2px solid #211F1F;border-radius:14px;background:#fff;font-size:13px;font-weight:700;cursor:pointer;outline:none;">
+      <select id="typeFilter" class="eng-select" onchange="onFilter()">
         <option value="All">All Types</option>
         <option value="Long">📐 Long Only</option>
         <option value="Short">⚡ Short Only</option>
       </select>
-      <select id="statusFilter" onchange="onFilter()" style="padding:11px 16px;border:2px solid #211F1F;border-radius:14px;background:#fff;font-size:13px;font-weight:700;cursor:pointer;outline:none;">
+      <select id="statusFilter" class="eng-select" onchange="onFilter()">
         <option value="All">All Statuses</option>
         <option value="Ready">✅ Ready</option>
         <option value="NotReady">⏸️ Not Ready</option>
       </select>
     </div>
 
-    <p class="text-muted text-xs font-semibold mb-3" id="videoCounter">Showing 0 videos</p>
+    <p class="eng-counter" id="videoCounter">Showing 0 videos</p>
 
-    <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-      <div class="skeleton h-[280px]"></div>
-      <div class="skeleton h-[280px]"></div>
-      <div class="skeleton h-[280px]"></div>
+    <!-- ── VIDEO GRID ── -->
+    <div id="videoGrid" class="vid-grid">
+      <div class="vid-skeleton" style="height: 280px;"></div>
+      <div class="vid-skeleton" style="height: 280px;"></div>
+      <div class="vid-skeleton" style="height: 280px;"></div>
     </div>
 
-    <div id="emptyVideos" class="hidden card rounded-3xl p-14 text-center mt-4">
-      <div class="text-5xl mb-4">📭</div>
-      <h3 class="text-xl font-semibold mb-2">No Videos Found</h3>
-      <p class="text-muted text-sm mb-6">Import videos from your promotional channel first.</p>
-      <a href="longvideos.html" class="btn-purple px-8 py-3 rounded-2xl font-semibold text-sm inline-block">→ Import Videos</a>
+    <!-- ── EMPTY ── -->
+    <div id="emptyVideos" class="hidden eng-empty" style="margin-top: 16px;">
+      <span class="eng-empty-icon">📭</span>
+      <h3 class="eng-empty-title">No Videos Found</h3>
+      <p class="eng-empty-desc">
+        Import videos from your promotional channel first.
+      </p>
+      <a href="longvideos.html" class="btn-retro btn-charcoal" style="text-decoration:none;">→ Import Videos</a>
     </div>
   </div>
 
@@ -311,33 +196,36 @@ let searchQuery = '';
 /* ────────────────────────────────────────
    HELPERS
 ──────────────────────────────────────── */
-function show(id){ const el=document.getElementById(id); if(el) el.classList.remove('hidden'); }
-function hide(id){ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }
+function show(id) { const el = document.getElementById(id); if (el) el.classList.remove('hidden'); }
+function hide(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
 
-function showToast(msg, isError=false){
+function showToast(msg, isError = false) {
   const t = document.getElementById('toast');
   t.textContent = msg;
-  t.className = isError ? 'error show' : 'show';
-  setTimeout(()=>{ t.className=''; }, 3200);
+  t.className   = isError ? 'vid-toast error show' : 'vid-toast show';
+  setTimeout(() => { t.className = 'vid-toast'; }, 3200);
 }
 
-function hideLoader(){
+function hideLoader() {
   const l = document.getElementById('pageLoader');
-  if (l) { l.classList.add('hidden'); setTimeout(()=>l.style.display='none', 400); }
+  if (l) {
+    l.classList.add('hidden');
+    setTimeout(() => l.style.display = 'none', 400);
+  }
 }
 
-function escapeHtml(s){
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-function fmtDate(v){
+function fmtDate(v) {
   if (!v) return '—';
   const d = new Date(v);
   if (isNaN(d)) return String(v);
-  return d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
-function fmtDuration(sec){
+function fmtDuration(sec) {
   const n = Number(sec) || 0;
   if (n < 60) return n + ' sec';
   const m = Math.floor(n / 60);
@@ -367,7 +255,7 @@ async function callPost(body) {
    TABS
 ──────────────────────────────────────── */
 function switchTab(tab) {
-  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.vid-tab').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + tab).classList.add('active');
 
   if (tab === 'selected') {
@@ -400,15 +288,14 @@ async function loadSelected() {
   const data = await callApi('getMyEngagementSelection');
 
   if (!data.success) {
-    // Not enrolled / suspended / etc.
     if (data.notEnrolled || data.notActive || data.suspended) {
       document.querySelector('main').innerHTML = `
         <div class="max-w-[700px] mx-auto text-center py-20">
-          <div class="card rounded-3xl p-12">
-            <div class="text-6xl mb-4">${data.notEnrolled ? '📢' : (data.suspended ? '🚫' : '⛔')}</div>
-            <h2 class="text-2xl font-bold mb-2">${data.notEnrolled ? 'Not Enrolled' : (data.suspended ? 'Account Suspended' : 'Account Inactive')}</h2>
-            <p class="text-muted text-sm mb-6">${escapeHtml(data.message || '')}</p>
-            <a href="groups.html" class="btn-purple px-8 py-3 rounded-2xl inline-block">👥 Go to Groups</a>
+          <div class="eng-empty">
+            <span class="eng-empty-icon">${data.notEnrolled ? '📢' : (data.suspended ? '🚫' : '⛔')}</span>
+            <h3 class="eng-empty-title">${data.notEnrolled ? 'Not Enrolled' : (data.suspended ? 'Account Suspended' : 'Account Inactive')}</h3>
+            <p class="eng-empty-desc">${escapeHtml(data.message || '')}</p>
+            <a href="groups.html" class="btn-retro btn-charcoal" style="text-decoration:none;">👥 Go to Groups</a>
           </div>
         </div>`;
       return;
@@ -444,93 +331,88 @@ async function loadSelected() {
 function renderSelected(c) {
   const el = document.getElementById('selectedContent');
 
-  const statusColor = c.IsActive ? '#16a34a' : '#ef4444';
+  const statusClass = c.IsActive ? 'eng-badge-active' : 'eng-badge-expired';
   const statusLabel = c.IsActive ? 'Active' : (c.Status === 'VideoDead' ? 'Video Dead' : 'Expired');
+
   const modeBadge = c.SelectionMode === 'Auto'
-    ? `<span class="status-badge" style="background:#fef3c7;color:#92400e;">🎲 Auto-selected</span>`
-    : `<span class="status-badge" style="background:#dbeafe;color:#1e40af;">✋ You picked this</span>`;
+    ? `<span class="vid-status-badge eng-badge-auto">🎲 Auto-selected</span>`
+    : `<span class="vid-status-badge eng-badge-manual">✋ You picked this</span>`;
 
   const liveLikes = c.LiveLikes || 0;
   const liveComments = c.LiveComments || 0;
-  const baseLikes = c.BaselineLikes || 0;
-  const baseComments = c.BaselineComments || 0;
   const gainedLikes = c.GainedLikes || 0;
   const gainedComments = c.GainedComments || 0;
 
-  const canSwitch = c.DaysRemaining <= 0 || !c.IsActive;
-
   el.innerHTML = `
-    <div class="card rounded-3xl p-6">
-      <div class="flex flex-col lg:flex-row gap-6">
-        <!-- Thumbnail -->
-        <div style="flex-shrink:0; max-width:320px; width:100%;">
-          <div style="position:relative;width:100%;aspect-ratio:16/9;background:#e8e5d8;border:2px solid #211F1F;border-radius:16px;overflow:hidden;">
-            ${c.VideoThumbnail ? `<img src="${escapeHtml(c.VideoThumbnail)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:44px;">🎬</div>`}
-            <span class="duration-chip">${fmtDuration(c.VideoDuration)}</span>
-            <span class="type-chip">${escapeHtml(c.VideoType || 'Long')}</span>
+    <div class="eng-selected-card">
+      <div class="eng-selected-grid">
+        <div class="eng-selected-thumb">
+          <div class="eng-selected-thumb-inner">
+            ${c.VideoThumbnail
+              ? `<img src="${escapeHtml(c.VideoThumbnail)}" alt="">`
+              : `<div class="eng-selected-thumb-placeholder">🎬</div>`}
+            <span class="vid-duration-chip">${fmtDuration(c.VideoDuration)}</span>
+            <span class="pl-type-chip">${escapeHtml(c.VideoType || 'Long')}</span>
           </div>
         </div>
 
-        <!-- Info -->
-        <div style="flex:1; min-width:0;">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="status-badge" style="background:${c.IsActive ? '#dcfce7' : '#fee2e2'};color:${statusColor};border-color:${statusColor};">
-              <span class="dot" style="background:${statusColor};"></span>${statusLabel}
+        <div class="eng-selected-info">
+          <div class="eng-badge-row">
+            <span class="vid-status-badge ${statusClass}">
+              <span class="vid-dot" style="background: currentColor;"></span>${statusLabel}
             </span>
             ${modeBadge}
           </div>
 
-          <h2 class="text-xl font-bold mb-2" style="overflow-wrap:anywhere;">${escapeHtml(c.VideoTitle || 'Untitled Video')}</h2>
-          <div class="font-mono text-xs text-muted mb-3">${escapeHtml(c.VideoID)}</div>
+          <h2 class="eng-title">${escapeHtml(c.VideoTitle || 'Untitled Video')}</h2>
+          <div class="eng-video-id">${escapeHtml(c.VideoID)}</div>
 
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-            <div class="stat-box">
-              <div class="k">❤️ Likes</div>
-              <div class="v">${liveLikes}</div>
-              <div class="gained">${gainedLikes >= 0 ? '+' : ''}${gainedLikes}</div>
+          <div class="eng-stat-grid">
+            <div class="eng-stat-box">
+              <div class="eng-stat-label">❤️ Likes</div>
+              <div class="eng-stat-value">${liveLikes}</div>
+              <div class="eng-stat-gained">${gainedLikes >= 0 ? '+' : ''}${gainedLikes}</div>
             </div>
-            <div class="stat-box">
-              <div class="k">💬 Comments</div>
-              <div class="v">${liveComments}</div>
-              <div class="gained">${gainedComments >= 0 ? '+' : ''}${gainedComments}</div>
+            <div class="eng-stat-box">
+              <div class="eng-stat-label">💬 Comments</div>
+              <div class="eng-stat-value">${liveComments}</div>
+              <div class="eng-stat-gained">${gainedComments >= 0 ? '+' : ''}${gainedComments}</div>
             </div>
-            <div class="stat-box">
-              <div class="k">📅 Selected</div>
-              <div class="v" style="font-size:12px;">${fmtDate(c.DateSelected)}</div>
+            <div class="eng-stat-box">
+              <div class="eng-stat-label">📅 Selected</div>
+              <div class="eng-stat-value eng-stat-value--sm">${fmtDate(c.DateSelected)}</div>
             </div>
-            <div class="stat-box">
-              <div class="k">⏰ Expires</div>
-              <div class="v" style="font-size:12px;">${fmtDate(c.ExpiresDate)}</div>
+            <div class="eng-stat-box">
+              <div class="eng-stat-label">⏰ Expires</div>
+              <div class="eng-stat-value eng-stat-value--sm">${fmtDate(c.ExpiresDate)}</div>
             </div>
           </div>
 
           ${c.IsActive ? `
-            <div class="countdown-bar">
+            <div class="eng-countdown">
               <div>
-                <div class="cd-days">${c.DaysRemaining}</div>
-                <div class="cd-label">Days Remaining</div>
+                <div class="eng-countdown-days">${c.DaysRemaining}</div>
+                <div class="eng-countdown-label">Days Remaining</div>
               </div>
-              <div style="flex:1; font-size:12px; color:#4b5563; max-width:340px;">
+              <div class="eng-countdown-text">
                 🔒 Your video is locked until <strong>${fmtDate(c.ExpiresDate)}</strong>. After this date, you can switch to a different video.
               </div>
             </div>
           ` : `
-            <div style="background:#dcfce7; border:2px solid #16a34a; border-radius:14px; padding:12px 16px; margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
-              <div style="font-size:13px; font-weight:700; color:#166534;">
+            <div class="eng-unlock-banner">
+              <div class="eng-unlock-text">
                 🔓 ${c.Status === 'VideoDead' ? 'Your video is no longer available.' : 'Your lock period has ended.'} You can select a new video now.
               </div>
-              <button onclick="switchTab('videos')" class="btn-green px-5 py-2 rounded-xl text-xs">Pick New Video →</button>
+              <button onclick="switchTab('videos')" class="btn-retro btn-charcoal">Pick New Video →</button>
             </div>
           `}
 
           ${c.Issue ? `
-            <div style="background:#fee2e2; border:2px solid #dc2626; border-radius:12px; padding:10px 14px; margin-top:12px; font-size:12px; color:#991b1b; font-weight:600;">
-              ⚠ ${escapeHtml(c.Issue)}
-            </div>
+            <div class="eng-issue-banner">⚠ ${escapeHtml(c.Issue)}</div>
           ` : ''}
 
-          <div class="flex gap-2 flex-wrap mt-4">
-            <a href="https://www.youtube.com/watch?v=${escapeHtml(c.VideoID)}" target="_blank" rel="noopener" class="btn-outline px-5 py-2.5 rounded-2xl text-xs">▶ Watch on YouTube</a>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px;">
+            <a href="https://www.youtube.com/watch?v=${escapeHtml(c.VideoID)}" target="_blank" rel="noopener" class="btn-retro btn-sand" style="text-decoration:none;">▶ Watch on YouTube</a>
           </div>
         </div>
       </div>
@@ -540,27 +422,30 @@ function renderSelected(c) {
 
 function renderHistory(history) {
   const el = document.getElementById('historyList');
-  if (!history.length) { el.innerHTML = '<p class="text-muted text-sm">No previous selections.</p>'; return; }
+  if (!history.length) {
+    el.innerHTML = '<p style="color: var(--muted); font-size: 13px; font-weight: 600;">No previous selections.</p>';
+    return;
+  }
 
   el.innerHTML = history.slice().reverse().map((h, idx) => {
     const num = history.length - idx;
     return `
-      <div class="history-item">
-        <div class="h-idx">${num}</div>
-        <div class="h-body">
-          <div class="h-title">Video ${escapeHtml(h.VideoID)}</div>
-          <div class="text-xs text-muted mt-1">
+      <div class="eng-history-row">
+        <div class="eng-history-idx">${num}</div>
+        <div class="eng-history-body">
+          <div class="eng-history-title">Video ${escapeHtml(h.VideoID)}</div>
+          <div class="eng-history-meta">
             Selected: <strong>${fmtDate(h.DateSelected)}</strong>
           </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <div class="stat-box" style="min-width:80px;padding:8px 12px;">
-            <div class="k">Final Likes</div>
-            <div class="v" style="font-size:14px;">${h.FinalLikes}</div>
+        <div class="eng-history-stats">
+          <div class="eng-stat-box">
+            <div class="eng-stat-label">Final Likes</div>
+            <div class="eng-stat-value">${h.FinalLikes}</div>
           </div>
-          <div class="stat-box" style="min-width:80px;padding:8px 12px;">
-            <div class="k">Final Comments</div>
-            <div class="v" style="font-size:14px;">${h.FinalComments}</div>
+          <div class="eng-stat-box">
+            <div class="eng-stat-label">Final Comments</div>
+            <div class="eng-stat-value">${h.FinalComments}</div>
           </div>
         </div>
       </div>
@@ -582,14 +467,15 @@ async function loadVideos() {
   allVideos = data.videos || [];
   currentVideoID = data.currentVideoID || '';
 
-  // If already has an active selection, disable the action bar
   if (data.hasSelection && data.lockedUntil) {
-    document.getElementById('actionBar').innerHTML = `
-      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-        <div class="text-3xl">🔒</div>
-        <div>
-          <div class="ab-title">Your video is locked</div>
-          <div class="ab-sub">You can pick a new video after <strong>${fmtDate(data.lockedUntil)}</strong>.</div>
+    document.getElementById('actionBar').outerHTML = `
+      <div class="eng-action-bar eng-action-bar--locked" id="actionBar">
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <div class="eng-lock-icon">🔒</div>
+          <div class="eng-action-bar-text">
+            <div class="eng-action-bar-title">Your video is locked</div>
+            <div class="eng-action-bar-sub">You can pick a new video after <strong>${fmtDate(data.lockedUntil)}</strong>.</div>
+          </div>
         </div>
       </div>
     `;
@@ -643,7 +529,7 @@ function renderVideoGrid() {
   counter.textContent = `Showing ${list.length} of ${allVideos.length} videos`;
 
   if (list.length === 0) {
-    grid.innerHTML = '<div class="col-span-full text-center py-10 text-muted text-sm">No videos match your filters.</div>';
+    grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 40px 12px; color: var(--muted); font-size: 13px; font-weight: 600;">No videos match your filters.</div>';
     return;
   }
 
@@ -656,45 +542,45 @@ function videoCard(v) {
   const ready = status === 'Ready';
 
   const statusBadge = ready
-    ? '<span class="status-badge" style="background:#dcfce7;color:#166534;"><span class="dot" style="background:#16a34a;"></span>Ready</span>'
-    : '<span class="status-badge" style="background:#fef3c7;color:#92400e;"><span class="dot" style="background:#f59e0b;"></span>' + escapeHtml(status) + '</span>';
+    ? `<span class="vid-status-badge vid-status-badge--ready"><span class="vid-dot vid-dot--ready"></span>Ready</span>`
+    : `<span class="vid-status-badge vid-status-badge--notready"><span class="vid-dot vid-dot--notready"></span>${escapeHtml(status)}</span>`;
 
   const typeBadge = v.VideoType === 'Short'
-    ? '<span class="status-badge" style="background:#fef3c7;color:#92400e;">⚡ Short</span>'
-    : '<span class="status-badge" style="background:#dbeafe;color:#1e40af;">📐 Long</span>';
+    ? `<span class="vid-status-badge eng-badge-auto">⚡ Short</span>`
+    : `<span class="vid-status-badge eng-badge-manual">📐 Long</span>`;
 
-  const cardClass = isSelected ? 'video-card selected-card' : 'video-card';
+  const cardClass = isSelected ? 'vid-card eng-card eng-card--selected' : 'vid-card eng-card';
 
   const actionButton = isSelected
-    ? `<button class="btn-green w-full py-2.5 rounded-2xl text-xs" disabled>✓ Currently Selected</button>`
+    ? `<button class="btn-retro btn-mint" disabled style="opacity: 0.55; cursor: not-allowed;">✓ Currently Selected</button>`
     : (ready
-        ? `<button onclick="doSelectVideo('${escapeHtml(v.VideoID)}')" class="btn-purple w-full py-2.5 rounded-2xl text-xs">✋ Select This Video</button>`
-        : `<button class="btn-outline w-full py-2.5 rounded-2xl text-xs" disabled>Not Ready</button>`);
+        ? `<button onclick="doSelectVideo('${escapeHtml(v.VideoID)}')" class="btn-retro btn-charcoal">✋ Select This Video</button>`
+        : `<button class="btn-retro btn-sand" disabled style="opacity: 0.55; cursor: not-allowed;">Not Ready</button>`);
 
   return `
     <div class="${cardClass}">
-      <div class="video-thumb-wrap">
-        ${v.VideoThumbnail ? `<img src="${escapeHtml(v.VideoThumbnail)}" alt="">` : `<div class="play-badge">🎬</div>`}
-        <span class="duration-chip">${fmtDuration(v.VideoDuration)}</span>
-        <span class="type-chip">${escapeHtml(v.VideoType || 'Long')}</span>
-        ${isSelected ? '<span class="selected-badge-corner">Selected</span>' : ''}
+      <div class="vid-thumb">
+        ${v.VideoThumbnail
+          ? `<img src="${escapeHtml(v.VideoThumbnail)}" alt="">`
+          : `<div class="vid-thumb-placeholder">🎬</div>`}
+        <span class="vid-duration-chip">${fmtDuration(v.VideoDuration)}</span>
+        <span class="pl-type-chip">${escapeHtml(v.VideoType || 'Long')}</span>
+        ${isSelected ? '<span class="eng-selected-corner">Selected</span>' : ''}
       </div>
-      <div class="p-4" style="flex:1; display:flex; flex-direction:column;">
-        <div class="flex flex-wrap items-center gap-2 mb-2">
+      <div class="vid-body">
+        <div class="vid-card-head-row">
           ${statusBadge}
           ${typeBadge}
         </div>
-        <div class="text-sm font-semibold mb-2" style="display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; flex:1;">
-          ${escapeHtml(v.VideoTitle || 'Untitled Video')}
+        <div class="vid-title">${escapeHtml(v.VideoTitle || 'Untitled Video')}</div>
+        <div class="eng-card-stats">
+          <div>❤️ <strong>${v.LikeCount || 0}</strong> likes</div>
+          <div>💬 <strong>${v.CommentCount || 0}</strong> comments</div>
         </div>
-        <div class="grid grid-cols-2 gap-2 text-[11px] text-muted mb-3">
-          <div>❤️ <strong style="color:#211F1F;">${v.LikeCount || 0}</strong> likes</div>
-          <div>💬 <strong style="color:#211F1F;">${v.CommentCount || 0}</strong> comments</div>
+        <div class="eng-card-actions">
+          <a href="${escapeHtml(v.VideoUrl)}" target="_blank" rel="noopener" class="btn-retro btn-sand" style="text-decoration:none;">▶ Watch</a>
+          ${actionButton}
         </div>
-        <div class="flex gap-2 mb-2">
-          <a href="${escapeHtml(v.VideoUrl)}" target="_blank" rel="noopener" class="btn-outline flex-1 py-2 rounded-xl text-xs text-center">▶ Watch</a>
-        </div>
-        ${actionButton}
       </div>
     </div>
   `;
@@ -711,23 +597,28 @@ async function doSelectVideo(videoID) {
     icon: 'question',
     title: 'Select this video?',
     html: `
-      <div style="text-align:left; font-size:13px; line-height:1.6; color:#4b5563;">
+      <div style="text-align:left; font-size:13px; line-height:1.6; color:#4A433B;">
         <p style="margin-bottom:10px;">You are about to select:</p>
-        <div style="background:#F5F4EB; border:2px solid #211F1F; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="font-weight:800; color:#211F1F;">${escapeHtml(video.VideoTitle || 'Untitled')}</div>
-          <div style="font-size:11px; color:#6b7280; margin-top:4px;">${escapeHtml(videoID)}</div>
+        <div style="background:#EDE2D3; border:1px solid rgba(92,66,44,.25); border-radius:12px; padding:12px; margin-bottom:12px;">
+          <div style="font-weight:800; color:#2B2622;">${escapeHtml(video.VideoTitle || 'Untitled')}</div>
+          <div style="font-size:11px; color:#8C8275; margin-top:4px;">${escapeHtml(videoID)}</div>
         </div>
-        <p style="color:#b91c1c; font-weight:700;">⚠️ This will lock your selection for 30 days.</p>
+        <p style="color:#8F343B; font-weight:700;">⚠️ This will lock your selection for 30 days.</p>
       </div>
     `,
     showCancelButton: true,
     confirmButtonText: 'Yes, Select',
     cancelButtonText: 'Cancel',
-    confirmButtonColor: '#211F1F'
+    customClass: { popup: 'swal-promo-popup' }
   });
   if (!result.isConfirmed) return;
 
-  Swal.fire({ title: 'Selecting…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  Swal.fire({
+    title: 'Selecting…',
+    allowOutsideClick: false,
+    didOpen: () => Swal.showLoading(),
+    customClass: { popup: 'swal-promo-popup' }
+  });
 
   try {
     const data = await callPost({
@@ -758,20 +649,25 @@ async function doAutoPick() {
     icon: 'question',
     title: '🎲 Let the system pick for you?',
     html: `
-      <div style="text-align:left; font-size:13px; line-height:1.6; color:#4b5563;">
+      <div style="text-align:left; font-size:13px; line-height:1.6; color:#4A433B;">
         <p style="margin-bottom:10px;">The system will <strong>randomly select</strong> one of your eligible videos.</p>
         <p style="margin-bottom:10px;">Videos you've used before will be skipped (if you have unused ones).</p>
-        <p style="color:#b91c1c; font-weight:700;">⚠️ The pick is final and locks for 30 days.</p>
+        <p style="color:#8F343B; font-weight:700;">⚠️ The pick is final and locks for 30 days.</p>
       </div>
     `,
     showCancelButton: true,
     confirmButtonText: 'Yes, Pick Randomly',
     cancelButtonText: 'Cancel',
-    confirmButtonColor: '#211F1F'
+    customClass: { popup: 'swal-promo-popup' }
   });
   if (!result.isConfirmed) return;
 
-  Swal.fire({ title: 'Picking…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+  Swal.fire({
+    title: 'Picking…',
+    allowOutsideClick: false,
+    didOpen: () => Swal.showLoading(),
+    customClass: { popup: 'swal-promo-popup' }
+  });
 
   try {
     const data = await callPost({
@@ -786,16 +682,16 @@ async function doAutoPick() {
         icon: 'success',
         title: '🎲 Randomly Picked!',
         html: `
-          <div style="text-align:left; font-size:13px; color:#4b5563;">
-            <div style="background:#F5F4EB; border:2px solid #211F1F; border-radius:12px; padding:14px; text-align:center;">
-              ${picked && picked.VideoThumbnail ? `<img src="${escapeHtml(picked.VideoThumbnail)}" style="width:100%; max-width:260px; border-radius:10px; border:2px solid #211F1F; margin-bottom:10px;">` : ''}
-              <div style="font-weight:800; color:#211F1F;">${escapeHtml(picked?.VideoTitle || data.videoID)}</div>
-              <div style="font-size:11px; color:#6b7280; margin-top:4px;">Locked for 30 days</div>
+          <div style="text-align:left; font-size:13px; color:#4A433B;">
+            <div style="background:#EDE2D3; border:1px solid rgba(92,66,44,.25); border-radius:12px; padding:14px; text-align:center;">
+              ${picked && picked.VideoThumbnail ? `<img src="${escapeHtml(picked.VideoThumbnail)}" style="width:100%; max-width:260px; border-radius:10px; border:1px solid var(--edge); margin-bottom:10px;">` : ''}
+              <div style="font-weight:800; color:#2B2622;">${escapeHtml(picked?.VideoTitle || data.videoID)}</div>
+              <div style="font-size:11px; color:#8C8275; margin-top:4px;">Locked for 30 days</div>
             </div>
           </div>
         `,
         confirmButtonText: 'Great!',
-        confirmButtonColor: '#211F1F'
+        customClass: { popup: 'swal-promo-popup' }
       });
       await Promise.all([loadSelected(), loadVideos()]);
       switchTab('selected');

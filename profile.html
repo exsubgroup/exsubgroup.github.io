@@ -16,252 +16,16 @@
 <link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
 <script src="bg-rotator.js"></script>
-<style>
-/* =========================================================
-   PROFILE.CSS (page-scoped, namespaced `profile-`)
-   Neo-brutalist light theme — matches analytics.html /
-   channels.html tokens: #F5F4EB bg, #211F1F ink,
-   #ACD1C0 mint, #DBD4B7 sand, 2px borders, hard shadows.
-========================================================= */
-
-.profile-skeleton{
-  background:linear-gradient(90deg,#EAE9DF 25%,#F5F4EB 50%,#EAE9DF 75%);
-  background-size:200% 100%;
-  animation:profile-shimmer 1.4s infinite;
-  border-radius:14px;
-}
-@keyframes profile-shimmer{ 0%{background-position:200% 0} 100%{background-position:-200% 0} }
-
-/* ── TOP PHOTO BLOCK ── */
-.profile-avatar-wrap{ position:relative; flex-shrink:0; }
-.profile-avatar{
-  width:120px; height:120px; border-radius:28px; object-fit:cover;
-  border:2px solid #211F1F;
-  box-shadow:4px 4px 0px 0px #211F1F;
-  background:#DBD4B7;
-}
-.profile-avatar-grid{ 
-  display:grid; 
-  grid-template-columns:repeat(5,1fr); 
-  gap:8px; 
-  margin-top:10px; 
-  max-width:280px; 
-}
-.profile-avatar-opt{
-  width:44px; height:44px; border-radius:50%; cursor:pointer; object-fit:cover;
-  border:2px solid #211F1F; transition:.15s ease; background:#fff;
-}
-.profile-avatar-opt:hover{ transform:translateY(-2px); }
-.profile-avatar-opt.profile-sel{ box-shadow:0 0 0 3px #ACD1C0; }
-.profile-avatar-opt.profile-disabled{ cursor:not-allowed; opacity:.4; pointer-events:none; }
-
-/* ── AVATAR STYLE PICKER ── */
-.profile-style-row{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  padding-bottom:6px;
-  margin-top:10px;
-  max-width:100%;
-}
-.profile-style-chip{
-  flex-shrink:0;
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:6px 12px;
-  border-radius:999px;
-  border:2px solid #211F1F;
-  background:#fff;
-  font-size:11.5px;
-  font-weight:700;
-  color:#211F1F;
-  cursor:pointer;
-  white-space:nowrap;
-  transition:.15s ease;
-}
-.profile-style-chip:hover{ background:#F5F4EB; }
-.profile-style-chip.profile-style-active{ background:#211F1F; color:#DBD4B7; }
-.profile-style-chip.profile-disabled{ cursor:not-allowed; opacity:.4; pointer-events:none; }
-
-.profile-shuffle-btn{
-  display:inline-flex; align-items:center; gap:6px; margin-top:10px;
-  padding:6px 14px; border-radius:999px; border:2px solid #211F1F;
-  background:#ACD1C0; font-size:11.5px; font-weight:800; color:#211F1F;
-  cursor:pointer; transition:.15s ease;
-}
-.profile-shuffle-btn:hover{ transform:translateY(-1px); box-shadow:2px 2px 0px 0px #211F1F; }
-.profile-shuffle-btn:disabled{ cursor:not-allowed; opacity:.4; pointer-events:none; }
-
-/* ── FORM FIELDS ── */
-.profile-label{ display:block; margin-bottom:8px; font-size:13px; font-weight:800; color:#211F1F; }
-.profile-input, .profile-select, .profile-textarea{
-  width:100%; background:#fff; border:2px solid #211F1F; border-radius:14px;
-  padding:12px 16px; color:#211F1F; outline:none; font-size:14px;
-  font-family:'Inter',sans-serif; transition:.15s ease; box-sizing:border-box;
-}
-.profile-input:focus, .profile-select:focus, .profile-textarea:focus{
-  box-shadow:3px 3px 0px 0px #211F1F; transform:translate(-1px,-1px);
-}
-.profile-input:disabled, .profile-select:disabled, .profile-textarea:disabled{
-  opacity:.5; cursor:not-allowed; background:#EAE9DF;
-}
-.profile-textarea{ resize:none; min-height:120px; }
-.profile-field-hint{ font-size:11px; color:#6b7280; margin-top:6px; }
-.profile-select-wrap{ position:relative; }
-.profile-select{ appearance:none; -webkit-appearance:none; padding-right:40px; }
-.profile-select-caret{ position:absolute; right:14px; top:50%; transform:translateY(-50%); pointer-events:none; }
-
-/* ── STAT / STATUS PILLS ── */
-.profile-badge{
-  display:inline-flex; align-items:center; gap:6px; padding:5px 13px;
-  border-radius:999px; font-size:11px; font-weight:800; border:2px solid #211F1F;
-  text-transform:uppercase; letter-spacing:.02em;
-}
-.profile-badge-active{ background:#ACD1C0; color:#211F1F; }
-.profile-badge-blocked{ background:#ef4444; color:#fff; }
-.profile-badge-yes{ background:#ACD1C0; color:#211F1F; }
-.profile-badge-no{ background:#EAE9DF; color:#6b7280; }
-.profile-badge-warning{ background:#fbbf24; color:#211F1F; }
-.profile-badge-danger{ background:#ef4444; color:#fff; }
-
-.profile-promo-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-@media (min-width:640px){ .profile-promo-grid{ grid-template-columns:repeat(4,1fr); } }
-.profile-promo-card{
-  background:#fff; border:2px solid #211F1F; border-radius:16px; padding:14px;
-  box-shadow:3px 3px 0px 0px #211F1F; display:flex; flex-direction:column; gap:8px; align-items:flex-start;
-}
-.profile-promo-label{ font-size:11px; font-weight:800; color:#6b7280; text-transform:uppercase; letter-spacing:.03em; }
-
-/* ── VIOLATION / SUSPENSION NOTICE ── */
-.profile-violation-box{
-  border:2px solid #211F1F; border-radius:16px; padding:16px 18px;
-  display:flex; gap:12px; align-items:flex-start; margin-top:16px;
-}
-.profile-violation-box.profile-vwarning{ background:#fff7db; }
-.profile-violation-box.profile-vsuspended{ background:#fee2e2; }
-.profile-violation-icon{ font-size:22px; line-height:1; }
-.profile-violation-title{ font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:.03em; color:#211F1F; }
-.profile-violation-text{ font-size:12.5px; color:#3f3d3d; margin-top:4px; line-height:1.5; }
-
-/* ── DANGER ZONE ── */
-.profile-danger-zone{
-  border:2px dashed #ef4444; border-radius:20px; padding:20px 22px; margin-top:28px;
-  background:rgba(239,68,68,0.05);
-}
-
-/* ── BLOCKED FORM OVERLAY ── */
-.profile-blocked-overlay{ position:relative; }
-.profile-blocked-overlay::after{
-  content:'🔒 Account Blocked — Editing Disabled';
-  position:absolute; inset:0; background:rgba(245,244,235,0.85);
-  border-radius:20px; display:flex; align-items:center; justify-content:center;
-  font-size:15px; font-weight:800; color:#211F1F; text-align:center; padding:20px;
-  backdrop-filter:blur(1px); pointer-events:all; cursor:not-allowed; z-index:5;
-}
-
-/* ── RESPONSIVE FIXES FOR MOBILE ── */
-@media (max-width: 768px) {
-  .profile-avatar-wrap {
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-  }
-  
-  .profile-avatar {
-    width:100px;
-    height:100px;
-  }
-  
-  #profileName {
-    text-align:center;
-    font-size:1.5rem;
-  }
-  
-  #profileCodeLabel {
-    text-align:center;
-  }
-}
-
-@media (max-width: 640px) {
-  .profile-avatar-grid {
-    grid-template-columns:repeat(5,1fr);
-    max-width:100%;
-    gap:6px;
-  }
-  
-  .profile-avatar-opt {
-    width:38px;
-    height:38px;
-  }
-  
-  .profile-style-row {
-    gap:4px;
-  }
-  
-  .profile-style-chip {
-    font-size:10px;
-    padding:4px 10px;
-  }
-  
-  .profile-shuffle-btn {
-    font-size:10px;
-    padding:5px 12px;
-    width:auto;
-  }
-  
-  .profile-photo-section {
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-  }
-}
-
-@media (max-width: 480px) {
-  .profile-avatar-grid {
-    grid-template-columns:repeat(4,1fr);
-    gap:5px;
-  }
-  
-  .profile-avatar-opt {
-    width:32px;
-    height:32px;
-  }
-  
-  .profile-style-chip {
-    font-size:9px;
-    padding:3px 8px;
-  }
-  
-  .profile-style-row {
-    gap:3px;
-  }
-}
-
-@media (max-width: 380px) {
-  .profile-avatar-grid {
-    grid-template-columns:repeat(3,1fr);
-  }
-  
-  .profile-avatar-opt {
-    width:28px;
-    height:28px;
-  }
-}
-</style>
 </head>
 <body>
 
 <div id="navbar-root"></div>
 <script src="navbar.js"></script>
 <script src="session-manager.js"></script>
-<!-- ══════════════════ MAIN ══════════════════ -->
+
 <main class="page-content relative z-10 pb-5 px-4">
 <main class="relative z-10 pt-5 pb-5 px-4">
 <div class="max-w-[1200px] mx-auto">
-
 
   <!-- LOADING -->
   <div id="loadingState" class="space-y-6">
@@ -285,8 +49,8 @@
   <!-- ERROR -->
   <div id="errorState" class="hidden text-center py-32">
     <div class="text-5xl mb-4">⚠️</div>
-    <div class="text-xl font-bold mb-2 text-[#211F1F]">Could not load your profile</div>
-    <div class="text-gray-500 text-sm mb-6">Please check your connection and try again.</div>
+    <div class="text-xl font-bold mb-2" style="color: var(--ink);">Could not load your profile</div>
+    <div class="text-sm mb-6" style="color: var(--muted);">Please check your connection and try again.</div>
     <button onclick="loadProfile()" class="btn-retro btn-charcoal">Retry</button>
   </div>
 
@@ -320,31 +84,31 @@
         </a>
       </div>
 
-      <h1 class="text-4xl font-black text-[#211F1F]">Edit Your Profile</h1>
-      <div id="welcomeSubtitle" class="text-gray-400 text-sm mt-1">Update your personal information, profile image and account details.</div>
+      <h1 class="text-4xl font-black" style="color: var(--ink);">Edit Your Profile</h1>
+      <div id="welcomeSubtitle" class="text-sm mt-1" style="color: var(--muted);">Update your personal information, profile image and account details.</div>
     </div>
 
     <!-- ── BLOCKED BANNER ── -->
-    <div id="blockedBanner" class="hidden" style="background-color: #F5F4EB; padding: 1.25rem; font-family: system-ui, -apple-system, sans-serif; border: 2px solid #211F1F; border-radius: 10px; max-width: 100%; margin-bottom: 24px;">
-      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-        <span style="font-size: 1.75rem; line-height: 1;">⛔</span>
-        <h2 style="font-size: 1.25rem; font-weight: 800; color: #1f2937; margin: 0; letter-spacing: -0.025em;">Account Blocked</h2>
+    <div id="blockedBanner" class="hidden profile-blocked-banner">
+      <div class="profile-blocked-head">
+        <span class="profile-blocked-icon">⛔</span>
+        <h2 class="profile-blocked-title">Account Blocked</h2>
       </div>
-      <p style="font-size: 0.9rem; color: #4b5563; margin: 0 0 1rem 0; line-height: 1.4;">
+      <p class="profile-blocked-desc">
         Your account has been suspended by an administrator. All platform features, task submissions, and profile editing are disabled immediately.
       </p>
-      <div id="blockedReasonBox" class="hidden" style="background-color: #fee2e2; border-left: 3px solid #ef4444; padding: 0.75rem; border-radius: 4px; margin-bottom: 1rem; display: flex; gap: 0.5rem; align-items: center;">
-        <span style="font-size: 1rem;">📋</span>
-        <div style="font-size: 0.85rem; color: #7f1d1d; line-height: 1.4;">
-          <strong style="color: #991b1b; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; display: inline-block; margin-right: 0.5rem;">Reason:</strong>
-          <span id="blockedReasonText"></span>
+      <div id="blockedReasonBox" class="hidden profile-blocked-reason">
+        <span>📋</span>
+        <div>
+          <span class="profile-blocked-reason-label">Reason:</span>
+          <span id="blockedReasonText" class="profile-blocked-reason-text"></span>
         </div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 0.75rem; border-top: 1px solid #EAE9DF;">
-        <span style="font-size: 0.8rem; color: #6b7280; font-weight: 500;">Please provide your User Code when appealing.</span>
-        <div style="display: flex; gap: 0.5rem; width: auto;">
-          <a href="support.html" style="display: inline-flex; align-items: center; padding: 0.5rem 1rem; background-color: #dc2626; color: #ffffff; font-weight: 600; font-size: 0.85rem; text-decoration: none; border-radius: 6px; white-space: nowrap;">Appeal Block</a>
-          <button onclick="logoutUser()" style="display: inline-flex; align-items: center; padding: 0.5rem 1rem; background-color: transparent; border: 1px solid #d1d5db; color: #4b5563; font-weight: 600; font-size: 0.85rem; border-radius: 6px; cursor: pointer;">Logout</button>
+      <div class="profile-blocked-footer">
+        <span class="profile-blocked-hint">Please provide your User Code when appealing.</span>
+        <div class="profile-blocked-actions">
+          <a href="support.html" class="profile-blocked-btn-appeal">Appeal Block</a>
+          <button onclick="logoutUser()" class="profile-blocked-btn-logout">Logout</button>
         </div>
       </div>
     </div>
@@ -353,29 +117,29 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
       <div class="card p-5 text-center">
         <div class="text-2xl mb-1">🆔</div>
-        <div class="text-xs text-gray-500 mb-1">Member ID</div>
-        <div id="statCode" class="font-bold text-sm">#----</div>
+        <div class="text-xs mb-1" style="color: var(--muted); font-weight: 700;">Member ID</div>
+        <div id="statCode" class="font-black text-sm" style="color: var(--ink);">#----</div>
       </div>
       <div class="card p-5 text-center">
         <div class="text-2xl mb-1">📅</div>
-        <div class="text-xs text-gray-500 mb-1">Joined</div>
-        <div id="statJoin" class="font-bold text-sm">--/--/----</div>
+        <div class="text-xs mb-1" style="color: var(--muted); font-weight: 700;">Joined</div>
+        <div id="statJoin" class="font-black text-sm" style="color: var(--ink);">--/--/----</div>
       </div>
       <div class="card p-5 text-center">
         <div class="text-2xl mb-1">🌍</div>
-        <div class="text-xs text-gray-500 mb-1">Country</div>
-        <div id="statCountry" class="font-bold text-sm">--</div>
+        <div class="text-xs mb-1" style="color: var(--muted); font-weight: 700;">Country</div>
+        <div id="statCountry" class="font-black text-sm" style="color: var(--ink);">--</div>
       </div>
       <div class="card p-5 text-center">
         <div class="text-2xl mb-1">✅</div>
-        <div class="text-xs text-gray-500 mb-1">Account Completed</div>
-        <div id="statCompleted" class="font-bold text-sm">--</div>
+        <div class="text-xs mb-1" style="color: var(--muted); font-weight: 700;">Account Completed</div>
+        <div id="statCompleted" class="font-black text-sm" style="color: var(--ink);">--</div>
       </div>
     </div>
 
     <!-- ── PROMOTION STATUS ── -->
     <div class="card p-6 mb-6">
-      <h3 class="text-sm font-black uppercase tracking-wider text-[#211F1F] mb-4">Promotion Status</h3>
+      <h3 class="text-sm font-black uppercase tracking-wider mb-4" style="color: var(--ink);">Promotion Status</h3>
       <div class="profile-promo-grid">
         <div class="profile-promo-card">
           <span class="profile-promo-label">👥 Subscribers</span>
@@ -395,7 +159,7 @@
         </div>
       </div>
 
-      <!-- Violation / Suspension notice (hidden unless flagged) -->
+      <!-- Violation / Suspension notice -->
       <div id="violationBox" class="profile-violation-box hidden">
         <span id="violationIcon" class="profile-violation-icon">⚠️</span>
         <div>
@@ -408,22 +172,22 @@
     <!-- ── MAIN FORM CARD ── -->
     <div id="mainFormCard" class="card p-6 md:p-8">
 
-      <!-- PHOTO - Responsive section -->
-      <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8 pb-8" style="border-bottom:2px solid #EAE9DF;">
+      <!-- PHOTO section -->
+      <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8 pb-8" style="border-bottom: 1px solid var(--edge);">
         <div class="profile-avatar-wrap profile-photo-section">
           <img id="profilePreview" src="" class="profile-avatar" alt="Profile">
         </div>
         <div class="flex-1 w-full text-center md:text-left">
-          <h2 id="profileName" class="text-2xl md:text-3xl font-black text-[#211F1F]">--</h2>
-          <p class="text-gray-500 mt-1 text-sm" id="profileCodeLabel">Exsub Member ID: #----</p>
+          <h2 id="profileName" class="text-2xl md:text-3xl font-black" style="color: var(--ink);">--</h2>
+          <p class="mt-1 text-sm" style="color: var(--muted);" id="profileCodeLabel">Exsub Member ID: #----</p>
 
           <div class="mt-4 w-full">
-            <p class="text-xs text-gray-500 mb-1 text-left md:text-left">Choose your avatar style:</p>
+            <p class="text-xs mb-1 text-left" style="color: var(--muted); font-weight: 700;">Choose your avatar style:</p>
             <div class="profile-style-row w-full" id="styleRow"></div>
-            
-            <p class="text-xs text-gray-500 mt-3 mb-1 text-left md:text-left">Select an avatar:</p>
+
+            <p class="text-xs mt-3 mb-1 text-left" style="color: var(--muted); font-weight: 700;">Select an avatar:</p>
             <div class="profile-avatar-grid w-full" id="miniAvatarGrid"></div>
-            
+
             <button type="button" id="shuffleBtn" class="profile-shuffle-btn">🔀 Shuffle Options</button>
           </div>
         </div>
@@ -433,7 +197,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
 
         <div>
-          <label class="profile-label">Username <span class="text-red-500">*</span></label>
+          <label class="profile-label">Username <span style="color: #8F343B;">*</span></label>
           <input type="text" id="fUsername" maxlength="7" class="profile-input" placeholder="5–7 characters, no spaces">
           <p class="profile-field-hint">5–7 characters, no spaces, must be unique.</p>
         </div>
@@ -444,7 +208,7 @@
         </div>
 
         <div>
-          <label class="profile-label">WhatsApp Number <span class="text-xs text-gray-400 font-normal">(with country code)</span></label>
+          <label class="profile-label">WhatsApp Number <span class="text-xs font-normal" style="color: var(--muted);">(with country code)</span></label>
           <input type="tel" id="fWhatsapp" class="profile-input" placeholder="+923001234567" maxlength="16">
           <p class="profile-field-hint">Numbers only with country code. Example: +923001234567</p>
         </div>
@@ -456,56 +220,56 @@
         </div>
 
         <div>
-          <label class="profile-label">Country <span class="text-red-500">*</span></label>
+          <label class="profile-label">Country <span style="color: #8F343B;">*</span></label>
           <div class="profile-select-wrap">
             <select id="fCountry" class="profile-select">
-             <option value="">Select Country</option>
-            <option>Afghanistan</option><option>Albania</option><option>Algeria</option>
-            <option>Angola</option><option>Argentina</option><option>Armenia</option>
-            <option>Australia</option><option>Austria</option><option>Azerbaijan</option>
-            <option>Bahrain</option><option>Bangladesh</option><option>Belarus</option>
-            <option>Belgium</option><option>Bolivia</option><option>Bosnia and Herzegovina</option>
-            <option>Brazil</option><option>Bulgaria</option><option>Cambodia</option>
-            <option>Cameroon</option><option>Canada</option><option>Chile</option>
-            <option>China</option><option>Colombia</option><option>Congo</option>
-            <option>Costa Rica</option><option>Croatia</option><option>Cuba</option>
-            <option>Czech Republic</option><option>Denmark</option><option>Dominican Republic</option>
-            <option>Ecuador</option><option>Egypt</option><option>Estonia</option>
-            <option>Ethiopia</option><option>Finland</option><option>France</option>
-            <option>Georgia</option><option>Germany</option><option>Ghana</option>
-            <option>Greece</option><option>Guatemala</option><option>Honduras</option>
-            <option>Hungary</option><option>Iceland</option><option>India</option>
-            <option>Indonesia</option><option>Iran</option><option>Iraq</option>
-            <option>Ireland</option><option>Italy</option><option>Jamaica</option>
-            <option>Japan</option><option>Jordan</option><option>Kazakhstan</option>
-            <option>Kenya</option><option>Kuwait</option><option>Kyrgyzstan</option>
-            <option>Latvia</option><option>Lebanon</option><option>Libya</option>
-            <option>Lithuania</option><option>Luxembourg</option><option>Malaysia</option>
-            <option>Maldives</option><option>Mali</option><option>Malta</option>
-            <option>Mauritius</option><option>Mexico</option><option>Moldova</option>
-            <option>Mongolia</option><option>Montenegro</option><option>Morocco</option>
-            <option>Mozambique</option><option>Myanmar</option><option>Nepal</option>
-            <option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option>
-            <option>Nigeria</option><option>North Macedonia</option><option>Norway</option>
-            <option>Oman</option><option>Pakistan</option><option>Panama</option>
-            <option>Paraguay</option><option>Peru</option><option>Philippines</option>
-            <option>Poland</option><option>Portugal</option><option>Qatar</option>
-            <option>Romania</option><option>Russia</option><option>Rwanda</option>
-            <option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option>
-            <option>Singapore</option><option>Slovakia</option><option>Slovenia</option>
-            <option>Somalia</option><option>South Africa</option><option>South Korea</option>
-            <option>Spain</option><option>Sri Lanka</option><option>Sudan</option>
-            <option>Sweden</option><option>Switzerland</option><option>Syria</option>
-            <option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option>
-            <option>Thailand</option><option>Trinidad and Tobago</option><option>Tunisia</option>
-            <option>Turkey</option><option>Turkmenistan</option><option>UAE</option>
-            <option>Uganda</option><option>Ukraine</option><option>United Kingdom</option>
-            <option>United States</option><option>Uruguay</option><option>Uzbekistan</option>
-            <option>Venezuela</option><option>Vietnam</option><option>Yemen</option>
-            <option>Zambia</option><option>Zimbabwe</option>
+              <option value="">Select Country</option>
+              <option>Afghanistan</option><option>Albania</option><option>Algeria</option>
+              <option>Angola</option><option>Argentina</option><option>Armenia</option>
+              <option>Australia</option><option>Austria</option><option>Azerbaijan</option>
+              <option>Bahrain</option><option>Bangladesh</option><option>Belarus</option>
+              <option>Belgium</option><option>Bolivia</option><option>Bosnia and Herzegovina</option>
+              <option>Brazil</option><option>Bulgaria</option><option>Cambodia</option>
+              <option>Cameroon</option><option>Canada</option><option>Chile</option>
+              <option>China</option><option>Colombia</option><option>Congo</option>
+              <option>Costa Rica</option><option>Croatia</option><option>Cuba</option>
+              <option>Czech Republic</option><option>Denmark</option><option>Dominican Republic</option>
+              <option>Ecuador</option><option>Egypt</option><option>Estonia</option>
+              <option>Ethiopia</option><option>Finland</option><option>France</option>
+              <option>Georgia</option><option>Germany</option><option>Ghana</option>
+              <option>Greece</option><option>Guatemala</option><option>Honduras</option>
+              <option>Hungary</option><option>Iceland</option><option>India</option>
+              <option>Indonesia</option><option>Iran</option><option>Iraq</option>
+              <option>Ireland</option><option>Italy</option><option>Jamaica</option>
+              <option>Japan</option><option>Jordan</option><option>Kazakhstan</option>
+              <option>Kenya</option><option>Kuwait</option><option>Kyrgyzstan</option>
+              <option>Latvia</option><option>Lebanon</option><option>Libya</option>
+              <option>Lithuania</option><option>Luxembourg</option><option>Malaysia</option>
+              <option>Maldives</option><option>Mali</option><option>Malta</option>
+              <option>Mauritius</option><option>Mexico</option><option>Moldova</option>
+              <option>Mongolia</option><option>Montenegro</option><option>Morocco</option>
+              <option>Mozambique</option><option>Myanmar</option><option>Nepal</option>
+              <option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option>
+              <option>Nigeria</option><option>North Macedonia</option><option>Norway</option>
+              <option>Oman</option><option>Pakistan</option><option>Panama</option>
+              <option>Paraguay</option><option>Peru</option><option>Philippines</option>
+              <option>Poland</option><option>Portugal</option><option>Qatar</option>
+              <option>Romania</option><option>Russia</option><option>Rwanda</option>
+              <option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option>
+              <option>Singapore</option><option>Slovakia</option><option>Slovenia</option>
+              <option>Somalia</option><option>South Africa</option><option>South Korea</option>
+              <option>Spain</option><option>Sri Lanka</option><option>Sudan</option>
+              <option>Sweden</option><option>Switzerland</option><option>Syria</option>
+              <option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option>
+              <option>Thailand</option><option>Trinidad and Tobago</option><option>Tunisia</option>
+              <option>Turkey</option><option>Turkmenistan</option><option>UAE</option>
+              <option>Uganda</option><option>Ukraine</option><option>United Kingdom</option>
+              <option>United States</option><option>Uruguay</option><option>Uzbekistan</option>
+              <option>Venezuela</option><option>Vietnam</option><option>Yemen</option>
+              <option>Zambia</option><option>Zimbabwe</option>
             </select>
             <div class="profile-select-caret">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#211F1F" stroke-width="2.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
               </svg>
             </div>
@@ -528,14 +292,14 @@
 
       <!-- CHANGE PASSWORD -->
       <div class="mt-10">
-        <h2 class="text-xl font-black text-[#211F1F] mb-6">🔒 Change Password</h2>
+        <h2 class="text-xl font-black mb-6" style="color: var(--ink);">🔒 Change Password</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label class="profile-label">Current Password <span class="text-red-500">*</span></label>
+            <label class="profile-label">Current Password <span style="color: #8F343B;">*</span></label>
             <input type="password" id="fCurrentPwd" class="profile-input" placeholder="Enter current password" maxlength="7">
           </div>
           <div>
-            <label class="profile-label">New Password <span class="text-red-500">*</span></label>
+            <label class="profile-label">New Password <span style="color: #8F343B;">*</span></label>
             <input type="password" id="fNewPwd" class="profile-input" placeholder="5–7 characters, no spaces" maxlength="7">
           </div>
         </div>
@@ -564,13 +328,9 @@
 /* ============================================================
    CONFIG
 ============================================================ */
-const WEB_APP_URL   = "https://script.google.com/macros/s/AKfycbwR6Qy6S7pep2iHdMkoD4Gcn-zE2RfqWXy2wjFzo6jnn0tABdD7QJFDwTQZ1xKPKWTP/exec";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwR6Qy6S7pep2iHdMkoD4Gcn-zE2RfqWXy2wjFzo6jnn0tABdD7QJFDwTQZ1xKPKWTP/exec";
 
-/* DiceBear v10 — free, keyless, deterministic-by-seed avatars.
-   Any string is a valid seed, so this isn't a fixed list of
-   avatars — it's a live generator. We show a handful of random
-   ones per style and let the person shuffle for more, across a
-   curated set of styles instead of just one. */
+/* DiceBear v10 avatars */
 const AVATAR_STYLES = [
   { id:"adventurer",  label:"Adventurer" },
   { id:"avataaars",   label:"Avataaars" },
@@ -604,7 +364,7 @@ const storedCode = (localStorage.getItem("usercode") || "").trim();
 if (!storedCode) window.location.replace("signin.html");
 
 /* ============================================================
-   AVATAR PICKER — style tabs + shufflable random grid
+   AVATAR PICKER
 ============================================================ */
 let currentAvatarStyle = AVATAR_STYLES[0].id;
 let currentAvatarSeeds = [];
@@ -664,7 +424,7 @@ renderStyleRow();
 renderAvatarGrid();
 
 /* ============================================================
-   WHATSAPP — numbers + + only, no letters
+   WHATSAPP input mask
 ============================================================ */
 document.getElementById("fWhatsapp").addEventListener("input", function () {
   let val = this.value;
@@ -692,7 +452,7 @@ async function loadProfile() {
 
     if (isBlocked) applyBlockedState();
 
-  } catch(e) {
+  } catch (e) {
     showState("error");
   }
 }
@@ -703,53 +463,44 @@ async function loadProfile() {
 function populateForm(p) {
   const pic = p.profilePicture || avUrl("alpha", "adventurer");
 
-  document.getElementById("profilePreview").src            = pic;
-  document.getElementById("profileName").textContent       = p.username || "Member";
-  document.getElementById("profileCodeLabel").textContent  = `Exsub Member ID: #${p.userCode}`;
-  document.getElementById("welcomeSubtitle").textContent   = `Welcome back, ${p.username || "Member"} · Joined ${fmtDate(p.dateOfJoin)}`;
+  document.getElementById("profilePreview").src = pic;
+  document.getElementById("profileName").textContent = p.username || "Member";
+  document.getElementById("profileCodeLabel").textContent = `Exsub Member ID: #${p.userCode}`;
+  document.getElementById("welcomeSubtitle").textContent = `Welcome back, ${p.username || "Member"} · Joined ${fmtDate(p.dateOfJoin)}`;
 
-  // Stats bar
-  document.getElementById("statCode").textContent      = `#${p.userCode}`;
-  document.getElementById("statJoin").textContent      = fmtDate(p.dateOfJoin) || "--";
-  document.getElementById("statCountry").textContent   = p.country || "--";
+  document.getElementById("statCode").textContent = `#${p.userCode}`;
+  document.getElementById("statJoin").textContent = fmtDate(p.dateOfJoin) || "--";
+  document.getElementById("statCountry").textContent = p.country || "--";
   document.getElementById("statCompleted").textContent = p.accountCompleted === "Yes" ? "Yes ✅" : "No";
 
-  // Status badge (header)
   const statusPill = document.getElementById("statusPill");
-  const statusIcon = document.getElementById("statusIcon");
-  const isActive   = String(p.status || "").toLowerCase() === "active";
+  const isActive = String(p.status || "").toLowerCase() === "active";
   statusPill.textContent = (p.status || "Unknown").toUpperCase();
-  statusPill.className   = "nb-pill " + (isActive ? "nb-pill-warning" : "nb-pill-danger");
-  statusPill.style.background = isActive ? "#ACD1C0" : "";
-  statusPill.style.color      = isActive ? "#211F1F" : "";
+  statusPill.className = "nb-pill " + (isActive ? "nb-pill-warning" : "nb-pill-danger");
+  statusPill.style.background = isActive ? "var(--mint)" : "";
+  statusPill.style.color = isActive ? "#1F4A2D" : "";
 
-  // Extension badge
   renderExtensionStatus(p.extensionReady);
-
-  // Violation badge (header) + violation box (body)
   renderViolation(p);
 
-  // Promotion status pills
-  renderPromoBadge("promoSubs",     p.subscribersPromotionActive);
-  renderPromoBadge("promoVideo",    p.videoPromotionActive);
+  renderPromoBadge("promoSubs", p.subscribersPromotionActive);
+  renderPromoBadge("promoVideo", p.videoPromotionActive);
   renderPromoBadge("promoPlaylist", p.playlistPromotionActive);
-  renderPromoBadge("promoEngage",   p.engagementPromotionActive);
+  renderPromoBadge("promoEngage", p.engagementPromotionActive);
 
-  // Fields
-  document.getElementById("fUsername").value  = p.username || "";
-  document.getElementById("fUserCode").value  = p.userCode || "";
-  document.getElementById("fWhatsapp").value  = p.whatsappNumber || "";
-  document.getElementById("fFacebook").value  = p.facebookId || "";
-  document.getElementById("fBio").value       = p.bio || "";
-  document.getElementById("fJoinDate").value  = fmtDate(p.dateOfJoin) || "";
+  document.getElementById("fUsername").value = p.username || "";
+  document.getElementById("fUserCode").value = p.userCode || "";
+  document.getElementById("fWhatsapp").value = p.whatsappNumber || "";
+  document.getElementById("fFacebook").value = p.facebookId || "";
+  document.getElementById("fBio").value = p.bio || "";
+  document.getElementById("fJoinDate").value = fmtDate(p.dateOfJoin) || "";
   setSelectValue("fCountry", p.country);
 
-  // Reset photo state
   newPhotoData = null;
   photoChanged = false;
   document.querySelectorAll(".profile-avatar-opt").forEach(el => el.classList.remove("profile-sel"));
   document.getElementById("fCurrentPwd").value = "";
-  document.getElementById("fNewPwd").value     = "";
+  document.getElementById("fNewPwd").value = "";
 }
 
 function renderPromoBadge(id, val) {
@@ -757,23 +508,22 @@ function renderPromoBadge(id, val) {
   if (!el) return;
   const on = String(val || "").toLowerCase() === "yes";
   el.textContent = on ? "Yes" : "No";
-  el.className   = "profile-badge " + (on ? "profile-badge-yes" : "profile-badge-no");
+  el.className = "profile-badge " + (on ? "profile-badge-yes" : "profile-badge-no");
 }
 
 function renderExtensionStatus(isReady) {
   const icon  = document.getElementById('extIcon');
   const badge = document.getElementById('extBadge');
   const cta   = document.getElementById('extCTA');
-  
-  // Fix: Case insensitive check and trim
+
   const readyStatus = String(isReady || "").trim().toLowerCase();
-  
+
   if (readyStatus === "yes") {
     icon.textContent  = '✅';
     badge.textContent = 'ACTIVE';
     badge.className   = 'nb-pill';
-    badge.style.background = '#ACD1C0';
-    badge.style.color = '#211F1F';
+    badge.style.background = 'var(--mint)';
+    badge.style.color = '#1F4A2D';
     cta.style.display = 'none';
   } else {
     icon.textContent  = '🔌';
@@ -786,14 +536,14 @@ function renderExtensionStatus(isReady) {
 }
 
 function renderViolation(p) {
-  const flag   = String(p.violationFlag || "None");
+  const flag = String(p.violationFlag || "None");
   const flagLc = flag.toLowerCase();
   const headerCard = document.getElementById("violationBadgeCard");
   const headerPill = document.getElementById("violationPill");
-  const box     = document.getElementById("violationBox");
+  const box = document.getElementById("violationBox");
   const boxIcon = document.getElementById("violationIcon");
   const boxTitle = document.getElementById("violationTitle");
-  const boxText  = document.getElementById("violationText");
+  const boxText = document.getElementById("violationText");
 
   if (flagLc === "none" || !flagLc) {
     headerCard.classList.add("hidden");
@@ -827,14 +577,15 @@ function setSelectValue(id, val) {
 }
 
 /* ============================================================
-   BLOCKED STATE — disable everything except Contact & Support
+   BLOCKED STATE
 ============================================================ */
 function applyBlockedState() {
   show("blockedBanner");
-  if (currentUser && currentUser.violationReason && String(currentUser.violationFlag||"").toLowerCase() !== "none") {
+  if (currentUser && currentUser.violationReason && String(currentUser.violationFlag || "").toLowerCase() !== "none") {
     document.getElementById("blockedReasonText").textContent = currentUser.violationReason;
     const rb = document.getElementById("blockedReasonBox");
-    rb.classList.remove("hidden"); rb.style.display = "flex";
+    rb.classList.remove("hidden");
+    rb.style.display = "flex";
   }
 
   document.getElementById("mainFormCard").classList.add("profile-blocked-overlay");
@@ -843,7 +594,7 @@ function applyBlockedState() {
     el.disabled = true;
   });
 
-  ["saveBtn","resetBtn","deleteBtn","shuffleBtn"].forEach(id => {
+  ["saveBtn", "resetBtn", "deleteBtn", "shuffleBtn"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = true;
   });
@@ -868,34 +619,32 @@ async function saveProfile() {
   const currentPwd = document.getElementById("fCurrentPwd").value.trim();
   const newPwd     = document.getElementById("fNewPwd").value.trim();
 
-  if (!username)                                   return swalErr("Required","Username cannot be empty");
-  if (username.length < 5 || username.length > 7) return swalErr("Invalid Username","Username must be 5–7 characters");
-  if (username.includes(" "))                      return swalErr("Invalid Username","Username cannot contain spaces");
+  if (!username) return swalErr("Required", "Username cannot be empty");
+  if (username.length < 5 || username.length > 7) return swalErr("Invalid Username", "Username must be 5–7 characters");
+  if (username.includes(" ")) return swalErr("Invalid Username", "Username cannot contain spaces");
 
-  if (!country) return swalErr("Required","Please select your country");
+  if (!country) return swalErr("Required", "Please select your country");
 
   if (whatsapp) {
     if (!/^\+\d{7,15}$/.test(whatsapp)) {
-      return swalErr("Invalid WhatsApp Number",
-        "WhatsApp must start with + and contain only digits.\nExample: +923001234567");
+      return swalErr("Invalid WhatsApp Number", "WhatsApp must start with + and contain only digits.\nExample: +923001234567");
     }
   }
 
   if (facebook) {
     const fbPattern = /^https?:\/\/(www\.)?(facebook\.com|fb\.com)\/.+/i;
     if (!fbPattern.test(facebook)) {
-      return swalErr("Invalid Facebook Link",
-        "Please enter a valid Facebook profile link.\nExample: https://facebook.com/yourprofile");
+      return swalErr("Invalid Facebook Link", "Please enter a valid Facebook profile link.\nExample: https://facebook.com/yourprofile");
     }
   }
 
   let changePassword = false;
   if (currentPwd || newPwd) {
-    if (!currentPwd) return swalErr("Password Required","Please enter your current password");
-    if (!newPwd)     return swalErr("Password Required","Please enter your new password");
-    if (currentPwd !== currentUser.password) return swalErr("Wrong Password","Current password is incorrect");
-    if (newPwd.length < 5 || newPwd.length > 7) return swalErr("Invalid Password","New password must be 5–7 characters");
-    if (newPwd.includes(" "))  return swalErr("Invalid Password","New password cannot contain spaces");
+    if (!currentPwd) return swalErr("Password Required", "Please enter your current password");
+    if (!newPwd) return swalErr("Password Required", "Please enter your new password");
+    if (currentPwd !== currentUser.password) return swalErr("Wrong Password", "Current password is incorrect");
+    if (newPwd.length < 5 || newPwd.length > 7) return swalErr("Invalid Password", "New password must be 5–7 characters");
+    if (newPwd.includes(" ")) return swalErr("Invalid Password", "New password cannot contain spaces");
     changePassword = true;
   }
 
@@ -903,7 +652,7 @@ async function saveProfile() {
 
   const btn = document.getElementById("saveBtn");
   btn.textContent = "Saving...";
-  btn.disabled    = true;
+  btn.disabled = true;
 
   try {
     const payload = {
@@ -911,14 +660,14 @@ async function saveProfile() {
       usercode: storedCode,
       username,
       whatsappNumber: whatsapp,
-      facebookId:     facebook,
+      facebookId: facebook,
       bio,
       country,
       profilePicture: finalPhoto
     };
     if (changePassword) payload.newPassword = newPwd;
 
-    const res  = await fetch(WEB_APP_URL, { method:"POST", body: JSON.stringify(payload) });
+    const res  = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
     const data = await res.json();
 
     if (data.status === "success") {
@@ -926,17 +675,22 @@ async function saveProfile() {
       currentUser = { ...currentUser, username, whatsappNumber: whatsapp, facebookId: facebook, bio, country, profilePicture: finalPhoto };
       if (changePassword) currentUser.password = newPwd;
 
-      Swal.fire({ icon:"success", title:"Profile Updated", text:"Your changes have been saved.", confirmButtonColor:"#211F1F" });
+      Swal.fire({
+        icon: "success",
+        title: "Profile Updated",
+        text: "Your changes have been saved.",
+        customClass: { popup: "swal-promo-popup" }
+      });
       populateForm(currentUser);
     } else {
       swalErr("Update Failed", data.message);
     }
-  } catch(e) {
-    swalErr("Server Error","Something went wrong. Please try again.");
+  } catch (e) {
+    swalErr("Server Error", "Something went wrong. Please try again.");
   }
 
   btn.textContent = "💾 Save Changes";
-  btn.disabled    = false;
+  btn.disabled = false;
 }
 
 /* ============================================================
@@ -945,17 +699,22 @@ async function saveProfile() {
 function showState(s) {
   document.getElementById("loadingState").classList.toggle("hidden", s !== "loading");
   document.getElementById("profileContent").classList.toggle("hidden", s !== "profile");
-  document.getElementById("errorState").classList.toggle("hidden",  s !== "error");
+  document.getElementById("errorState").classList.toggle("hidden", s !== "error");
 }
 function show(id) { const el = document.getElementById(id); if (el) el.classList.remove("hidden"); }
 
 function swalErr(title, text) {
-  return Swal.fire({ icon:"error", title, text, confirmButtonColor:"#ef4444" });
+  return Swal.fire({
+    icon: "error",
+    title,
+    text,
+    customClass: { popup: "swal-promo-popup" }
+  });
 }
 
 function fmtDate(d) {
   if (!d) return "";
-  
+
   if (typeof d === 'string' && d.match(/^\d{2}\/\d{2}\/\d{4}/)) {
     const parts = d.split(/[\/\s:]/);
     const day = parseInt(parts[0]);
@@ -966,28 +725,20 @@ function fmtDate(d) {
     const sec = parseInt(parts[5]) || 0;
     const dateObj = new Date(year, month, day, hour, min, sec);
     if (!isNaN(dateObj.getTime())) {
-      return dateObj.toLocaleDateString("en-GB", { 
-        day: "numeric", 
-        month: "short", 
-        year: "numeric" 
-      }) + " at " + dateObj.toLocaleTimeString("en-GB", {
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      return dateObj.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
+        " at " + dateObj.toLocaleTimeString("en-GB", { hour: '2-digit', minute: '2-digit' });
     }
   }
-  
+
   const dt = new Date(d);
   if (isNaN(dt.getTime())) return String(d).split(" ")[0];
-  return dt.toLocaleDateString("en-GB", { 
-    day: "numeric", 
-    month: "short", 
-    year: "numeric" 
-  });
+  return dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
+
 function logoutUser() {
   if (!confirm("Are you sure you want to logout?")) return;
-  localStorage.clear(); sessionStorage.clear();
+  localStorage.clear();
+  sessionStorage.clear();
   window.location.replace("signin.html");
 }
 

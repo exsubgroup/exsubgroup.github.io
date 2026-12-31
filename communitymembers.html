@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Members – Exsub Group</title>
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="images/png" href="/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="images/png" href="/favicon-16x16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="images/android-chrome-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+<script src="bg-rotator.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════ PUBLIC NAVBAR ══════════════════ -->
+<nav class="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-[1200px] z-40">
+  <div class="idx-nav px-4 sm:px-6 py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="/index.html" class="flex items-center gap-2" style="text-decoration: none;">
+      <img src="images/logo.svg" alt="Exsub Group Logo" class="w-7 h-7 object-contain"/>
+      <span class="font-black text-[17px] tracking-tight" style="color: var(--ink);">Exsub Group</span>
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center gap-3 text-[13px]">
+      <a href="/index.html" class="idx-nav-link">Dashboard</a>
+      <a href="/members.html" class="idx-nav-link active" aria-current="page">Community Members</a>
+      <a href="/support.html" class="idx-nav-link">Support</a>
+      <a href="/howtowork.html" class="idx-nav-link">How To Work</a>
+    </div>
+
+    <!-- Right Buttons -->
+    <div class="flex items-center gap-3">
+      <a href="signin.html" class="text-[13px] font-bold hidden sm:block hover:opacity-70 transition" style="color: var(--ink);">
+        Log In
+      </a>
+      <a href="signup.html" class="idx-btn idx-btn-ink text-[13px] px-4 py-[7px]">
+        Create Account
+      </a>
+
+      <button id="menuBtn" class="md:hidden ml-1 w-9 h-9 rounded-xl border flex items-center justify-center"
+              style="border-color: var(--edge); background: rgba(255,255,255,0.4); color: var(--ink);" aria-label="Toggle mobile menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden mt-2 idx-nav p-4 flex flex-col gap-3 text-[14px]">
+    <a href="/index.html" class="idx-nav-link">Dashboard</a>
+    <a href="/members.html" class="idx-nav-link active" aria-current="page">Community Members</a>
+    <a href="/support.html" class="idx-nav-link">Support</a>
+    <a href="/howtowork.html" class="idx-nav-link">How To Work</a>
+    <div class="border-t pt-4 flex flex-col gap-3" style="border-color: var(--edge);">
+      <a href="signup.html" class="idx-btn idx-btn-ink justify-center py-3">Create Account</a>
+      <a href="signin.html" class="idx-btn idx-btn-cream justify-center py-3">Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════ MAIN ══════════════════ -->
+<main class="page-content relative z-10 pb-20 px-4">
+<main class="relative z-10 pt-28 pb-20 px-4">
+<div class="max-w-[1200px] mx-auto">
+
+  <!-- LOADING -->
+  <div id="loadingState" class="flex flex-col items-center justify-center py-32 gap-5">
+    <div class="spinner"></div>
+    <div class="text-sm" style="color: var(--muted);">Loading members…</div>
+  </div>
+
+  <!-- ERROR -->
+  <div id="errorState" class="hidden text-center py-32">
+    <div class="text-5xl mb-4">⚠️</div>
+    <div class="text-xl font-bold mb-2" style="color: var(--ink);">Could not load members</div>
+    <div id="errorMsg" class="text-sm mb-6" style="color: var(--muted);"></div>
+    <button onclick="loadMembers(currentPage)" class="btn-retro btn-charcoal">Retry</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="dashContent" class="hidden">
+
+    <!-- ── HEADER ── -->
+    <div class="nb-dashboard-header">
+      <div class="nb-badge-container">
+        <div class="nb-status-card nb-status-static">
+          <span class="nb-card-title">Members Directory</span>
+        </div>
+        <div class="nb-status-card">
+          <span class="nb-card-icon">👥</span>
+          <span class="nb-card-title">Total</span>
+          <span id="memberCount" class="nb-pill" style="background: var(--mint); color: #1F4A2D;">0</span>
+        </div>
+        <div class="nb-status-card">
+          <span class="nb-card-icon">📄</span>
+          <span class="nb-card-title">Page</span>
+          <span id="pageInfo" class="nb-pill" style="background: var(--sand); color: var(--ink);">1 / 1</span>
+        </div>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black" style="color: var(--ink);">Community Members</h1>
+      <div class="text-sm mt-1" style="color: var(--muted);">Browse everyone registered on Exsub Group</div>
+    </div>
+
+    <!-- ── STATS SECTION ── -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div class="mem-summary-card">
+        <div class="mem-summary-icon">👥</div>
+        <div class="mem-summary-label">Subscribers Work</div>
+        <div id="statSubsWork" class="mem-summary-value">0</div>
+      </div>
+      <div class="mem-summary-card">
+        <div class="mem-summary-icon">🎬</div>
+        <div class="mem-summary-label">Video Task</div>
+        <div id="statVideoWork" class="mem-summary-value">0</div>
+      </div>
+      <div class="mem-summary-card">
+        <div class="mem-summary-icon">⏱️</div>
+        <div class="mem-summary-label">Watchtime</div>
+        <div id="statWatchtimeWork" class="mem-summary-value">0</div>
+      </div>
+      <div class="mem-summary-card">
+        <div class="mem-summary-icon">💬</div>
+        <div class="mem-summary-label">Like & Comment</div>
+        <div id="statEngageWork" class="mem-summary-value">0</div>
+      </div>
+    </div>
+
+    <!-- ── COUNTRY STATS ── -->
+    <div class="mem-country-panel">
+      <h3 class="text-sm font-black uppercase tracking-wider mb-3" style="color: var(--ink);">🌍 Members by Country</h3>
+      <div id="countryStats" class="flex flex-wrap gap-2">
+        <span class="text-sm" style="color: var(--muted);">Loading...</span>
+      </div>
+    </div>
+
+    <!-- ── TOOLBAR ── -->
+    <div class="mem-toolbar">
+      <div class="mem-search-wrap">
+        <span class="mem-search-icon">🔍</span>
+        <input id="memSearchInput" class="mem-search-input" type="text"
+          placeholder="Search by name, channel, country…" oninput="filterVisibleMembers()">
+      </div>
+    </div>
+
+    <!-- ── GRID ── -->
+    <div id="membersContainer" class="mem-grid"></div>
+
+    <!-- ── PAGINATION ── -->
+    <div id="pagination" class="mem-pagination"></div>
+
+    <!-- ── PUBLIC CTA (bottom) ── -->
+    <div class="mt-12 htw-support-banner" style="margin-top: 48px;">
+      <span class="htw-support-icon">🚀</span>
+      <h3 class="htw-support-title">Want to join this community?</h3>
+      <p class="htw-support-desc">
+        Create a free Exsub Group account and start exchanging real subscribers, watch time, and engagement with creators like you.
+      </p>
+      <a href="signup.html" class="btn-retro btn-charcoal" style="text-decoration: none;">
+        Create Free Account →
+      </a>
+    </div>
+
+  </div><!-- /dashContent -->
+
+</div>
+</main>
+</main>
+
+<script>
+'use strict';
+
+/* ── CONFIG ── */
+var API = "https://script.google.com/macros/s/AKfycbzEidOlcjI1OZnjwAWiquteM1cwLq5ZL0Njypt-byOoW8tAYseFV6Djstg7Uv6wYd_5Cw/exec";
+
+var currentPage = 1;
+var lastMembers = [];
+
+var DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/1384/1384060.png";
+
+/* ── MOBILE MENU TOGGLE ── */
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("mobileMenu").classList.toggle("hidden");
+});
+
+/* ══════════════════ LOAD ══════════════════ */
+async function loadMembers(page) {
+  page = page || 1;
+  currentPage = page;
+  show("loadingState"); hide("errorState"); hide("dashContent");
+
+  try {
+    var res = await fetch(API + "?action=members&page=" + page);
+    var data = await res.json();
+    if (!data.success) throw new Error(data.message || "Failed to load members");
+
+    lastMembers = data.members || [];
+
+    setText("memberCount", fmt(data.totalMembers));
+    setText("pageInfo", data.currentPage + " / " + data.totalPages);
+
+    renderMembers(lastMembers);
+    renderStats(data.stats);
+    renderPagination(data.totalPages, data.currentPage);
+
+    hide("loadingState"); show("dashContent");
+  } catch (err) {
+    hide("loadingState"); show("errorState");
+    setText("errorMsg", err.message || "Network error. Please try again.");
+  }
+}
+
+/* ══════════════════ RENDER MEMBERS ══════════════════ */
+function statusPillClass(status) {
+  var s = (status || "").toLowerCase();
+  if (s === "active")  return "mem-status-active";
+  if (s === "blocked") return "mem-status-blocked";
+  if (s === "pending") return "mem-status-pending";
+  return "mem-status-default";
+}
+
+function groupChips(m) {
+  var groups = [
+    { on: m.InSubscribersWork === "Yes",    label: "👥 Subs" },
+    { on: m.InVideoTaskWork === "Yes",      label: "🎬 Video" },
+    { on: m.InWatchtimeWork === "Yes",      label: "⏱ Watchtime" },
+    { on: m.InLikeAndCommentWork === "Yes", label: "💬 Engage" }
+  ];
+  return groups.map(function(g){
+    return '<span class="mem-group-chip' + (g.on ? '' : ' mem-chip-off') + '">' + g.label + '</span>';
+  }).join("");
+}
+
+function memberCardHTML(m) {
+  var avatar = (m.ProfilePicture && String(m.ProfilePicture).trim()) ? m.ProfilePicture : DEFAULT_AVATAR;
+  var status = m.Status || "—";
+
+  var hasChannel = m.ChannelName && String(m.ChannelName).trim() !== "";
+
+  var subtitle = hasChannel
+    ? '📺 ' + m.ChannelName
+    : '✨ New User';
+
+  var subtitleClass = hasChannel ? "mem-code mem-channel" : "mem-code mem-new-user";
+
+  var searchBlob = (
+    (m.UserName    || "") + " " +
+    (m.Country     || "") + " " +
+    (m.ChannelName || "") + " " +
+    (!hasChannel ? "new user" : "")
+  ).toLowerCase().replace(/"/g, "");
+
+  return '<div class="mem-card" data-search="' + searchBlob + '">' +
+    '<div class="mem-card-head">' +
+      '<div class="mem-avatar-ring"><img src="' + avatar + '" onerror="this.src=\'' + DEFAULT_AVATAR + '\'"></div>' +
+      '<div class="min-w-0">' +
+        '<div class="mem-name">' + (m.UserName || "Unknown") + '</div>' +
+        '<div class="' + subtitleClass + '">' + subtitle + '</div>' +
+      '</div>' +
+      '<span class="mem-status-pill ' + statusPillClass(status) + '">' + status + '</span>' +
+    '</div>' +
+    '<div class="mem-stats">' +
+      '<div class="mem-stat-box">' +
+        '<div class="mem-stat-label">Country</div>' +
+        '<div class="mem-stat-value">' + (m.Country || "—") + '</div>' +
+      '</div>' +
+      '<div class="mem-stat-box">' +
+        '<div class="mem-stat-label">Joined</div>' +
+        '<div class="mem-stat-value">' + fmtDate(m.DateOfJoin) + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="mem-groups-row">' + groupChips(m) + '</div>' +
+  '</div>';
+}
+
+function renderMembers(members) {
+  var container = document.getElementById("membersContainer");
+  if (!container) return;
+  document.getElementById("memSearchInput").value = "";
+
+  if (!members || members.length === 0) {
+    container.innerHTML = '<div class="mem-empty">' +
+      '<div class="text-5xl mb-4">📭</div>' +
+      '<div class="text-xl font-bold mb-2" style="color: var(--ink);">No members found</div>' +
+      '<div class="text-sm" style="color: var(--muted);">Try a different page.</div>' +
+    '</div>';
+    return;
+  }
+
+  container.innerHTML = members.map(memberCardHTML).join("");
+}
+
+/* ══════════════════ RENDER STATS ══════════════════ */
+function renderStats(stats) {
+  if (!stats) return;
+
+  setText("statSubsWork",      fmt(stats.inSubscribersWork    || 0));
+  setText("statVideoWork",     fmt(stats.inVideoTaskWork      || 0));
+  setText("statWatchtimeWork", fmt(stats.inWatchtimeWork      || 0));
+  setText("statEngageWork",    fmt(stats.inLikeAndCommentWork || 0));
+
+  renderCountryStats(stats.countries || {});
+}
+
+function renderCountryStats(countries) {
+  const container = document.getElementById("countryStats");
+  if (!container) return;
+
+  const entries = Object.entries(countries);
+
+  if (entries.length === 0) {
+    container.innerHTML = '<span class="text-sm" style="color: var(--muted);">No country data available</span>';
+    return;
+  }
+
+  const topCountries = entries.slice(0, 10);
+
+  container.innerHTML = topCountries.map(([country, count]) => {
+    return `<span class="mem-country-chip">
+      <span>${country}</span>
+      <span class="mem-country-count">${count}</span>
+    </span>`;
+  }).join("");
+
+  if (entries.length > 10) {
+    container.innerHTML += `<span class="mem-country-chip mem-country-more">
+      +${entries.length - 10} more
+    </span>`;
+  }
+}
+
+/* Client-side filter across the currently loaded page of members */
+function filterVisibleMembers() {
+  var q = (document.getElementById("memSearchInput").value || "").toLowerCase().trim();
+  document.querySelectorAll("#membersContainer .mem-card").forEach(function(card){
+    var hay = card.getAttribute("data-search") || "";
+    card.style.display = (!q || hay.indexOf(q) !== -1) ? "" : "none";
+  });
+}
+
+/* ══════════════════ PAGINATION ══════════════════ */
+function renderPagination(totalPages, current) {
+  var el = document.getElementById("pagination");
+  if (!el) return;
+  if (!totalPages || totalPages <= 1) { el.innerHTML = ""; return; }
+
+  var html = "";
+  for (var i = 1; i <= totalPages; i++) {
+    html += '<button class="mem-page-btn' + (i === current ? ' mem-page-active' : '') +
+      '" onclick="loadMembers(' + i + ')">' + i + '</button>';
+  }
+  el.innerHTML = html;
+}
+
+/* ══════════════════ DOM HELPERS ══════════════════ */
+function show(id) { var el = document.getElementById(id); if (el) { el.classList.remove("hidden"); if (el.style.display === "none") el.style.display = ""; } }
+function hide(id) { var el = document.getElementById(id); if (el) el.classList.add("hidden"); }
+function setText(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; }
+function fmt(n) { var num = parseFloat(n); return isNaN(num) ? "0" : num.toLocaleString(); }
+function fmtDate(d) {
+  if (!d) return "—";
+  var dt = new Date(d);
+  if (isNaN(dt.getTime())) return String(d);
+  return dt.toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
+}
+
+/* ── KICK OFF ── */
+loadMembers(1);
+</script>
+
+</body>
+</html>

@@ -4,11 +4,17 @@
 (function () {
   'use strict';
 
+
   var BACKGROUNDS = [
-    'bg-peach-mint', 'bg-sunset', 'bg-lavender', 'bg-sage',
-    'bg-dunes', 'bg-aurora', 'bg-dots', 'bg-paper',
-    'bg-stripes', 'bg-sunrise', 'bg-night', 'bg-cocoa'
+  'ill-pine-forest'
   ];
+
+
+  // var BACKGROUNDS = [
+  //   'bg-peach-mint', 'bg-sunset', 'bg-lavender', 'bg-sage',
+  //   'bg-dunes', 'bg-aurora', 'bg-dots', 'bg-paper',
+  //   'bg-stripes', 'bg-sunrise', 'bg-night', 'bg-cocoa'
+  // ];
 
   function apply() {
     var body = document.body;

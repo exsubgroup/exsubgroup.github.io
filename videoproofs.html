@@ -8,252 +8,14 @@
 <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
 <script src="bg-rotator.js"></script>
-<style>
-:root { --cream:#F5F4EB; --mint:#ACD1C0; --sand:#DBD4B7; --ink:#211F1F; }
-* { font-family:'Inter',sans-serif; box-sizing:border-box; }
-body { background:var(--cream); color:var(--ink); overflow-x:hidden; }
-.card { background:#F5F4EB; border-radius:20px; border:2px solid #211F1F; box-shadow:4px 4px 0px 0px #211F1F; }
-
-/* Tabs */
-.tabbar-container { background:#F5F4EB; border:3px solid #211F1F; border-radius:20px; padding:12px 16px; box-shadow:6px 6px 0px 0px #211F1F; margin-bottom:1.5rem; }
-.tabbar { display:flex; gap:14px; overflow-x:auto; padding:4px 2px 8px; }
-.tabbar::-webkit-scrollbar { height:8px; }
-.tabbar::-webkit-scrollbar-thumb { background:#211F1F; border-radius:8px; }
-.tab { position:relative; flex:0 0 auto; cursor:pointer; padding-top:10px; }
-.tab .flap { position:absolute; top:0; left:14px; right:14px; height:16px; border:3px solid #211F1F; border-bottom:none; border-radius:8px 8px 0 0; }
-.tab .card-tab { position:relative; display:flex; align-items:center; gap:10px; background:#F5F4EB; border:3px solid #211F1F; border-radius:14px; padding:10px 16px; box-shadow:6px 6px 0px 0px #211F1F; transition:transform 0.12s, box-shadow 0.12s; white-space:nowrap; }
-.tab .swatch { width:34px; height:34px; border:2.5px solid #211F1F; border-radius:9px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; font-size:16px; }
-.tab .meta { display:flex; flex-direction:column; align-items:flex-start; }
-.tab .name { font-weight:800; font-size:14px; color:#211F1F; }
-.tab .count { font-size:11px; font-weight:700; color:#6a6a6a; }
-.tab:hover .card-tab { transform:translate(-2px,-2px); box-shadow:8px 8px 0px 0px #211F1F; }
-.tab.active .card-tab { transform:translate(-3px,-3px); box-shadow:9px 9px 0px 0px #211F1F; background:#DBD4B7; }
-
-/* Proof cards */
-.proof-card { background:#F5F4EB; border:2px solid #211F1F; border-radius:20px; box-shadow:4px 4px 0px 0px #211F1F; margin-bottom:22px; overflow:hidden; }
-.proof-header { display:flex; align-items:center; gap:12px; padding:12px 16px; background:#ACD1C0; border-bottom:2px solid #211F1F; flex-wrap:wrap; }
-.proof-header .proof-id { font-family:monospace; font-size:11px; font-weight:700; background:#F5F4EB; padding:3px 10px; border-radius:8px; border:1.5px solid #211F1F; }
-.proof-header .proof-date { font-size:12px; color:#4b5563; font-weight:600; margin-left:auto; }
-
-.badge { display:inline-flex; align-items:center; gap:4px; font-size:11px; padding:3px 10px; border-radius:999px; font-weight:700; border:1.5px solid #211F1F; }
-.badge-valid { background:#d1fae5; color:#065f46; }
-.badge-pending { background:#fef3c7; color:#92400e; }
-.badge-cheating { background:#fee2e2; color:#991b1b; }
-.badge-insufficient { background:#fde68a; color:#78350f; }
-.badge-default { background:#e5e7eb; color:#374151; }
-
-/* Card body */
-.proof-body { padding:16px; display:flex; flex-direction:column; gap:14px; }
-.proof-title { font-size:16px; font-weight:800; color:#211F1F; line-height:1.35; word-break:break-word; }
-
-.proof-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 18px; font-size:12px; }
-@media (min-width:700px) { .proof-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-.proof-grid .item { display:flex; flex-direction:column; gap:2px; }
-.proof-grid .item .k { color:#6b7280; font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; }
-.proof-grid .item .v { color:#211F1F; font-weight:700; font-size:12.5px; word-break:break-word; }
-.proof-grid .item .v.mono { font-family:monospace; font-size:11.5px; }
-.proof-grid .item .v.green { color:#3f9d6f; }
-.proof-grid .item .v.red { color:#dc2626; }
-
-/* Screenshot gallery */
-.shots-section { border-top:1.5px dashed #d1d5db; padding-top:12px; }
-.shots-title {
-  font-size:11px; font-weight:800; color:#6b7280; text-transform:uppercase;
-  letter-spacing:0.05em; margin-bottom:10px;
-  display:flex; align-items:center; gap:6px;
-}
-.shots-title .shots-count {
-  background:#ACD1C0; color:#211F1F; padding:1px 8px;
-  border-radius:999px; font-size:10px; font-weight:800;
-}
-.shots-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
-  gap:10px;
-}
-.shot-tile {
-  position:relative;
-  background:#1a1a1a;
-  border:2px solid #211F1F;
-  border-radius:12px;
-  overflow:hidden;
-  cursor:pointer;
-  transition:0.15s ease;
-  aspect-ratio:16/10;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.shot-tile:hover { transform:translate(-2px,-2px); box-shadow:4px 4px 0px 0px #211F1F; }
-.shot-tile img {
-  width:100%; height:100%; object-fit:contain; display:block; background:#2a2a2a;
-}
-.shot-tile .shot-type {
-  position:absolute; top:6px; left:6px;
-  background:rgba(33,31,31,0.85);
-  color:#F5F4EB;
-  font-size:10px; font-weight:700;
-  padding:2px 8px;
-  border-radius:6px;
-  text-transform:capitalize;
-  border:1px solid #F5F4EB;
-}
-.shot-tile .shot-index {
-  position:absolute; top:6px; right:6px;
-  background:#ACD1C0;
-  color:#211F1F;
-  font-size:10px; font-weight:800;
-  padding:2px 8px;
-  border-radius:6px;
-  border:1.5px solid #211F1F;
-}
-.shot-tile .shot-error {
-  color:#fca5a5; font-size:11px; text-align:center; padding:12px;
-  line-height:1.4;
-}
-.shot-tile .shot-error a { color:#ACD1C0; text-decoration:underline; }
-
-.no-shots {
-  background:#fef3c7;
-  border:1.5px solid #92400e;
-  border-radius:10px;
-  padding:10px 14px;
-  font-size:12px;
-  color:#78350f;
-  font-weight:600;
-  text-align:center;
-}
-
-/* Remark / issue boxes */
-.proof-remarks {
-  background:#fef3c7; border:1.5px solid #92400e; border-radius:10px;
-  padding:8px 12px; font-size:12px; color:#78350f; font-weight:600;
-}
-.proof-issue {
-  background:#fee2e2; border:1.5px solid #991b1b; border-radius:10px;
-  padding:8px 12px; font-size:12px; color:#991b1b; font-weight:600;
-}
-
-/* Comment */
-.proof-comment {
-  background:#f0fdf4; border:1.5px solid #16a34a; border-radius:10px;
-  padding:10px 12px; font-size:12.5px; color:#166534;
-  display:flex; gap:8px; align-items:flex-start;
-}
-.proof-comment .label { font-weight:800; flex-shrink:0; }
-
-/* Meta pills */
-.pill-row { display:flex; flex-wrap:wrap; gap:6px; }
-.pill {
-  display:inline-flex; align-items:center; gap:5px;
-  font-size:11px; font-weight:700;
-  padding:4px 10px;
-  border-radius:999px;
-  border:1.5px solid #211F1F;
-  background:#F5F4EB;
-  color:#211F1F;
-}
-.pill.yes { background:#d1fae5; color:#065f46; border-color:#065f46; }
-.pill.no  { background:#f3f4f6; color:#6b7280; border-color:#9ca3af; }
-
-/* Actions */
-.proof-actions { display:flex; flex-wrap:wrap; gap:8px; padding-top:10px; border-top:1.5px dashed #d1d5db; }
-.btn-mini {
-  display:inline-flex; align-items:center; gap:5px;
-  font-size:11.5px; font-weight:700;
-  padding:6px 14px;
-  border-radius:10px;
-  border:2px solid #211F1F;
-  background:#F5F4EB; color:#211F1F;
-  cursor:pointer; text-decoration:none;
-  transition:0.12s;
-  box-shadow:2.5px 2.5px 0px 0px #211F1F;
-}
-.btn-mini:hover { transform:translate(1.5px,1.5px); box-shadow:1px 1px 0px 0px #211F1F; }
-.btn-mini.dark { background:#211F1F; color:#DBD4B7; }
-.btn-mini.mint { background:#ACD1C0; }
-
-/* Pagination */
-.pagination-wrap { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin-top:20px; padding:16px; }
-.page-btn {
-  min-width:36px; height:36px; padding:0 10px;
-  border-radius:10px; border:2px solid #211F1F;
-  background:#F5F4EB; color:#211F1F;
-  font-weight:700; font-size:13px; cursor:pointer;
-  box-shadow:2.5px 2.5px 0px 0px #211F1F; transition:0.12s;
-}
-.page-btn:hover:not(:disabled) { transform:translate(1.5px,1.5px); box-shadow:1px 1px 0px 0px #211F1F; }
-.page-btn:disabled { opacity:0.35; cursor:not-allowed; }
-.page-btn.active { background:#211F1F; color:#DBD4B7; }
-
-.spinner { width:44px; height:44px; border:3px solid rgba(33,31,31,0.15); border-top-color:#211F1F; border-radius:50%; animation:spin 0.8s linear infinite; }
-@keyframes spin { to { transform:rotate(360deg); } }
-
-.empty-state { background:#F5F4EB; border:2px solid #211F1F; border-radius:20px; box-shadow:4px 4px 0px 0px #211F1F; padding:60px 20px; text-align:center; }
-
-.btn-retro { padding:10px 24px; border-radius:14px; border:2px solid #211F1F; box-shadow:4px 4px 0px 0px #211F1F; font-weight:700; cursor:pointer; transition:0.12s; }
-.btn-charcoal { background:#211F1F; color:#DBD4B7; }
-.btn-retro:hover { transform:translate(2px,2px); box-shadow:2px 2px 0px 0px #211F1F; }
-
-/* Lightbox */
-.lightbox {
-  position:fixed; inset:0;
-  background:rgba(0,0,0,0.92);
-  z-index:9999;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  flex-direction:column;
-  gap:14px;
-}
-.lightbox.open { display:flex; }
-.lightbox img {
-  max-width:min(95vw, 1400px);
-  max-height:80vh;
-  border-radius:12px;
-  box-shadow:0 0 40px rgba(172,209,192,0.3);
-  background:#111;
-  object-fit:contain;
-}
-.lightbox .lb-meta {
-  color:#ACD1C0; font-size:13px; font-weight:600;
-  background:rgba(33,31,31,0.9);
-  padding:8px 16px; border-radius:10px;
-  border:1.5px solid #ACD1C0;
-}
-.lightbox .lb-close {
-  position:absolute; top:20px; right:24px;
-  width:44px; height:44px;
-  background:#F5F4EB; color:#211F1F;
-  border:2px solid #211F1F;
-  border-radius:12px;
-  font-size:22px; font-weight:800;
-  cursor:pointer;
-  box-shadow:3px 3px 0px 0px #ACD1C0;
-}
-.lightbox .lb-close:hover { transform:translate(2px,2px); box-shadow:1px 1px 0px 0px #ACD1C0; }
-.lightbox .lb-nav {
-  position:absolute; top:50%; transform:translateY(-50%);
-  width:52px; height:52px;
-  background:#F5F4EB; color:#211F1F;
-  border:2px solid #211F1F;
-  border-radius:12px;
-  font-size:26px; font-weight:900;
-  cursor:pointer;
-  box-shadow:3px 3px 0px 0px #ACD1C0;
-  display:flex; align-items:center; justify-content:center;
-}
-.lightbox .lb-nav:hover { transform:translateY(-50%) translate(2px,2px); box-shadow:1px 1px 0px 0px #ACD1C0; }
-.lightbox .lb-prev { left:24px; }
-.lightbox .lb-next { right:24px; }
-</style>
 </head>
 <body>
 
@@ -265,7 +27,7 @@ body { background:var(--cream); color:var(--ink); overflow-x:hidden; }
 <main class="relative z-10 pt-5 pb-20 px-4">
 <div class="max-w-[1200px] mx-auto">
 
-  <!-- HEADER -->
+  <!-- ═══════════ HEADER ═══════════ -->
   <div class="nb-dashboard-header">
     <div class="nb-badge-container">
       <div class="nb-status-card nb-status-static">
@@ -277,65 +39,84 @@ body { background:var(--cream); color:var(--ink); overflow-x:hidden; }
         <span class="nb-card-title">Back to Tasks</span>
       </a>
     </div>
-    <h1 class="text-4xl font-black text-[#211F1F]">Video Watching Proof</h1>
-    <div class="text-gray-400 text-sm mt-1">Showing your last 20 video proofs · 5 per page</div>
+    <h1 class="text-4xl font-black" style="color: var(--ink);">Video Watching Proof</h1>
+    <div class="text-sm mt-1" style="color: var(--muted);">Showing your last video proofs · 10 per page</div>
   </div>
 
-  <!-- LOADING -->
+  <!-- ═══════════ LOADING ═══════════ -->
   <div id="loadingState" class="flex flex-col items-center justify-center py-32 gap-5">
     <div class="spinner"></div>
-    <div class="text-gray-400 text-sm">Loading your proof records…</div>
+    <div class="text-sm" style="color: var(--muted);">Loading your proof records…</div>
   </div>
 
-  <!-- ERROR -->
+  <!-- ═══════════ ERROR ═══════════ -->
   <div id="errorState" class="hidden text-center py-32">
     <div class="text-5xl mb-4">⚠️</div>
-    <div class="text-xl font-bold mb-2">Could not load data</div>
-    <div id="errorMsg" class="text-gray-400 text-sm mb-6"></div>
-    <button onclick="loadProofData()" class="btn-retro btn-charcoal font-semibold text-sm">Retry</button>
+    <div class="text-xl font-bold mb-2" style="color: var(--ink);">Could not load data</div>
+    <div id="errorMsg" class="text-sm mb-6" style="color: var(--muted);"></div>
+    <button onclick="loadProofData()" class="btn-retro btn-charcoal">Retry</button>
   </div>
 
-  <!-- DASHBOARD -->
+  <!-- ═══════════ DASHBOARD ═══════════ -->
   <div id="dashContent" class="hidden">
 
     <!-- BLOCKED -->
-    <div id="blockedBanner" class="hidden" style="background:#F5F4EB;padding:1.25rem;border:2px solid #211F1F;border-radius:16px;margin-bottom:1.5rem;box-shadow:4px 4px 0px 0px #211F1F;">
-      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
-        <span style="font-size:1.75rem;">⛔</span>
-        <h2 style="font-size:1.25rem;font-weight:800;color:#1f2937;margin:0;">Account Not Active</h2>
+    <div id="blockedBanner" class="hidden vproof-blocked-banner">
+      <div class="vproof-blocked-head">
+        <span class="vproof-blocked-icon">⛔</span>
+        <h2 class="vproof-blocked-title">Account Not Active</h2>
       </div>
-      <p id="blockedMsg" style="font-size:0.9rem;color:#4b5563;margin:0 0 1rem 0;line-height:1.4;"></p>
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-top:0.75rem;border-top:1px solid #EAE9DF;">
-        <span style="font-size:0.8rem;color:#6b7280;font-weight:500;">Please provide your User Code when appealing.</span>
-        <div style="display:flex;gap:0.5rem;">
-          <a href="support.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;padding:0.5rem 1rem;background:#dc2626;color:#fff;font-weight:600;font-size:0.85rem;text-decoration:none;border-radius:8px;">Contact Support</a>
-          <button onclick="logoutUser()" style="padding:0.5rem 1rem;background:transparent;border:1px solid #d1d5db;color:#4b5563;font-weight:600;font-size:0.85rem;border-radius:8px;cursor:pointer;">Logout</button>
+      <p id="blockedMsg" class="vproof-blocked-desc"></p>
+      <div class="vproof-blocked-footer">
+        <span class="vproof-blocked-hint">Please provide your User Code when appealing.</span>
+        <div class="vproof-blocked-actions">
+          <a href="support.html" target="_blank" rel="noopener noreferrer" class="vproof-blocked-btn-support">Contact Support</a>
+          <button onclick="logoutUser()" class="vproof-blocked-btn-logout">Logout</button>
         </div>
       </div>
     </div>
 
-    <!-- ACTIVE -->
+    <!-- ACTIVE CONTENT -->
     <div id="activeContent">
 
-      <div class="tabbar-container">
+      <!-- TABS -->
+      <div class="vproof-tabs-wrap">
         <div class="tabbar" id="tabbar"></div>
       </div>
 
       <!-- STATS -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div class="card p-5 text-center"><div class="text-2xl mb-1">🧾</div><div class="text-xs text-gray-500 mb-1">Total Proofs</div><div id="statTotal" class="font-bold text-2xl">0</div></div>
-        <div class="card p-5 text-center"><div class="text-2xl mb-1">✅</div><div class="text-xs text-gray-500 mb-1">Valid</div><div id="statValid" class="font-bold text-2xl" style="color:#3f9d6f;">0</div></div>
-        <div class="card p-5 text-center"><div class="text-2xl mb-1">⏳</div><div class="text-xs text-gray-500 mb-1">Pending</div><div id="statPending" class="font-bold text-2xl" style="color:#c9a227;">0</div></div>
-        <div class="card p-5 text-center"><div class="text-2xl mb-1">🚩</div><div class="text-xs text-gray-500 mb-1">Cheating</div><div id="statCheat" class="font-bold text-2xl" style="color:#dc2626;">0</div></div>
+        <div class="card p-5 text-center">
+          <div class="text-2xl mb-1">🧾</div>
+          <div class="text-xs mb-1" style="color: var(--muted); font-weight: 700;">Total Proofs</div>
+          <div id="statTotal" class="font-black text-2xl" style="color: var(--ink);">0</div>
+        </div>
+        <div class="card p-5 text-center">
+          <div class="text-2xl mb-1">✅</div>
+          <div class="text-xs mb-1" style="color: var(--muted); font-weight: 700;">Valid</div>
+          <div id="statValid" class="font-black text-2xl" style="color: #2F6B45;">0</div>
+        </div>
+        <div class="card p-5 text-center">
+          <div class="text-2xl mb-1">⏳</div>
+          <div class="text-xs mb-1" style="color: var(--muted); font-weight: 700;">Pending</div>
+          <div id="statPending" class="font-black text-2xl" style="color: #5E4A12;">0</div>
+        </div>
+        <div class="card p-5 text-center">
+          <div class="text-2xl mb-1">🚩</div>
+          <div class="text-xs mb-1" style="color: var(--muted); font-weight: 700;">Cheating</div>
+          <div id="statCheat" class="font-black text-2xl" style="color: #6B1D1D;">0</div>
+        </div>
       </div>
 
       <div id="proofList"></div>
-      <div id="emptyState" class="hidden empty-state">
+
+      <div id="emptyState" class="hidden vproof-empty">
         <div class="text-5xl mb-4">📭</div>
-        <div class="text-xl font-bold mb-2">No Proof Records</div>
-        <div class="text-gray-400 text-sm">No video proofs found for this view.</div>
+        <div class="text-xl font-bold mb-2" style="color: var(--ink);">No Proof Records</div>
+        <div class="text-sm" style="color: var(--muted);">No video proofs found for this view.</div>
       </div>
-      <div id="pagination" class="pagination-wrap"></div>
+
+      <div id="pagination" class="vproof-pagination-wrap"></div>
 
     </div>
   </div>
@@ -344,13 +125,13 @@ body { background:var(--cream); color:var(--ink); overflow-x:hidden; }
 </main>
 </main>
 
-<!-- LIGHTBOX -->
-<div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
-  <button class="lb-close" onclick="closeLightbox()">✕</button>
-  <button class="lb-nav lb-prev" onclick="event.stopPropagation(); navLightbox(-1)">‹</button>
+<!-- ═══════════ LIGHTBOX ═══════════ -->
+<div id="lightbox" class="vproof-lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="vproof-lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="vproof-lightbox-nav vproof-lightbox-prev" onclick="event.stopPropagation(); navLightbox(-1)">‹</button>
   <img id="lightboxImg" src="" alt="Proof" onclick="event.stopPropagation()">
-  <div id="lightboxMeta" class="lb-meta"></div>
-  <button class="lb-nav lb-next" onclick="event.stopPropagation(); navLightbox(1)">›</button>
+  <div id="lightboxMeta" class="vproof-lightbox-meta"></div>
+  <button class="vproof-lightbox-nav vproof-lightbox-next" onclick="event.stopPropagation(); navLightbox(1)">›</button>
 </div>
 
 <script>
@@ -358,7 +139,7 @@ body { background:var(--cream); color:var(--ink); overflow-x:hidden; }
 
 /* ══════════════════ CONFIG ══════════════════ */
 const GAS_URL   = 'https://script.google.com/macros/s/AKfycbzSf4eMdL9lHVikLQTG0Pst4xkoGzqJHKqq3Kml_9zQFxKagGBdcfnxs4EJpTth3m44/exec';
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 10;   // ← changed from 5 to 10
 
 /* ══════════════════ SESSION ══════════════════ */
 const usercode = (localStorage.getItem("usercode") || "").trim();
@@ -375,8 +156,8 @@ let lbImages = [];
 let lbIndex  = 0;
 
 const TABS = [
-  { id:'watched', label:'I Watched',        emoji:'📺', color:'#FFC93C', flap:'#e6b030' },
-  { id:'mine',    label:'Others Watched Mine', emoji:'👁️', color:'#8B5CF6', flap:'#7c4ce8' }
+  { id:'watched', label:'I Watched',         emoji:'📺', color:'#EBA66C', flap:'#d99457' },
+  { id:'mine',    label:'Others Watched Mine', emoji:'👁️', color:'#C6ADD9', flap:'#BEA2D3' }
 ];
 
 /* ── LOAD ── */
@@ -440,7 +221,7 @@ function renderTabs() {
     return `
     <div class="tab ${active ? 'active' : ''}" data-tab="${t.id}">
       <div class="flap" style="background:${t.flap}"></div>
-      <div class="card-tab">
+      <div class="card">
         <div class="swatch" style="background:${t.color}">${t.emoji}</div>
         <div class="meta">
           <span class="name">${t.label}</span>
@@ -514,34 +295,34 @@ function buildProofCard(p, n, isW) {
   let shotsBlock = '';
   if (shotCount > 0) {
     shotsBlock = `
-      <div class="shots-section">
-        <div class="shots-title">
-          📸 Screenshots <span class="shots-count">${shotCount}</span>
+      <div class="vproof-shots-section">
+        <div class="vproof-shots-title">
+          📸 Screenshots <span class="vproof-shots-count">${shotCount}</span>
         </div>
-        <div class="shots-grid">
+        <div class="vproof-shots-grid">
           ${shots.map((s, i) => buildShotTile(s, i, p)).join('')}
         </div>
       </div>`;
   } else {
     shotsBlock = `
-      <div class="shots-section">
-        <div class="shots-title">📸 Screenshots <span class="shots-count">0</span></div>
-        <div class="no-shots">No screenshots were attached to this proof.</div>
+      <div class="vproof-shots-section">
+        <div class="vproof-shots-title">📸 Screenshots <span class="vproof-shots-count">0</span></div>
+        <div class="vproof-no-shots">No screenshots were attached to this proof.</div>
       </div>`;
   }
 
   return `
-  <div class="proof-card" data-proof-id="${esc(p.ProofID || '')}">
-    <div class="proof-header">
-      <span class="proof-id">#${n} · ${esc(p.ProofID || 'NO-PROOF')}</span>
+  <div class="vproof-card" data-proof-id="${esc(p.ProofID || '')}">
+    <div class="vproof-header">
+      <span class="vproof-id">#${n} · ${esc(p.ProofID || 'NO-PROOF')}</span>
       ${checkedBadge}
-      <span class="proof-date">${fmtDate(p.SubmittedAt)}</span>
+      <span class="vproof-date">${fmtDate(p.SubmittedAt)}</span>
     </div>
 
-    <div class="proof-body">
-      <div class="proof-title">${esc(p.VideoTitle || 'Unknown Video Title')}</div>
+    <div class="vproof-body">
+      <div class="vproof-title">${esc(p.VideoTitle || 'Unknown Video Title')}</div>
 
-      <div class="proof-grid">
+      <div class="vproof-grid">
         <div class="item"><span class="k">Task ID</span><span class="v mono">${esc(p.TaskID || '—')}</span></div>
         <div class="item"><span class="k">Channel</span><span class="v">${esc(p.ChannelName || '—')}</span></div>
         <div class="item"><span class="k">Video ID</span><span class="v mono">${esc(p.VideoId || '—')}</span></div>
@@ -552,22 +333,22 @@ function buildProofCard(p, n, isW) {
         <div class="item"><span class="k">Screenshot Count</span><span class="v">${shotCount}</span></div>
       </div>
 
-      ${pills.length ? `<div class="pill-row">${pills.join('')}</div>` : ''}
+      ${pills.length ? `<div class="vproof-pill-row">${pills.join('')}</div>` : ''}
 
       ${p.CommentText ? `
-        <div class="proof-comment">
+        <div class="vproof-comment">
           <span class="label">💬 Comment:</span>
           <span>${esc(p.CommentText)}</span>
         </div>` : ''}
 
       ${shotsBlock}
 
-      ${p.CheckRemarks ? `<div class="proof-remarks">📋 ${esc(p.CheckRemarks)}</div>` : ''}
-      ${p.Issue ? `<div class="proof-issue">⚠️ ${esc(p.Issue)}</div>` : ''}
+      ${p.CheckRemarks ? `<div class="vproof-remarks">📋 ${esc(p.CheckRemarks)}</div>` : ''}
+      ${p.Issue ? `<div class="vproof-issue">⚠️ ${esc(p.Issue)}</div>` : ''}
 
-      <div class="proof-actions">
-        ${ytLink ? `<a class="btn-mini dark" href="${escAttr(ytLink)}" target="_blank" rel="noopener noreferrer">▶ Watch Video</a>` : ''}
-        ${shotCount > 0 ? `<button class="btn-mini mint" onclick="openLightboxForProof('${escAttr(p.ProofID || '')}')">📸 View All ${shotCount} Screenshot${shotCount === 1 ? '' : 's'}</button>` : ''}
+      <div class="vproof-actions">
+        ${ytLink ? `<a class="vproof-btn-mini dark" href="${escAttr(ytLink)}" target="_blank" rel="noopener noreferrer">▶ Watch Video</a>` : ''}
+        ${shotCount > 0 ? `<button class="vproof-btn-mini mint" onclick="openLightboxForProof('${escAttr(p.ProofID || '')}')">📸 View All ${shotCount} Screenshot${shotCount === 1 ? '' : 's'}</button>` : ''}
       </div>
     </div>
   </div>`;
@@ -581,19 +362,19 @@ function buildShotTile(shot, i, proof) {
 
   if (!url) {
     return `
-      <div class="shot-tile">
-        <div class="shot-error">⚠️ No image URL<br><br><a href="${escAttr(original)}" target="_blank" rel="noopener noreferrer">Open original</a></div>
+      <div class="vproof-shot-tile">
+        <div class="vproof-shot-error">⚠️ No image URL<br><br><a href="${escAttr(original)}" target="_blank" rel="noopener noreferrer">Open original</a></div>
       </div>`;
   }
 
   const safeOriginal = original.replace(/'/g, "\\'");
 
   return `
-    <div class="shot-tile" onclick="openLightboxForProof('${escAttr(proof.ProofID || '')}', ${i})">
-      <span class="shot-index">#${shot.Index || (i + 1)}</span>
-      <span class="shot-type">${esc(typeLabel)}</span>
+    <div class="vproof-shot-tile" onclick="openLightboxForProof('${escAttr(proof.ProofID || '')}', ${i})">
+      <span class="vproof-shot-index">#${shot.Index || (i + 1)}</span>
+      <span class="vproof-shot-type">${esc(typeLabel)}</span>
       <img src="${escAttr(url)}" alt="Proof screenshot" loading="lazy"
-           onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;shot-error&quot;>⚠️ Image failed to load.<br><br><a href=&quot;${escAttr(safeOriginal)}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Open original</a></div>'">
+           onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;vproof-shot-error&quot;>⚠️ Image failed to load.<br><br><a href=&quot;${escAttr(safeOriginal)}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>Open original</a></div>'">
     </div>`;
 }
 
@@ -656,7 +437,7 @@ function pill(label, value) {
   const isNo  = v === 'no'  || v === 'false' || v === '0';
   const cls   = isYes ? 'yes' : isNo ? 'no' : '';
   const icon  = isYes ? '✓' : isNo ? '✗' : '·';
-  return `<span class="pill ${cls}">${icon} ${esc(label)}: ${esc(value || '—')}</span>`;
+  return `<span class="vproof-pill ${cls}">${icon} ${esc(label)}: ${esc(value || '—')}</span>`;
 }
 
 /* ── Pagination ── */
@@ -665,16 +446,36 @@ function renderPagination(total) {
   const pg = document.getElementById('pagination');
   if (pages <= 1) { pg.innerHTML = ''; return; }
 
-  let h = `<button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goPage(${currentPage - 1})">‹</button>`;
-  for (let i = 1; i <= pages; i++) {
-    if (pages > 8 && i > 2 && i < pages - 1 && Math.abs(i - currentPage) > 2) {
-      if (i === 3 || i === pages - 2) h += `<span style="color:#9ca3af;padding:0 4px;">…</span>`;
-      continue;
+  let h = `<button class="vproof-page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goPage(${currentPage - 1})">‹</button>`;
+
+  // Smart page number display
+  if (pages <= 8) {
+    for (let i = 1; i <= pages; i++) {
+      h += `<button class="vproof-page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
     }
-    h += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+  } else {
+    const windowSize = 2;
+    let lastShown = 0;
+
+    for (let i = 1; i <= pages; i++) {
+      const show =
+        i === 1 ||
+        i === pages ||
+        Math.abs(i - currentPage) <= windowSize;
+
+      if (show) {
+        if (lastShown && i - lastShown > 1) {
+          h += `<span class="vproof-pagination-ellipsis">…</span>`;
+        }
+        h += `<button class="vproof-page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+        lastShown = i;
+      }
+    }
   }
-  h += `<button class="page-btn" ${currentPage === pages ? 'disabled' : ''} onclick="goPage(${currentPage + 1})">›</button>`;
-  h += `<span style="font-size:12px;color:#6b7280;margin-left:8px;">Page ${currentPage} / ${pages} · ${total} records</span>`;
+
+  h += `<button class="vproof-page-btn" ${currentPage === pages ? 'disabled' : ''} onclick="goPage(${currentPage + 1})">›</button>`;
+  h += `<span class="vproof-pagination-info">Page ${currentPage} / ${pages} · ${total} records</span>`;
+
   pg.innerHTML = h;
 }
 
@@ -688,11 +489,14 @@ function goPage(p) {
 function badgeHtml(s) {
   const key = String(s || '').trim();
   const cls = {
-    Valid:'badge-valid', Pending:'badge-pending',
-    Cheating:'badge-cheating', Insufficient:'badge-insufficient',
-    Yes:'badge-valid', No:'badge-pending'
-  }[key] || 'badge-default';
-  return `<span class="badge ${cls}">${esc(key || '—')}</span>`;
+    Valid:'vproof-badge--valid',
+    Pending:'vproof-badge--pending',
+    Cheating:'vproof-badge--cheating',
+    Insufficient:'vproof-badge--insufficient',
+    Yes:'vproof-badge--valid',
+    No:'vproof-badge--pending'
+  }[key] || 'vproof-badge--default';
+  return `<span class="vproof-badge ${cls}">${esc(key || '—')}</span>`;
 }
 
 function fmtSec(s) {

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How To Work – Exsub Group</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+<script src="bg-rotator.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════ PUBLIC NAVBAR ══════════════════ -->
+<nav class="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-[1200px] z-40">
+  <div class="idx-nav px-4 sm:px-6 py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="/index.html" class="flex items-center gap-2" style="text-decoration: none;">
+      <img src="images/logo.svg" alt="Exsub Group Logo" class="w-7 h-7 object-contain"/>
+      <span class="font-black text-[17px] tracking-tight" style="color: var(--ink);">Exsub Group</span>
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center gap-3 text-[13px]">
+      <a href="/index.html" class="idx-nav-link">Dashboard</a>
+      <a href="/members.html" class="idx-nav-link">Community Members</a>
+      <a href="/support.html" class="idx-nav-link">Support</a>
+      <a href="/howtowork.html" class="idx-nav-link active" aria-current="page">How To Work</a>
+    </div>
+
+    <!-- Right Buttons -->
+    <div class="flex items-center gap-3">
+      <a href="signin.html" class="text-[13px] font-bold hidden sm:block hover:opacity-70 transition" style="color: var(--ink);">
+        Log In
+      </a>
+      <a href="signup.html" class="idx-btn idx-btn-ink text-[13px] px-4 py-[7px]">
+        Create Account
+      </a>
+
+      <button id="menuBtn" class="md:hidden ml-1 w-9 h-9 rounded-xl border flex items-center justify-center"
+              style="border-color: var(--edge); background: rgba(255,255,255,0.4); color: var(--ink);" aria-label="Toggle mobile menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden mt-2 idx-nav p-4 flex flex-col gap-3 text-[14px]">
+    <a href="/index.html" class="idx-nav-link">Dashboard</a>
+    <a href="/members.html" class="idx-nav-link">Community Members</a>
+    <a href="/support.html" class="idx-nav-link">Support</a>
+    <a href="/howtowork.html" class="idx-nav-link active" aria-current="page">How To Work</a>
+    <div class="border-t pt-4 flex flex-col gap-3" style="border-color: var(--edge);">
+      <a href="signup.html" class="idx-btn idx-btn-ink justify-center py-3">Create Account</a>
+      <a href="signin.html" class="idx-btn idx-btn-cream justify-center py-3">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page-content relative z-10 pb-20 px-4">
+<main class="relative z-10 pt-28 pb-20 px-4">
+<div class="max-w-[1200px] mx-auto">
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <div class="nb-dashboard-header">
+    <div class="nb-badge-container">
+      <div class="nb-status-card nb-status-static">
+        <span class="nb-card-icon">📖</span>
+        <span class="nb-card-title">Getting Started Guide</span>
+      </div>
+    </div>
+    <h1 class="text-4xl font-black mt-10" style="color: var(--ink);">How To Work</h1>
+    <div class="text-sm mt-1" style="color: var(--muted);">
+      Follow these steps to get set up, understand community rules, and make the most of Exsub Group.
+    </div>
+  </div>
+
+  <!-- ═══════════ STEPS ═══════════ -->
+  <div class="mb-12" style="margin-top: 32px;">
+    <h2 class="htw-section-title">Step-by-Step Process</h2>
+
+    <div class="flex flex-col gap-5">
+
+      <!-- STEP 1 -->
+      <div class="htw-step-card" id="step-1">
+        <div class="htw-step-card-top">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div class="flex items-center gap-4">
+              <div class="htw-step-number">1</div>
+              <div>
+                <div class="htw-step-title">Create Your Account</div>
+                <div class="htw-step-meta">
+                  <span class="htw-badge">Required</span>
+                  <span class="htw-step-meta-time">⏱ 2 minutes</span>
+                </div>
+              </div>
+            </div>
+            <button class="htw-read-more-btn" onclick="toggleStep('step-1', this)">
+              <span class="htw-btn-label">Read More</span>
+              <span class="htw-btn-arrow">▼</span>
+            </button>
+          </div>
+          <p class="htw-step-desc">
+            Sign up with your username, password, and country. No email or gmail login required.
+          </p>
+          <div class="htw-graphic-placeholder">
+            <span class="htw-emoji-big">📝</span> Registration is quick &amp; easy
+          </div>
+        </div>
+
+        <div class="htw-step-detail" id="step-1-detail">
+          <div class="htw-step-detail-inner">
+            <div class="htw-detail-images">
+              <img src="images/step1-a.png" alt="Registration form" onerror="this.style.display='none'">
+              <img src="images/step1-b.png" alt="Confirmation" onerror="this.style.display='none'">
+            </div>
+            <div class="htw-detail-text">
+              <p><strong>How to register:</strong></p>
+              <ul class="htw-detail-list">
+                <li>Open the account creation page from the sign-in screen.</li>
+                <li>Fill in your full name, choose a password, and select your country.</li>
+                <li>Double-check all details. And also you can change later in profile.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="htw-step-card" id="step-2">
+        <div class="htw-step-card-top">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div class="flex items-center gap-4">
+              <div class="htw-step-number">2</div>
+              <div>
+                <div class="htw-step-title">Setup Account</div>
+                <div class="htw-step-meta">
+                  <span class="htw-badge">Required</span>
+                  <span class="htw-step-meta-time">⚙️ Add channels &amp; videos</span>
+                </div>
+              </div>
+            </div>
+            <button class="htw-read-more-btn" onclick="toggleStep('step-2', this)">
+              <span class="htw-btn-label">Read More</span>
+              <span class="htw-btn-arrow">▼</span>
+            </button>
+          </div>
+          <p class="htw-step-desc">
+            Add your promotional channel, videos, and create playlists. This is where you'll receive tasks and track progress.
+          </p>
+          <div class="htw-graphic-placeholder">
+            <span class="htw-emoji-big">📢</span> Add your promotional channel + videos + playlist
+          </div>
+        </div>
+
+        <div class="htw-step-detail" id="step-2-detail">
+          <div class="htw-step-detail-inner">
+            <div class="htw-detail-images">
+              <img src="images/step2-a.png" alt="Channels page" onerror="this.style.display='none'">
+              <img src="images/step2-b.png" alt="Channel settings" onerror="this.style.display='none'">
+            </div>
+            <div class="htw-detail-text">
+              <p><strong>What to setup:</strong></p>
+              <ul class="htw-detail-list">
+                <li>Go to the <strong>Channels</strong> page from the navbar.</li>
+                <li>Add your <strong>promotional channel</strong> (the one you want to grow).</li>
+                <li>Add videos to your channel for view and watchtime tasks.</li>
+                <li>Create a <strong>playlist</strong> if you want to join playlist watchtime groups.</li>
+                <li><strong>Important:</strong> Add a <strong>working account</strong> — this is the YouTube account you'll use to complete tasks (subscribe, like, comment).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="htw-step-card" id="step-3">
+        <div class="htw-step-card-top">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div class="flex items-center gap-4">
+              <div class="htw-step-number">3</div>
+              <div>
+                <div class="htw-step-title">Join Any Group</div>
+                <div class="htw-step-meta">
+                  <span class="htw-badge">Required</span>
+                  <span class="htw-step-meta-time">👥 Active community</span>
+                </div>
+              </div>
+            </div>
+            <button class="htw-read-more-btn" onclick="toggleStep('step-3', this)">
+              <span class="htw-btn-label">Read More</span>
+              <span class="htw-btn-arrow">▼</span>
+            </button>
+          </div>
+          <p class="htw-step-desc">
+            Once your account setup complete, you can join any group you want and start working.
+          </p>
+          <div class="htw-graphic-placeholder">
+            <span class="htw-emoji-big">👥</span> Join your group and introduce yourself
+          </div>
+        </div>
+
+        <div class="htw-step-detail" id="step-3-detail">
+          <div class="htw-step-detail-inner">
+            <div class="htw-detail-images">
+              <img src="images/step4-a.png" alt="Groups page" onerror="this.style.display='none'">
+              <img src="images/step4-b.png" alt="Group invite" onerror="this.style.display='none'">
+            </div>
+            <div class="htw-detail-text">
+              <p><strong>How to join:</strong></p>
+              <ul class="htw-detail-list">
+                <li>Go to the <strong>Groups</strong> page after your account setup complete.</li>
+                <li>Click any group join now and you will see you are joined</li>
+                <li>Go to the <strong>Tasks</strong> page Now you can work in Any task group.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ RULES SECTION ═══════════ -->
+  <div class="grid md:grid-cols-2 gap-6 mb-12">
+
+    <!-- Things To Do -->
+    <div class="htw-rules-card">
+      <div class="htw-rules-head">
+        <div class="htw-icon-box">✅</div>
+        <div>
+          <div class="htw-rules-title">Things To Do</div>
+          <div class="htw-rules-sub">Follow these to stay in good standing</div>
+        </div>
+      </div>
+      <div>
+        <div class="htw-rule-row">
+          <div class="htw-dot"></div>
+          <div class="htw-rule-text">You have to clearly check your task working, and subscribe and watch the right channel and videos using search.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot"></div>
+          <div class="htw-rule-text">Continuously working will lead you to a higher promotion in your group.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot"></div>
+          <div class="htw-rule-text">Contact support through the proper Support page. Avoid spamming and be patient while admins reply to you directly.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot"></div>
+          <div class="htw-rule-text">Always submit your proof with clear screenshots and the exact comment you posted, so admins can verify your work quickly.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Things To Avoid -->
+    <div class="htw-rules-card">
+      <div class="htw-rules-head">
+        <div class="htw-icon-box htw-icon-box--danger">🚫</div>
+        <div>
+          <div class="htw-rules-title">Things To Avoid</div>
+          <div class="htw-rules-sub">Violations may lead to suspension</div>
+        </div>
+      </div>
+      <div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Don't share your username and password.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Don't create multiple accounts because it will not help you at all.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Any kind of spamming in our group will lead to your removal from the group.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Subscribing and unsubscribing later will lead to your removal from the group.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Avoid delay in working tasks, especially pending tasks.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Avoid half completion of video watching because skipping is not allowed here.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ FAQ ═══════════ -->
+  <div class="mb-12">
+    <h2 class="htw-section-title">Frequently Asked Questions</h2>
+    <div class="flex flex-col gap-3">
+
+      <div class="htw-faq-item">
+        <button class="htw-faq-btn" onclick="toggleFaq(this)">
+          <span>How long does account approval take?</span>
+          <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="htw-faq-answer">It takes zero time! You can create your account in seconds, set it up, and start working immediately.</div>
+      </div>
+
+      <div class="htw-faq-item">
+        <button class="htw-faq-btn" onclick="toggleFaq(this)">
+          <span>What if I miss a task deadline?</span>
+          <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="htw-faq-answer">If you miss a task deadline, don't worry. You can go offline for up to 1 month. Beyond this period, your account ranking/numbering will be lost and you will receive fewer tasks.</div>
+      </div>
+
+      <div class="htw-faq-item">
+        <button class="htw-faq-btn" onclick="toggleFaq(this)">
+          <span>Can I be part of multiple groups?</span>
+          <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="htw-faq-answer">Yes, you can join any group you want.</div>
+      </div>
+
+      <div class="htw-faq-item">
+        <button class="htw-faq-btn" onclick="toggleFaq(this)">
+          <span>What happens if my account is suspended?</span>
+          <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="htw-faq-answer">If your account has been suspended or blocked, you can contact the admin for reapproval and start working again after providing a valid reason regarding your responsibility and violations.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ SUPPORT BANNER ═══════════ -->
+  <div class="htw-support-banner">
+    <span class="htw-support-icon">🤝</span>
+    <h3 class="htw-support-title">Still have questions?</h3>
+    <p class="htw-support-desc">
+      Our support team is ready to help. Open a support ticket and we'll get back to you within 24 hours.
+    </p>
+    <a href="support.html" class="btn-retro btn-charcoal" style="text-decoration: none;">
+      Contact Support →
+    </a>
+  </div>
+
+</div>
+</main>
+</main>
+
+<script>
+'use strict';
+
+/* ── MOBILE MENU ── */
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("mobileMenu").classList.toggle("hidden");
+});
+
+/* ── STEP EXPAND / COLLAPSE ── */
+function toggleStep(cardId, btn) {
+  const card   = document.getElementById(cardId);
+  const detail = document.getElementById(cardId + '-detail');
+  const isOpen = detail.classList.contains('open');
+
+  if (isOpen) {
+    detail.classList.remove('open');
+    card.classList.remove('is-open');
+    btn.classList.remove('open');
+    btn.querySelector('.htw-btn-label').textContent = 'Read More';
+  } else {
+    detail.classList.add('open');
+    card.classList.add('is-open');
+    btn.classList.add('open');
+    btn.querySelector('.htw-btn-label').textContent = 'Show Less';
+  }
+}
+
+/* ── FAQ ── */
+function toggleFaq(btn) {
+  const answer  = btn.nextElementSibling;
+  const chevron = btn.querySelector('.htw-chevron');
+  const isOpen  = answer.classList.contains('open');
+
+  document.querySelectorAll('.htw-faq-answer').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.htw-chevron').forEach(c => c.classList.remove('open'));
+
+  if (!isOpen) {
+    answer.classList.add('open');
+    chevron.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>

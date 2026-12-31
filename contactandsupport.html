@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support – Exsub Group</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+<script src="bg-rotator.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════ PUBLIC NAVBAR ══════════════════ -->
+<nav class="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-[1200px] z-40">
+  <div class="idx-nav px-4 sm:px-6 py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="/index.html" class="flex items-center gap-2" style="text-decoration: none;">
+      <img src="images/logo.svg" alt="Exsub Group Logo" class="w-7 h-7 object-contain"/>
+      <span class="font-black text-[17px] tracking-tight" style="color: var(--ink);">Exsub Group</span>
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center gap-3 text-[13px]">
+      <a href="/index.html" class="idx-nav-link">Dashboard</a>
+      <a href="/members.html" class="idx-nav-link">Community Members</a>
+      <a href="/support.html" class="idx-nav-link active" aria-current="page">Support</a>
+      <a href="/howtowork.html" class="idx-nav-link">How To Work</a>
+    </div>
+
+    <!-- Right Buttons -->
+    <div class="flex items-center gap-3">
+      <a href="signin.html" class="text-[13px] font-bold hidden sm:block hover:opacity-70 transition" style="color: var(--ink);">
+        Log In
+      </a>
+      <a href="signup.html" class="idx-btn idx-btn-ink text-[13px] px-4 py-[7px]">
+        Create Account
+      </a>
+
+      <button id="menuBtn" class="md:hidden ml-1 w-9 h-9 rounded-xl border flex items-center justify-center"
+              style="border-color: var(--edge); background: rgba(255,255,255,0.4); color: var(--ink);" aria-label="Toggle mobile menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden mt-2 idx-nav p-4 flex flex-col gap-3 text-[14px]">
+    <a href="/index.html" class="idx-nav-link">Dashboard</a>
+    <a href="/members.html" class="idx-nav-link">Community Members</a>
+    <a href="/support.html" class="idx-nav-link active" aria-current="page">Support</a>
+    <a href="/howtowork.html" class="idx-nav-link">How To Work</a>
+    <div class="border-t pt-4 flex flex-col gap-3" style="border-color: var(--edge);">
+      <a href="signup.html" class="idx-btn idx-btn-ink justify-center py-3">Create Account</a>
+      <a href="signin.html" class="idx-btn idx-btn-cream justify-center py-3">Login</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page-content relative z-10 pb-20 px-4">
+<main class="relative z-10 pt-28 pb-20 px-4">
+<div class="max-w-[900px] mx-auto">
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <div class="nb-dashboard-header">
+    <div class="nb-badge-container">
+      <div class="nb-status-card nb-status-static">
+        <span class="nb-card-icon">💬</span>
+        <span class="nb-card-title">Member Support</span>
+      </div>
+    </div>
+    <h1 class="text-4xl font-black" style="color: var(--ink);">Support Center</h1>
+    <div class="text-sm mt-1" style="color: var(--muted);">
+      Have a question or issue? Reach out to the admin team on WhatsApp or Facebook.
+    </div>
+  </div>
+
+  <!-- ═══════════ CONTACT OPTIONS ═══════════ -->
+  <div class="sup-contact-grid" style="margin-top: 32px;">
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/923118937287" target="_blank" rel="noopener" class="sup-contact-card">
+      <div class="sup-contact-icon sup-contact-icon--whatsapp">💬</div>
+      <div class="sup-contact-body">
+        <h3 class="sup-contact-title">WhatsApp</h3>
+        <p class="sup-contact-desc">Fastest way to reach the admin team. Best for urgent issues and quick questions.</p>
+        <span class="sup-contact-value">+92 311 8937287</span>
+      </div>
+      <span class="sup-contact-arrow">→</span>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/exsubgroup" target="_blank" rel="noopener" class="sup-contact-card">
+      <div class="sup-contact-icon sup-contact-icon--facebook">📘</div>
+      <div class="sup-contact-body">
+        <h3 class="sup-contact-title">Facebook</h3>
+        <p class="sup-contact-desc">Message us on our Facebook page. Good for detailed questions and sharing files.</p>
+        <span class="sup-contact-value">@exsubgroup</span>
+      </div>
+      <span class="sup-contact-arrow">→</span>
+    </a>
+
+  </div>
+
+</div>
+</main>
+</main>
+
+<script>
+/* ── MOBILE MENU ── */
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("mobileMenu").classList.toggle("hidden");
+});
+</script>
+
+</body>
+</html>

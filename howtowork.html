@@ -1,212 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How To Work – Exsub Group</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How To Work – Exsub Group</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="navbar.css">
-  <link rel="stylesheet" href="style.css">
-  <script src="bg-rotator.js"></script>
-
-  <style>
-    /* =========================================================
-       HOWTOWORK.CSS (page-scoped, namespaced `htw-`)
-       Neo-brutalist light theme — matches analytics.html
-    ========================================================= */
-
-    /* ── STEP CARD ── */
-    .htw-step-card{
-      background:#fff;
-      border:2px solid #211F1F;
-      border-radius:20px;
-      box-shadow:4px 4px 0px 0px #211F1F;
-      transition:transform .15s ease, box-shadow .15s ease;
-      position:relative;
-      overflow:hidden;
-    }
-    .htw-step-card.is-open{ border-color:#211F1F; }
-    .htw-step-card-top{ padding:22px 22px 18px; }
-
-    .htw-step-number{
-      width:46px; height:46px;
-      border-radius:14px;
-      background:#ACD1C0;
-      border:2px solid #211F1F;
-      display:flex; align-items:center; justify-content:center;
-      font-size:17px; font-weight:900;
-      color:#211F1F;
-      flex-shrink:0;
-    }
-
-    .htw-badge{
-      padding:3px 12px;
-      border-radius:999px;
-      font-size:10.5px;
-      font-weight:800;
-      text-transform:uppercase;
-      letter-spacing:.03em;
-      background:#DBD4B7;
-      color:#211F1F;
-      border:1px solid #211F1F;
-    }
-    .htw-badge--bonus{ background:#ACD1C0; }
-
-    /* Read More button */
-    .htw-read-more-btn{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-      margin-top:14px;
-      padding:8px 16px;
-      height:34px;
-      border-radius:20px;
-      font-size:12.5px;
-      font-weight:700;
-      color:#211F1F;
-      background:#F5F4EB;
-      border:2px solid #211F1F;
-      box-shadow:3px 3px 0px 0px #211F1F;
-      cursor:pointer;
-      transition:.15s;
-    }
-    .htw-read-more-btn:hover{
-      transform:translate(3px,3px);
-      box-shadow:0px 0px 0px 0px #211F1F;
-    }
-    .htw-read-more-btn .htw-btn-arrow{ transition:transform .3s; font-size:10px; }
-    .htw-read-more-btn.open .htw-btn-arrow{ transform:rotate(180deg); }
-
-    /* Expand panel */
-    .htw-step-detail{
-      max-height:0;
-      overflow:hidden;
-      transition:max-height .45s cubic-bezier(.4,0,.2,1), opacity .35s ease;
-      opacity:0;
-    }
-    .htw-step-detail.open{ max-height:2000px; opacity:1; }
-
-    .htw-step-detail-inner{
-      border-top:2px solid #211F1F;
-      padding:22px;
-      background:#F5F4EB;
-    }
-
-    .htw-detail-images{
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
-      gap:12px;
-      margin-bottom:16px;
-    }
-    .htw-detail-images img{
-      width:100%;
-      border-radius:14px;
-      border:2px solid #211F1F;
-      object-fit:cover;
-    }
-
-    .htw-detail-text{ color:#4b5563; font-size:13.5px; line-height:1.8; }
-    .htw-detail-text p{ margin-bottom:10px; }
-    .htw-detail-text p:last-child{ margin-bottom:0; }
-    .htw-detail-text strong{ color:#211F1F; font-weight:700; }
-
-    .htw-detail-list{
-      list-style:none; padding:0; margin:10px 0;
-      display:flex; flex-direction:column; gap:8px;
-    }
-    .htw-detail-list li{
-      display:flex; align-items:flex-start; gap:10px;
-      color:#4b5563; font-size:13px;
-    }
-    .htw-detail-list li::before{
-      content:'›'; color:#211F1F; font-size:17px; line-height:1.2; flex-shrink:0; font-weight:900;
-    }
-
-    /* ── RULES ── */
-    .htw-rule-row{
-      display:flex; align-items:flex-start; gap:12px; padding:13px 0;
-      border-bottom:1px solid #DBD4B7;
-    }
-    .htw-rule-row:last-child{ border-bottom:none; }
-    .htw-dot{ width:9px; height:9px; border-radius:50%; background:#211F1F; margin-top:6px; flex-shrink:0; border:1px solid #211F1F; }
-    .htw-dot--danger{ background:#ef4444; }
-
-    .htw-icon-box{
-      width:44px; height:44px;
-      border-radius:12px;
-      background:#ACD1C0;
-      border:2px solid #211F1F;
-      display:flex; align-items:center; justify-content:center;
-      font-size:20px; flex-shrink:0;
-    }
-
-    /* ── FAQ ── */
-    .htw-faq-item{
-      background:#fff;
-      border:2px solid #211F1F;
-      border-radius:16px;
-      overflow:hidden;
-      box-shadow:4px 4px 0px 0px #211F1F;
-    }
-    .htw-faq-btn{
-      width:100%;
-      display:flex; align-items:center; justify-content:space-between;
-      padding:16px 20px;
-      background:none; border:none;
-      color:#211F1F; cursor:pointer;
-      font-size:14.5px; font-weight:700;
-      text-align:left; gap:12px;
-    }
-    .htw-faq-answer{
-      display:none;
-      padding:0 20px 18px;
-      color:#4b5563; font-size:13.5px; line-height:1.7;
-    }
-    .htw-faq-answer.open{ display:block; }
-    .htw-chevron{ transition:.3s; flex-shrink:0; color:#211F1F; }
-    .htw-chevron.open{ transform:rotate(180deg); }
-
-    /* ── STAT / SUPPORT CARDS ── */
-    .htw-stat-card{
-      background:#F5F4EB;
-      border-radius:20px;
-      border:2px solid #211F1F;
-      box-shadow:4px 4px 0px 0px #211F1F;
-    }
-
-    /* ── graphic placeholder ── */
-    .htw-graphic-placeholder {
-      background: #DBD4B7;
-      border: 2px solid #211F1F;
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      color: #211F1F;
-    }
-    .htw-graphic-placeholder .emoji-big { font-size: 28px; }
-  </style>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="navbar.css">
+<link rel="stylesheet" href="style.css">
+<script src="bg-rotator.js"></script>
 </head>
 <body>
 
 <div id="navbar-root"></div>
 <script src="navbar.js"></script>
 <script src="session-manager.js"></script>
-<!-- ══════════════════ MAIN ══════════════════ -->
+
 <main class="page-content relative z-10 pb-20 px-4">
 <main class="relative z-10 pt-5 pb-20 px-4">
 <div class="max-w-[1200px] mx-auto">
 
-  <!-- ── HEADER ── -->
+  <!-- ═══════════ HEADER ═══════════ -->
   <div class="nb-dashboard-header">
     <div class="nb-badge-container">
       <div class="nb-status-card nb-status-static">
@@ -214,47 +34,45 @@
         <span class="nb-card-title">Getting Started Guide</span>
       </div>
     </div>
-    <h1 class="text-4xl font-black mt-10 text-[#211F1F]">How To Work</h1>
-    <div class="text-gray-500 text-sm mt-1">Follow these steps to get set up, understand community rules, and make the most of Exsub Group.</div>
-  </div>
-
-  <!-- QUICK STATS -->
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-    <div class="htw-stat-card p-5 text-center">
-      <div class="text-3xl font-black text-[#211F1F]">4</div>
-      <div class="text-gray-500 text-sm mt-1 font-semibold">Core Steps</div>
-    </div>
-    <div class="htw-stat-card p-5 text-center">
-      <div class="text-3xl font-black text-[#211F1F]">1</div>
-      <div class="text-gray-500 text-sm mt-1 font-semibold">Extension</div>
-    </div>
-    <div class="htw-stat-card p-5 text-center">
-      <div class="text-3xl font-black text-[#211F1F]">Auto</div>
-      <div class="text-gray-500 text-sm mt-1 font-semibold">Automatic Work</div>
-    </div>
-    <div class="htw-stat-card p-5 text-center">
-      <div class="text-3xl font-black text-[#211F1F]">24/7</div>
-      <div class="text-gray-500 text-sm mt-1 font-semibold">Promotion</div>
+    <h1 class="text-4xl font-black mt-10" style="color: var(--ink);">How To Work</h1>
+    <div class="text-sm mt-1" style="color: var(--muted);">
+      Follow these steps to get set up, understand community rules, and make the most of Exsub Group.
     </div>
   </div>
 
-  <!-- STEPS -->
+  <!-- ═══════════ QUICK STATS ═══════════ -->
+  <div class="grid grid-cols-3 gap-4 mb-12">
+    <div class="htw-stat-card">
+      <div class="htw-stat-value">3</div>
+      <div class="htw-stat-label">Core Steps</div>
+    </div>
+    <div class="htw-stat-card">
+      <div class="htw-stat-value">Auto</div>
+      <div class="htw-stat-label">Automatic Work</div>
+    </div>
+    <div class="htw-stat-card">
+      <div class="htw-stat-value">24/7</div>
+      <div class="htw-stat-label">Promotion</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ STEPS ═══════════ -->
   <div class="mb-12">
-    <h2 class="text-2xl font-black mb-6 text-[#211F1F]">Step-by-Step Process</h2>
+    <h2 class="htw-section-title">Step-by-Step Process</h2>
 
     <div class="flex flex-col gap-5">
 
-      <!-- ═══════════════════════════════════════ STEP 1 : CREATE ACCOUNT -->
+      <!-- STEP 1 -->
       <div class="htw-step-card" id="step-1">
         <div class="htw-step-card-top">
           <div class="flex items-start justify-between gap-4 flex-wrap">
             <div class="flex items-center gap-4">
               <div class="htw-step-number">1</div>
               <div>
-                <div class="font-bold text-lg text-[#211F1F]">Create Your Account</div>
-                <div class="flex items-center gap-2 mt-1 flex-wrap">
+                <div class="htw-step-title">Create Your Account</div>
+                <div class="htw-step-meta">
                   <span class="htw-badge">Required</span>
-                  <span class="text-gray-500 text-xs">⏱ 2 minutes</span>
+                  <span class="htw-step-meta-time">⏱ 2 minutes</span>
                 </div>
               </div>
             </div>
@@ -263,11 +81,11 @@
               <span class="htw-btn-arrow">▼</span>
             </button>
           </div>
-          <p class="text-gray-600 text-sm leading-relaxed mt-4">
+          <p class="htw-step-desc">
             Sign up with your username, password, and country. No email or gmail login required.
           </p>
-          <div class="mt-3 htw-graphic-placeholder">
-            <span class="emoji-big">📝</span> Registration is quick &amp; easy
+          <div class="htw-graphic-placeholder">
+            <span class="htw-emoji-big">📝</span> Registration is quick &amp; easy
           </div>
         </div>
 
@@ -289,17 +107,17 @@
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════ STEP 2 : SETUP ACCOUNT (CHANNELS + VIDEOS + PLAYLIST) -->
+      <!-- STEP 2 -->
       <div class="htw-step-card" id="step-2">
         <div class="htw-step-card-top">
           <div class="flex items-start justify-between gap-4 flex-wrap">
             <div class="flex items-center gap-4">
               <div class="htw-step-number">2</div>
               <div>
-                <div class="font-bold text-lg text-[#211F1F]">Setup Account</div>
-                <div class="flex items-center gap-2 mt-1 flex-wrap">
+                <div class="htw-step-title">Setup Account</div>
+                <div class="htw-step-meta">
                   <span class="htw-badge">Required</span>
-                  <span class="text-gray-500 text-xs">⚙️ Add channels &amp; videos</span>
+                  <span class="htw-step-meta-time">⚙️ Add channels &amp; videos</span>
                 </div>
               </div>
             </div>
@@ -308,11 +126,11 @@
               <span class="htw-btn-arrow">▼</span>
             </button>
           </div>
-          <p class="text-gray-600 text-sm leading-relaxed mt-4">
+          <p class="htw-step-desc">
             Add your promotional channel, videos, and create playlists. This is where you'll receive tasks and track progress.
           </p>
-          <div class="mt-3 htw-graphic-placeholder">
-            <span class="emoji-big">📢</span> Add your promotional channel + videos + playlist
+          <div class="htw-graphic-placeholder">
+            <span class="htw-emoji-big">📢</span> Add your promotional channel + videos + playlist
           </div>
         </div>
 
@@ -336,17 +154,17 @@
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════ STEP 3 : INSTALL EXSUB EXTENSION -->
-      <div class="htw-step-card" id="step-3" style="border-color:#211F1F; border-width:3px;">
+      <!-- STEP 3 (was step 4) -->
+      <div class="htw-step-card" id="step-3">
         <div class="htw-step-card-top">
           <div class="flex items-start justify-between gap-4 flex-wrap">
             <div class="flex items-center gap-4">
-              <div class="htw-step-number" style="background:#211F1F; color:#F5F4EB;">3</div>
+              <div class="htw-step-number">3</div>
               <div>
-                <div class="font-bold text-lg text-[#211F1F]">Install Exsub Extension</div>
-                <div class="flex items-center gap-2 mt-1 flex-wrap">
-                  <span class="htw-badge" style="background:#211F1F; color:#F5F4EB;">⭐ Essential</span>
-                  <span class="text-gray-500 text-xs">🔌 Proof sender extesnion</span>
+                <div class="htw-step-title">Join Any Group</div>
+                <div class="htw-step-meta">
+                  <span class="htw-badge">Required</span>
+                  <span class="htw-step-meta-time">👥 Active community</span>
                 </div>
               </div>
             </div>
@@ -355,61 +173,15 @@
               <span class="htw-btn-arrow">▼</span>
             </button>
           </div>
-          <p class="text-gray-600 text-sm leading-relaxed mt-4">
-            The Exsub Extension helps you track tasks, submit proofs, and stay organized. Install it and log in with your User Code.
+          <p class="htw-step-desc">
+            Once your account setup complete, you can join any group you want and start working.
           </p>
-          <div class="mt-3 htw-graphic-placeholder" style="background:#211F1F; color:#F5F4EB; border-color:#211F1F;">
-            <span class="emoji-big">🔌</span> Install the Exsub Extension now
+          <div class="htw-graphic-placeholder">
+            <span class="htw-emoji-big">👥</span> Join your group and introduce yourself
           </div>
         </div>
 
         <div class="htw-step-detail" id="step-3-detail">
-          <div class="htw-step-detail-inner">
-            <div class="htw-detail-images">
-              <img src="images/step3-a.png" alt="Extension page" onerror="this.style.display='none'">
-              <img src="images/step3-b.png" alt="Extension installed" onerror="this.style.display='none'">
-            </div>
-            <div class="htw-detail-text">
-              <p><strong>How to install:</strong></p>
-              <ul class="htw-detail-list">
-                <li>Go to the <strong>Exsub Extension</strong> page from the navbar.</li>
-                <li>Download and install extension in browser which support crx install like Lemur Browser.</li>
-                <li>Login in browser using your working gmail account with youttube channel for watching and subs work.</li>
-                <li>Login in extension with your <strong>Username , password</strong> – you're ready to go!</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ═══════════════════════════════════════ STEP 4 : JOIN GROUP -->
-      <div class="htw-step-card" id="step-4">
-        <div class="htw-step-card-top">
-          <div class="flex items-start justify-between gap-4 flex-wrap">
-            <div class="flex items-center gap-4">
-              <div class="htw-step-number">4</div>
-              <div>
-                <div class="font-bold text-lg text-[#211F1F]">Join Any Group</div>
-                <div class="flex items-center gap-2 mt-1 flex-wrap">
-                  <span class="htw-badge">Required</span>
-                  <span class="text-gray-500 text-xs">👥 Active community</span>
-                </div>
-              </div>
-            </div>
-            <button class="htw-read-more-btn" onclick="toggleStep('step-4', this)">
-              <span class="htw-btn-label">Read More</span>
-              <span class="htw-btn-arrow">▼</span>
-            </button>
-          </div>
-          <p class="text-gray-600 text-sm leading-relaxed mt-4">
-            Once your account setup complete, you can join any group you want and start working.
-          </p>
-          <div class="mt-3 htw-graphic-placeholder">
-            <span class="emoji-big">👥</span> Join your group and introduce yourself
-          </div>
-        </div>
-
-        <div class="htw-step-detail" id="step-4-detail">
           <div class="htw-step-detail-inner">
             <div class="htw-detail-images">
               <img src="images/step4-a.png" alt="Groups page" onerror="this.style.display='none'">
@@ -427,160 +199,128 @@
         </div>
       </div>
 
-      <!-- ═══════════════════════════════════════ BONUS : STAY ACTIVE -->
-      <!-- <div class="htw-step-card" id="step-bonus" style="border-color:#211F1F;background:#F9F8F0;">
-        <div class="htw-step-card-top">
-          <div class="flex items-start justify-between gap-4 flex-wrap">
-            <div class="flex items-center gap-4">
-              <div class="htw-step-number" style="background:#DBD4B7;">🎯</div>
-              <div>
-                <div class="font-bold text-lg text-[#211F1F]">Stay Active &amp; Earn More</div>
-                <div class="flex items-center gap-2 mt-1 flex-wrap">
-                  <span class="htw-badge htw-badge--bonus">Bonus</span>
-                  <span class="text-gray-500 text-xs">🚀 Consistency is rewarded</span>
-                </div>
-              </div>
-            </div>
-            <button class="htw-read-more-btn" onclick="toggleStep('step-bonus', this)">
-              <span class="htw-btn-label">Read More</span>
-              <span class="htw-btn-arrow">▼</span>
-            </button>
-          </div>
-          <p class="text-gray-600 text-sm leading-relaxed mt-4">
-            Active members who consistently complete tasks and follow rules are prioritized for higher-value tasks and early access to new channels.
-          </p>
-          <div class="mt-3 htw-graphic-placeholder">
-            <span class="emoji-big">🚀</span> Consistency = more opportunities
-          </div>
-        </div>
-
-        <div class="htw-step-detail" id="step-bonus-detail">
-          <div class="htw-step-detail-inner">
-            <div class="htw-detail-images">
-              <img src="images/stepbonus-a.png" alt="Rewards" onerror="this.style.display='none'">
-            </div>
-            <div class="htw-detail-text">
-              <p><strong>How to maximize your earnings:</strong></p>
-              <ul class="htw-detail-list">
-                <li>Complete every task assigned to you — partial participation lowers your score.</li>
-                <li>Submit proof quickly. Fast submitters get priority in the next task round.</li>
-                <li>Refer trusted members — referral bonuses are paid after their first completed task.</li>
-                <li>Stay active in your group channel to be first to hear about bonus tasks.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div> -->
-
     </div>
   </div>
 
-  <!-- RULES SECTION -->
-<div class="grid md:grid-cols-2 gap-6 mb-12">
+  <!-- ═══════════ RULES SECTION ═══════════ -->
+  <div class="grid md:grid-cols-2 gap-6 mb-12">
 
-  <!-- Things To Do Card -->
-  <div class="card p-6">
-    <div class="flex items-center gap-3 mb-6">
-      <div class="htw-icon-box">✅</div>
+    <!-- Things To Do -->
+    <div class="htw-rules-card">
+      <div class="htw-rules-head">
+        <div class="htw-icon-box">✅</div>
+        <div>
+          <div class="htw-rules-title">Things To Do</div>
+          <div class="htw-rules-sub">Follow these to stay in good standing</div>
+        </div>
+      </div>
       <div>
-        <div class="font-bold text-lg text-[#211F1F]">Things To Do</div>
-        <div class="text-gray-500 text-sm">Follow these to stay in good standing</div>
+        <div class="htw-rule-row">
+          <div class="htw-dot"></div>
+          <div class="htw-rule-text">You have to clearly check your task working, and subscribe and watch the right channel and videos using search.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot"></div>
+          <div class="htw-rule-text">Continuously working will lead you to a higher promotion in your group.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot"></div>
+          <div class="htw-rule-text">Contact support through the proper Support page. Avoid spamming and be patient while admins reply to you directly.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot"></div>
+          <div class="htw-rule-text">Always submit your proof with clear screenshots and the exact comment you posted, so admins can verify your work quickly.</div>
+        </div>
       </div>
     </div>
-    <div>
-      <div class="htw-rule-row"><div class="htw-dot mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">Exsub Extension is necessary to work in our group. Without this extension, you will not be able to send proof automatically to the admin.</div></div>
-      <div class="htw-rule-row"><div class="htw-dot mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">You have to clearly check your task working, and subscribe and watch the right channel and videos using search.</div></div>
-      <div class="htw-rule-row"><div class="htw-dot mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">Continuously working will lead you to a higher promotion in your group.</div></div>
-      <div class="htw-rule-row"><div class="htw-dot mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">Contact support through the proper Support page. Avoid spamming and be patient while admins reply to you directly.</div></div>
-      <div class="htw-rule-row"><div class="htw-dot mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">You don't need to worry about your watch time because our extension will send your proof automatically.</div></div>
-    </div>
-  </div>
 
-  <!-- Things To Avoid Card -->
-  <div class="card p-6">
-    <div class="flex items-center gap-3 mb-6">
-      <div class="htw-icon-box">🚫</div>
+    <!-- Things To Avoid -->
+    <div class="htw-rules-card">
+      <div class="htw-rules-head">
+        <div class="htw-icon-box htw-icon-box--danger">🚫</div>
+        <div>
+          <div class="htw-rules-title">Things To Avoid</div>
+          <div class="htw-rules-sub">Violations may lead to suspension</div>
+        </div>
+      </div>
       <div>
-        <div class="font-bold text-lg text-[#211F1F]">Things To Avoid</div>
-        <div class="text-gray-500 text-sm">Violations may lead to suspension</div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Don't share your username and password.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Don't create multiple accounts because it will not help you at all.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Any kind of spamming in our group will lead to your removal from the group.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Subscribing and unsubscribing later will lead to your removal from the group.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Avoid delay in working tasks, especially pending tasks.</div>
+        </div>
+        <div class="htw-rule-row">
+          <div class="htw-dot htw-dot--danger"></div>
+          <div class="htw-rule-text">Avoid half completion of video watching because skipping is not allowed here.</div>
+        </div>
       </div>
     </div>
-    <div>
-      <div class="htw-rule-row"><div class="htw-dot htw-dot--danger mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">Don't share your username and password.</div></div>
-      <div class="htw-rule-row"><div class="htw-dot htw-dot--danger mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">Don't create multiple accounts because it will not help you at all.</div></div>
-      <div class="htw-rule-row"><div class="htw-dot htw-dot--danger mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">Any kind of spamming in our group will lead to your removal from the group.</div></div>
-      <div class="htw-rule-row"><div class="htw-dot htw-dot--danger mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">Subscribing and unsubscribing later will lead to your removal from the group.</div></div>
-      <div class="htw-rule-row"><div class="htw-dot htw-dot--danger mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">Avoid delay in working tasks, especially pending tasks.</div></div>
-      <div class="htw-rule-row"><div class="htw-dot htw-dot--danger mt-2"></div><div class="text-sm text-gray-700 leading-relaxed">Avoid half completion of video watching because skipping is not allowed here.</div></div>
+
+  </div>
+
+  <!-- ═══════════ FAQ ═══════════ -->
+  <div class="mb-12">
+    <h2 class="htw-section-title">Frequently Asked Questions</h2>
+    <div class="flex flex-col gap-3">
+
+      <div class="htw-faq-item">
+        <button class="htw-faq-btn" onclick="toggleFaq(this)">
+          <span>How long does account approval take?</span>
+          <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="htw-faq-answer">It takes zero time! You can create your account in seconds, set it up, and start working immediately.</div>
+      </div>
+
+      <div class="htw-faq-item">
+        <button class="htw-faq-btn" onclick="toggleFaq(this)">
+          <span>What if I miss a task deadline?</span>
+          <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="htw-faq-answer">If you miss a task deadline, don't worry. You can go offline for up to 1 month. Beyond this period, your account ranking/numbering will be lost and you will receive fewer tasks.</div>
+      </div>
+
+      <div class="htw-faq-item">
+        <button class="htw-faq-btn" onclick="toggleFaq(this)">
+          <span>Can I be part of multiple groups?</span>
+          <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="htw-faq-answer">Yes, you can join any group you want.</div>
+      </div>
+
+      <div class="htw-faq-item">
+        <button class="htw-faq-btn" onclick="toggleFaq(this)">
+          <span>What happens if my account is suspended?</span>
+          <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="htw-faq-answer">If your account has been suspended or blocked, you can contact the admin for reapproval and start working again after providing a valid reason regarding your responsibility and violations.</div>
+      </div>
+
     </div>
   </div>
 
-</div>
-
-
-
-  <!-- FAQ -->
-<div class="mb-12">
-  <h2 class="text-2xl font-black mb-6 text-[#211F1F]">Frequently Asked Questions</h2>
-  <div class="flex flex-col gap-3">
-
-    <div class="htw-faq-item">
-      <button class="htw-faq-btn" onclick="toggleFaq(this)">
-        <span>Is the Exsub extension safe to use on my phone?</span>
-        <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      </button>
-      <div class="htw-faq-answer">Yes, it is totally safe and easy to use on both your mobile phone and computer.</div>
-    </div>
-
-    <div class="htw-faq-item">
-      <button class="htw-faq-btn" onclick="toggleFaq(this)">
-        <span>Why is an extension needed to work in this group?</span>
-        <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      </button>
-      <div class="htw-faq-answer">Using the extension allows you to work faster and more easily, as it sends your watch time and subscription proof directly to the admin without wasting any time.</div>
-    </div>
-
-    <div class="htw-faq-item">
-      <button class="htw-faq-btn" onclick="toggleFaq(this)">
-        <span>How long does account approval take?</span>
-        <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      </button>
-      <div class="htw-faq-answer">It takes zero time! You can create your account in seconds, set it up, and start working immediately.</div>
-    </div>
-
-    <div class="htw-faq-item">
-      <button class="htw-faq-btn" onclick="toggleFaq(this)">
-        <span>What if I miss a task deadline?</span>
-        <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      </button>
-      <div class="htw-faq-answer">If you miss a task deadline, don't worry. You can go offline for up to 1 month. Beyond this period, your account ranking/numbering will be lost and you will receive fewer tasks.</div>
-    </div>
-
-    <div class="htw-faq-item">
-      <button class="htw-faq-btn" onclick="toggleFaq(this)">
-        <span>Can I be part of multiple groups?</span>
-        <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      </button>
-      <div class="htw-faq-answer">Yes, you can join any group you want.</div>
-    </div>
-
-    <div class="htw-faq-item">
-      <button class="htw-faq-btn" onclick="toggleFaq(this)">
-        <span>What happens if my account is suspended?</span>
-        <svg class="htw-chevron w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      </button>
-      <div class="htw-faq-answer">If your account has been suspended or blocked, you can contact the admin for reapproval and start working again after providing a valid reason regarding your responsibility and violations.</div>
-    </div>
-
-  </div>
-</div>
-
-  <!-- SUPPORT BANNER -->
-  <div class="card p-8 text-center" style="background:#ACD1C0;">
-    <div class="text-4xl mb-4">🤝</div>
-    <h3 class="text-2xl font-black mb-2 text-[#211F1F]">Still have questions?</h3>
-    <p class="text-[#211F1F]/70 mb-6 font-medium">Our support team is ready to help. Open a support ticket and we'll get back to you within 24 hours.</p>
-    <a href="support.html" class="btn-retro btn-charcoal inline-flex" style="text-decoration:none;">
+  <!-- ═══════════ SUPPORT BANNER ═══════════ -->
+  <div class="htw-support-banner">
+    <span class="htw-support-icon">🤝</span>
+    <h3 class="htw-support-title">Still have questions?</h3>
+    <p class="htw-support-desc">
+      Our support team is ready to help. Open a support ticket and we'll get back to you within 24 hours.
+    </p>
+    <a href="support.html" class="btn-retro btn-charcoal" style="text-decoration: none;">
       Contact Support →
     </a>
   </div>
@@ -598,12 +338,12 @@ var username = localStorage.getItem("username") || "";
 if (!usercode || !username) { window.location.replace("signin.html"); }
 
 /* ── STEP EXPAND / COLLAPSE ── */
-function toggleStep(cardId, btn){
+function toggleStep(cardId, btn) {
   const card   = document.getElementById(cardId);
   const detail = document.getElementById(cardId + '-detail');
   const isOpen = detail.classList.contains('open');
 
-  if(isOpen){
+  if (isOpen) {
     detail.classList.remove('open');
     card.classList.remove('is-open');
     btn.classList.remove('open');
@@ -617,7 +357,7 @@ function toggleStep(cardId, btn){
 }
 
 /* ── FAQ ── */
-function toggleFaq(btn){
+function toggleFaq(btn) {
   const answer  = btn.nextElementSibling;
   const chevron = btn.querySelector('.htw-chevron');
   const isOpen  = answer.classList.contains('open');
@@ -625,7 +365,7 @@ function toggleFaq(btn){
   document.querySelectorAll('.htw-faq-answer').forEach(a => a.classList.remove('open'));
   document.querySelectorAll('.htw-chevron').forEach(c => c.classList.remove('open'));
 
-  if(!isOpen){
+  if (!isOpen) {
     answer.classList.add('open');
     chevron.classList.add('open');
   }

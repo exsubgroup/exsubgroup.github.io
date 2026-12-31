@@ -16,694 +16,13 @@
 <link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
 <script src="bg-rotator.js"></script>
-<style>
-
-/* ── Toggle Switch ────────────────────────────────────────────── */
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 50px;
-  height: 28px;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.switch .slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #e5e7eb;
-  transition: .3s;
-  border-radius: 34px;
-  border: 2px solid #211F1F;
-}
-
-.switch .slider:before {
-  position: absolute;
-  content: "";
-  height: 18px;
-  width: 18px;
-  left: 3px;
-  bottom: 3px;
-  background-color: #FFFFFF;
-  transition: .3s;
-  border-radius: 50%;
-  border: 2px solid #211F1F;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.switch input:checked + .slider {
-  background-color: #ACD1C0;
-}
-
-.switch input:checked + .slider:before {
-  transform: translateX(22px);
-}
-
-.switch input:disabled + .slider {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.switch input:disabled + .slider:before {
-  opacity: 0.5;
-}
-
-.switch:hover .slider {
-  box-shadow: 0 0 0 3px rgba(172, 209, 192, 0.3);
-}
-
-/* ── Monetized Section Enhancement ───────────────────────────── */
-.promochannel-monetized-section {
-  transition: all 0.3s ease;
-  background: #f8f8f0 !important;
-}
-
-.promochannel-monetized-section .switch {
-  width: 50px;
-  height: 28px;
-}
-
-.promochannel-monetized-section .switch .slider:before {
-  height: 18px;
-  width: 18px;
-  left: 3px;
-  bottom: 3px;
-}
-
-.promochannel-monetized-section .switch input:checked + .slider:before {
-  transform: translateX(22px);
-}
-
-/* ── Neo-Brutalist Styles ──────────────────────────────────────── */
-:root {
-  --charcoal: #211F1F;
-  --sand: #DBD4B7;
-  --mint: #ACD1C0;
-  --bg: #F5F4EB;
-  --white: #FFFFFF;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: var(--bg);
-  font-family: 'Inter', sans-serif;
-}
-
-/* ── Loading Overlay ──────────────────────────────────────────── */
-#loadingOverlay {
-  position: fixed;
-  inset: 0;
-  background: var(--bg);
-  z-index: 999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  transition: opacity 0.5s ease;
-}
-#loadingOverlay.hide {
-  opacity: 0;
-  pointer-events: none;
-}
-.loader-ring {
-  width: 48px;
-  height: 48px;
-  border: 4px solid rgba(33,31,31,0.15);
-  border-top-color: var(--charcoal);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-.loader-dots {
-  display: flex;
-  gap: 8px;
-}
-.loader-dots span {
-  width: 10px;
-  height: 10px;
-  background: var(--charcoal);
-  border-radius: 50%;
-  animation: dotPulse 1.4s infinite ease-in-out both;
-}
-.loader-dots span:nth-child(1) { animation-delay: -0.32s; }
-.loader-dots span:nth-child(2) { animation-delay: -0.16s; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes dotPulse {
-  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
-  40% { transform: scale(1); opacity: 1; }
-}
-
-/* ── Promo Channel Panel ──────────────────────────────────────── */
-.promochannel-section {
-  margin-top: 24px;
-}
-.promochannel-panel {
-  background: var(--white);
-  border: 3px solid var(--charcoal);
-  border-radius: 24px;
-  box-shadow: 8px 8px 0px 0px var(--charcoal);
-  padding: 24px;
-}
-.promochannel-panel-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-.promochannel-panel-title {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--charcoal);
-}
-.promochannel-panel-subtitle {
-  font-size: 13px;
-  color: #6b7280;
-  font-weight: 500;
-  margin-top: 2px;
-}
-.promochannel-panel-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* ── Badges ───────────────────────────────────────────────────── */
-.promochannel-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  border: 2px solid var(--charcoal);
-}
-.promochannel-badge-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-}
-.promochannel-badge--ok {
-  background: var(--mint);
-  color: var(--charcoal);
-}
-.promochannel-badge--ok .promochannel-badge-dot {
-  background: #16a34a;
-}
-.promochannel-badge--full {
-  background: #fef2f2;
-  color: #dc2626;
-}
-.promochannel-badge--full .promochannel-badge-dot {
-  background: #dc2626;
-}
-
-/* ── Neo-Brutalist Buttons ────────────────────────────────────── */
-.btn-retro {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border: 3px solid var(--charcoal);
-  border-radius: 14px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.12s ease;
-  text-decoration: none;
-  box-shadow: 4px 4px 0px 0px var(--charcoal);
-  font-family: 'Inter', sans-serif;
-}
-.btn-retro:hover:not(:disabled) {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px 0px var(--charcoal);
-}
-.btn-retro:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px 0px var(--charcoal);
-}
-.btn-retro:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: 4px 4px 0px 0px var(--charcoal);
-}
-
-.btn-charcoal {
-  background: var(--charcoal);
-  color: var(--sand);
-  border-color: var(--charcoal);
-}
-.btn-charcoal:hover:not(:disabled) {
-  background: #2d2a2a;
-}
-
-.btn-sand {
-  background: var(--sand);
-  color: var(--charcoal);
-  border-color: var(--charcoal);
-}
-.btn-sand:hover:not(:disabled) {
-  background: #c9c2a4;
-}
-
-.btn-mint {
-  background: var(--mint);
-  color: var(--charcoal);
-  border-color: var(--charcoal);
-}
-.btn-mint:hover:not(:disabled) {
-  background: #9bc2b1;
-}
-
-.btn-red-retro {
-  background: #ef4444;
-  color: #ffffff;
-  border-color: var(--charcoal);
-}
-.btn-red-retro:hover:not(:disabled) {
-  background: #dc2626;
-}
-
-.promochannel-btn-add--disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-/* ── Channel List ─────────────────────────────────────────────── */
-.promochannel-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-height: 120px;
-}
-
-/* ── Channel Card ─────────────────────────────────────────────── */
-.promochannel-card {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  background: var(--bg);
-  padding: 20px 24px;
-  align-items: center;
-  transition: all 0.15s ease;
-}
-.promochannel-card:hover {
-  transform: translate(-2px, -2px);
-}
-.promochannel-card-media {
-  flex-shrink: 0;
-}
-.promochannel-avatar-ring {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  border: 3px solid var(--charcoal);
-  padding: 3px;
-  background: var(--white);
-  position: relative;
-}
-.promochannel-avatar-ring--live::after {
-  content: '';
-  position: absolute;
-  bottom: 4px;
-  right: 4px;
-  width: 14px;
-  height: 14px;
-  background: #22c55e;
-  border-radius: 50%;
-  border: 2px solid var(--white);
-}
-.promochannel-avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-.promochannel-card-body {
-  flex: 1;
-  min-width: 200px;
-}
-.promochannel-name {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--charcoal);
-}
-.promochannel-handle {
-  font-size: 13px;
-  color: #6b7280;
-  font-weight: 500;
-  margin-top: 2px;
-}
-.promochannel-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  margin-top: 10px;
-}
-.promochannel-stat {
-  display: flex;
-  flex-direction: column;
-}
-.promochannel-stat-label {
-  font-size: 10px;
-  font-weight: 700;
-  color: #6b7280;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.promochannel-stat-value {
-  font-size: 15px;
-  font-weight: 800;
-  color: #f8f8f8;
-}
-.promochannel-stat-value--mono {
-  font-family: 'JetBrains Mono', monospace;
-}
-.promochannel-visit-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--charcoal);
-  text-decoration: none;
-  border-bottom: 2px solid var(--charcoal);
-  transition: all 0.15s ease;
-}
-.promochannel-visit-link:hover {
-  gap: 8px;
-}
-.promochannel-visit-arrow {
-  transition: transform 0.15s ease;
-}
-.promochannel-visit-link:hover .promochannel-visit-arrow {
-  transform: translateX(4px);
-}
-.promochannel-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex-shrink: 0;
-  width: 100%;
-  max-width: 220px;
-}
-.promochannel-actions .btn-retro {
-  width: 100%;
-  padding: 10px 16px;
-  font-size: 12px;
-}
-
-/* ── Notices ──────────────────────────────────────────────────── */
-.promochannel-notice {
-  padding: 10px 14px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  border: 2px solid var(--charcoal);
-  margin-top: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.promochannel-notice--danger {
-  background: #fee2e2;
-  color: #dc2626;
-  border-color: #dc2626;
-}
-.promochannel-notice--warning {
-  background: #fef3c7;
-  color: #d97706;
-  border-color: #d97706;
-}
-.promochannel-notice-label {
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 10px;
-  letter-spacing: 0.5px;
-}
-.promochannel-notice-text {
-  font-weight: 700;
-}
-
-/* ── Empty State ──────────────────────────────────────────────── */
-.promochannel-empty {
-  text-align: center;
-  padding: 40px 20px;
-}
-.promochannel-empty-icon {
-  font-size: 48px;
-  margin-bottom: 12px;
-}
-.promochannel-empty-title {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--charcoal);
-}
-.promochannel-empty-desc {
-  font-size: 14px;
-  color: #6b7280;
-  margin-top: 4px;
-  max-width: 400px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ── Form Fields ──────────────────────────────────────────────── */
-.promochannel-field-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--charcoal);
-  margin-top: 14px;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.promochannel-field-input {
-  width: 100%;
-  padding: 10px 14px;
-  background: var(--white);
-  border: 3px solid var(--charcoal);
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--charcoal);
-  outline: none;
-  transition: all 0.15s ease;
-  font-family: 'Inter', sans-serif;
-}
-.promochannel-field-input:focus {
-  box-shadow: 4px 4px 0px 0px var(--charcoal);
-}
-.promochannel-field-input--disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* ── Type Grid ────────────────────────────────────────────────── */
-.promochannel-type-search-wrap {
-  margin-bottom: 10px;
-}
-.promochannel-type-search {
-  width: 100%;
-  padding: 8px 12px;
-  background: var(--white);
-  border: 3px solid var(--charcoal);
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--charcoal);
-  outline: none;
-  font-family: 'Inter', sans-serif;
-}
-.promochannel-type-search:focus {
-  box-shadow: 3px 3px 0px 0px var(--charcoal);
-}
-.promochannel-type-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 8px;
-  max-height: 260px;
-  overflow-y: auto;
-  padding: 4px 2px;
-}
-.promochannel-type-opt {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  background: var(--white);
-  border: 2px solid var(--charcoal);
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--charcoal);
-  cursor: pointer;
-  transition: all 0.12s ease;
-}
-.promochannel-type-opt:hover {
-  background: var(--sand);
-}
-.promochannel-type-opt--selected {
-  background: var(--charcoal);
-  color: var(--sand);
-  border-color: var(--charcoal);
-}
-.promochannel-type-opt--selected:hover {
-  background: #2d2a2a;
-}
-.promochannel-type-emoji {
-  font-size: 16px;
-}
-
-/* ── Modal Warning ────────────────────────────────────────────── */
-.promochannel-modal-warning {
-  background: #fef3c7;
-  border: 2px solid #d97706;
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 13px;
-  color: #78350f;
-  font-weight: 500;
-  margin-top: 15px;
-}
-.promochannel-modal-info {
-  background: #f0fdf4;
-  border: 2px solid #16a34a;
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 12px;
-  color: #166534;
-  font-weight: 500;
-  margin-top: 15px;
-  line-height: 1.5;
-}
-
-/* ── Responsive ────────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .promochannel-panel {
-    padding: 16px;
-  }
-  .promochannel-panel-head {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .promochannel-panel-controls {
-    flex-wrap: wrap;
-  }
-  .promochannel-card {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 16px;
-  }
-  .promochannel-actions {
-    max-width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-  .promochannel-actions .btn-retro {
-    flex: 1;
-    min-width: 140px;
-  }
-  .promochannel-stats {
-    gap: 12px;
-  }
-  .promochannel-type-grid {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  }
-  .switch {
-    width: 42px;
-    height: 24px;
-  }
-  .switch .slider:before {
-    height: 14px;
-    width: 14px;
-    left: 3px;
-    bottom: 3px;
-  }
-  .switch input:checked + .slider:before {
-    transform: translateX(18px);
-  }
-}
-
-/* ── SweetAlert2 Overrides ────────────────────────────────────── */
-.swal2-popup {
-  background: var(--bg) !important;
-  border: 3px solid var(--charcoal) !important;
-  border-radius: 24px !important;
-  box-shadow: 8px 8px 0px 0px var(--charcoal) !important;
-  font-family: 'Inter', sans-serif !important;
-  color: var(--charcoal) !important;
-}
-.swal2-title {
-  color: var(--charcoal) !important;
-  font-weight: 800 !important;
-}
-.swal2-html-container {
-  color: #4b5563 !important;
-}
-.swal2-confirm {
-  background: var(--charcoal) !important;
-  color: var(--sand) !important;
-  border-radius: 14px !important;
-  border: 3px solid var(--charcoal) !important;
-  font-weight: 700 !important;
-  box-shadow: 4px 4px 0px 0px var(--charcoal) !important;
-}
-.swal2-cancel {
-  background: var(--white) !important;
-  border: 3px solid var(--charcoal) !important;
-  color: var(--charcoal) !important;
-  border-radius: 14px !important;
-  font-weight: 700 !important;
-  box-shadow: 4px 4px 0px 0px var(--charcoal) !important;
-}
-.swal2-deny {
-  background: var(--sand) !important;
-  border: 3px solid var(--charcoal) !important;
-  color: var(--charcoal) !important;
-  border-radius: 14px !important;
-  font-weight: 700 !important;
-  box-shadow: 4px 4px 0px 0px var(--charcoal) !important;
-}
-
-.swal-promo-popup {
-  background: var(--bg) !important;
-  border: 3px solid var(--charcoal) !important;
-  border-radius: 24px !important;
-  box-shadow: 8px 8px 0px 0px var(--charcoal) !important;
-}
-</style>
 </head>
 <body>
 
+<!-- ══════════════════ LOADING OVERLAY ══════════════════ -->
 <div id="loadingOverlay">
   <div class="loader-ring"></div>
-  <p style="color:#6b7280;font-size:14px;font-weight:500;">Loading your channel…</p>
+  <p style="color:var(--ink-soft);font-size:14px;font-weight:500;">Loading your channel…</p>
   <div class="loader-dots">
     <span></span><span></span><span></span>
   </div>
@@ -712,43 +31,48 @@ body {
 <div id="navbar-root"></div>
 <script src="navbar.js"></script>
 <script src="session-manager.js"></script>
+
 <main class="page-content relative z-10 pb-20 px-4">
-    <main class="relative z-10 pt-5 pb-20 px-4">
-  <div class="max-w-[1200px] mx-auto">
-    
-    <div class="flex flex-col">
-      <div class="nb-dashboard-header">
-        <div class="nb-badge-container">
-          <div class="nb-status-card nb-status-static">
-            <span class="nb-card-title">Your Channel</span>
-          </div>
-        </div>
+  <main class="relative z-10 pt-5 pb-20 px-4">
+    <div class="max-w-[1200px] mx-auto">
 
-        <h1 class="text-4xl font-black text-[#211F1F]">Your Promotional Channel</h1>
-        <div id="welcomeSubtitle" class="text-gray-400 text-sm mt-1">
-          Manage your promotional channel and don't forget to sync when you make changes on YouTube
+      <!-- ── HEADER ── -->
+      <div class="flex flex-col">
+        <div class="nb-dashboard-header">
+          <div class="nb-badge-container">
+            <div class="nb-status-card nb-status-static">
+              <span class="nb-card-title">Your Channel</span>
+            </div>
+          </div>
+
+          <h1 class="text-4xl font-black" style="color: var(--ink);">Your Promotional Channel</h1>
+          <div id="welcomeSubtitle" class="text-sm mt-1" style="color: var(--muted);">
+            Manage your promotional channel and don't forget to sync when you make changes on YouTube
+          </div>
         </div>
       </div>
-    </div>
 
-    <div id="sectionPromo" class="promochannel-section mt-6">
-      <div class="promochannel-panel">
-        <div class="promochannel-panel-head">
-          <div>
-            <h2 class="promochannel-panel-title">Promotional Channel</h2>
-            <p class="promochannel-panel-subtitle">The channel that will receive subscriptions and views from the community</p>
+      <!-- ── PROMOCHANNEL PANEL ── -->
+      <div id="sectionPromo" class="promochannel-section mt-6">
+        <div class="promochannel-panel">
+          <div class="promochannel-panel-head">
+            <div>
+              <h2 class="promochannel-panel-title">Promotional Channel</h2>
+              <p class="promochannel-panel-subtitle">The channel that will receive subscriptions and views from the community</p>
+            </div>
+            <div class="promochannel-panel-controls">
+              <div id="promoLimitBadge" class="promochannel-badge promochannel-badge--ok">
+                <span class="promochannel-badge-dot"></span>Slot Available
+              </div>
+              <button id="btnAddPromo" class="promochannel-btn-add" onclick="openAddModal()">+ Add Channel</button>
+            </div>
           </div>
-          <div class="promochannel-panel-controls">
-            <div id="promoLimitBadge" class="promochannel-badge promochannel-badge--ok"><span class="promochannel-badge-dot"></span>Slot Available</div>
-            <button id="btnAddPromo" class="btn-retro btn-charcoal" onclick="openAddModal()">+ Add Channel</button>
-          </div>
+          <div id="promoContainer" class="promochannel-list"></div>
         </div>
-        <div id="promoContainer" class="promochannel-list"></div>
       </div>
-    </div>
 
-  </div> 
-</main>
+    </div>
+  </main>
 </main>
 
 <script>
@@ -774,10 +98,9 @@ if (!savedUsername || !savedPassword) {
 let promoChannelId = null;
 
 /* =========================================================
-   CHANNEL TYPES — 90+ Categories (same as working channel)
+   CHANNEL TYPES — 90+ Categories
 ========================================================= */
 const CHANNEL_TYPES = [
-  // Arts & Entertainment
   { id:'film_animation', emoji:'🎬', label:'Film & Animation' },
   { id:'entertainment', emoji:'🎭', label:'Entertainment' },
   { id:'comedy', emoji:'😂', label:'Comedy' },
@@ -786,8 +109,6 @@ const CHANNEL_TYPES = [
   { id:'gaming', emoji:'🎮', label:'Gaming' },
   { id:'art', emoji:'🎨', label:'Art & Design' },
   { id:'photography', emoji:'📸', label:'Photography' },
-  
-  // Education & Knowledge
   { id:'education', emoji:'📚', label:'Education' },
   { id:'science_tech', emoji:'🔬', label:'Science & Technology' },
   { id:'math', emoji:'🧮', label:'Mathematics' },
@@ -800,8 +121,6 @@ const CHANNEL_TYPES = [
   { id:'languages', emoji:'🗣️', label:'Languages' },
   { id:'philosophy', emoji:'🧠', label:'Philosophy' },
   { id:'psychology', emoji:'🧘', label:'Psychology' },
-  
-  // Lifestyle & Personal
   { id:'people_blogs', emoji:'🙋', label:'People & Blogs' },
   { id:'vlogging', emoji:'📹', label:'Vlogging' },
   { id:'lifestyle', emoji:'🌿', label:'Lifestyle' },
@@ -814,26 +133,18 @@ const CHANNEL_TYPES = [
   { id:'motivation', emoji:'🔥', label:'Motivation & Inspiration' },
   { id:'parenting', emoji:'👨‍👩‍👦', label:'Parenting' },
   { id:'relationships', emoji:'💕', label:'Relationships' },
-  
-  // Fashion & Beauty
   { id:'fashion', emoji:'👗', label:'Fashion' },
   { id:'beauty', emoji:'💄', label:'Beauty & Makeup' },
   { id:'skincare', emoji:'🧴', label:'Skincare' },
   { id:'hair', emoji:'💇', label:'Hair & Styling' },
-  
-  // Food & Cooking
   { id:'food', emoji:'🍳', label:'Food & Cooking' },
   { id:'baking', emoji:'🍰', label:'Baking' },
   { id:'vegan', emoji:'🌱', label:'Vegan & Plant-Based' },
   { id:'restaurant_reviews', emoji:'🍽️', label:'Restaurant Reviews' },
-  
-  // Travel & Adventure
   { id:'travel_events', emoji:'✈️', label:'Travel & Events' },
   { id:'adventure', emoji:'🧗', label:'Adventure' },
   { id:'camping', emoji:'🏕️', label:'Camping & Outdoors' },
   { id:'exploration', emoji:'🗺️', label:'Exploration' },
-  
-  // Sports & Recreation
   { id:'sports', emoji:'⚽', label:'Sports' },
   { id:'football', emoji:'⚽', label:'Football' },
   { id:'cricket', emoji:'🏏', label:'Cricket' },
@@ -844,30 +155,22 @@ const CHANNEL_TYPES = [
   { id:'cycling', emoji:'🚴', label:'Cycling' },
   { id:'martial_arts', emoji:'🥋', label:'Martial Arts' },
   { id:'esports', emoji:'🖥️', label:'Esports' },
-  
-  // Pets & Animals
   { id:'pets_animals', emoji:'🐾', label:'Pets & Animals' },
   { id:'dogs', emoji:'🐕', label:'Dogs' },
   { id:'cats', emoji:'🐈', label:'Cats' },
   { id:'wildlife', emoji:'🦁', label:'Wildlife' },
   { id:'aquatic', emoji:'🐠', label:'Aquatic Life' },
-  
-  // Business & Finance
   { id:'business', emoji:'💼', label:'Business' },
   { id:'finance', emoji:'💰', label:'Finance & Investing' },
   { id:'entrepreneurship', emoji:'🚀', label:'Entrepreneurship' },
   { id:'marketing', emoji:'📊', label:'Marketing & Advertising' },
   { id:'career', emoji:'👔', label:'Career & Jobs' },
-  
-  // Technology
   { id:'tech_reviews', emoji:'📱', label:'Tech Reviews' },
   { id:'programming', emoji:'💻', label:'Programming & Coding' },
   { id:'ai', emoji:'🤖', label:'Artificial Intelligence' },
   { id:'cybersecurity', emoji:'🔒', label:'Cybersecurity' },
   { id:'gadgets', emoji:'⌚', label:'Gadgets & Devices' },
   { id:'software', emoji:'📦', label:'Software & Apps' },
-  
-  // Religion & Spirituality
   { id:'islamic', emoji:'🕌', label:'Islamic' },
   { id:'christianity', emoji:'⛪', label:'Christianity' },
   { id:'hinduism', emoji:'🛕', label:'Hinduism' },
@@ -875,26 +178,18 @@ const CHANNEL_TYPES = [
   { id:'judaism', emoji:'✡️', label:'Judaism' },
   { id:'spirituality', emoji:'🔮', label:'Spirituality' },
   { id:'religious', emoji:'🙏', label:'Religious' },
-  
-  // News & Politics
   { id:'news_politics', emoji:'📰', label:'News & Politics' },
   { id:'current_affairs', emoji:'🌐', label:'Current Affairs' },
   { id:'journalism', emoji:'📝', label:'Journalism' },
-  
-  // How-to & DIY
   { id:'howto_style', emoji:'🛠️', label:'How-to & DIY' },
   { id:'woodworking', emoji:'🪚', label:'Woodworking' },
   { id:'crafts', emoji:'✂️', label:'Crafts & Hobbies' },
   { id:'electronics', emoji:'⚡', label:'Electronics' },
   { id:'gardening', emoji:'🌻', label:'Gardening' },
   { id:'home_improvement', emoji:'🏠', label:'Home Improvement' },
-  
-  // Cars & Vehicles
   { id:'autos_vehicles', emoji:'🚗', label:'Autos & Vehicles' },
   { id:'motorcycles', emoji:'🏍️', label:'Motorcycles' },
   { id:'trucks', emoji:'🚛', label:'Trucks & Offroad' },
-  
-  // Other
   { id:'other', emoji:'🌐', label:'Other' }
 ];
 
@@ -902,7 +197,7 @@ const CHANNEL_TYPES = [
    FORMAT HELPERS
 ========================================================= */
 function formatNiceDate(raw) {
-  if (!raw || raw === '-' ) return '-';
+  if (!raw || raw === '-') return '-';
   const d = new Date(raw);
   if (isNaN(d.getTime())) return raw;
   return d.toLocaleDateString(undefined, { day:'2-digit', month:'short', year:'numeric' })
@@ -916,7 +211,6 @@ function typeSelectorHTML(selectedValue = '') {
   const isKnown  = CHANNEL_TYPES.some(t => t.id === selectedValue);
   const isCustom = selectedValue && !isKnown;
   const activeId = isKnown ? selectedValue : (isCustom ? 'other' : '');
-  const customVal = isCustom ? selectedValue : '';
 
   return `
     <div class="promochannel-type-search-wrap">
@@ -972,7 +266,7 @@ async function loadChannels() {
         title: "Session Expired",
         text: pd.message || "Please sign in again.",
         confirmButtonText: "Go to Sign In",
-        customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm' }
+        customClass: { popup: 'swal-promo-popup' }
       });
       localStorage.clear();
       window.location.href = "signin.html";
@@ -987,11 +281,11 @@ async function loadChannels() {
 
   } catch(err) {
     hideLoading();
-    Swal.fire({ 
-      icon:"error", 
-      title:"Error", 
+    Swal.fire({
+      icon:"error",
+      title:"Error",
       text:"Unable to load promotional data: " + err.message,
-      customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm' }
+      customClass: { popup: 'swal-promo-popup' }
     });
   }
 }
@@ -1037,13 +331,12 @@ function emptyState(icon, title, desc) {
 /* =========================================================
    CHANNEL CARD HTML
 ========================================================= */
-
 function channelCardHTML(ch) {
   const image = ch.ChannelImage && ch.ChannelImage.trim() ? ch.ChannelImage : "https://cdn-icons-png.flaticon.com/512/1384/1384060.png";
-  
+
   const channelType = ch.ChannelType || 'Other';
   const typeObj = CHANNEL_TYPES.find(t => t.id === (channelType || '').toLowerCase()) || { emoji:'🌐', label: channelType || 'Other' };
-  
+
   const lastUpdated = formatNiceDate(ch.LastUpdated || ch.LastVideoUpdated || '-');
   const isLive = String(ch.VideosReady || '').toLowerCase() === 'yes';
 
@@ -1062,32 +355,31 @@ function channelCardHTML(ch) {
        </div>`
     : '';
 
-  // Monetized status - USING SWITCH
+  /* Monetized section — uses the new ch-* classes */
   const monetized = String(ch.Monetized || 'No').toLowerCase() === 'yes';
   const switchId = 'monetizedSwitch-' + ch.ChannelId;
-  
+
   const monetizedHTML = `
-    <div class="promochannel-monetized-section" style="margin-top: 12px; padding: 12px 16px; background: #f8f8f0; border: 2px solid #211F1F; border-radius: 12px;">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
+    <div class="ch-monetized-section">
+      <div class="ch-monetized-row">
+        <div class="ch-monetized-label">
           <span style="font-size: 16px;">💰</span>
-          <span style="font-weight: 700; font-size: 14px; color: #211F1F;">Monetized Status</span>
-          <span style="font-size: 12px; color: #6b7280; font-weight: 500;">(Required for Ad Watching Group)</span>
+          <span>Monetized Status</span>
+          <span class="ch-monetized-label-hint">(Required for Ad Watching Group)</span>
         </div>
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <span id="monetizedStatus-${ch.ChannelId}" style="font-weight: 700; font-size: 14px; padding: 4px 12px; border-radius: 8px; background: ${monetized ? '#ACD1C0' : '#fecaca'}; color: ${monetized ? '#065f46' : '#991b1b'};">
+        <div class="ch-monetized-controls">
+          <span id="monetizedStatus-${ch.ChannelId}" class="ch-monetized-status ${monetized ? 'ch-monetized-status--yes' : 'ch-monetized-status--no'}">
             ${monetized ? '✅ Yes' : '❌ No'}
           </span>
-          <!-- SWITCH TOGGLE -->
-          <label class="switch" id="switchLabel-${ch.ChannelId}">
+          <label class="ch-switch" id="switchLabel-${ch.ChannelId}">
             <input type="checkbox" id="${switchId}" ${monetized ? 'checked' : ''} onchange="toggleMonetizedSwitch('${ch.ChannelId}')">
-            <span class="slider round"></span>
+            <span class="ch-switch-slider"></span>
           </label>
         </div>
       </div>
-      <div id="monetizedWarning-${ch.ChannelId}" style="display: ${monetized ? 'none' : 'block'}; margin-top: 8px; font-size: 12px; color: #dc2626; font-weight: 500;">
+      <div id="monetizedWarning-${ch.ChannelId}" class="ch-monetized-warning" style="display: ${monetized ? 'none' : 'block'};">
         ⚠️ Set to "Yes" to join the Ad Watching Group <br/>
-        ⚠️ Important : <span style="color: #6b7280;">Please make sure your channel is montize and must have ads on.Please contact admin before enabling Monetized Status</span>
+        ⚠️ Important: <span class="ch-monetized-warning-note">Please make sure your channel is monetized and has ads on. Please contact admin before enabling Monetized Status.</span>
       </div>
     </div>
   `;
@@ -1117,7 +409,7 @@ function channelCardHTML(ch) {
         </div>
         <div class="promochannel-stat">
           <span class="promochannel-stat-label">Subscribers Now</span>
-          <strong class="promochannel-stat-value promochannel-stat-value--mono" style="color:#ACD1C0;">
+          <strong class="promochannel-stat-value promochannel-stat-value--mono ch-stat-value--accent">
             ${ch.SubscibersNow !== undefined ? ch.SubscibersNow : ch.TotalSubscribers||0}
           </strong>
         </div>
@@ -1156,7 +448,7 @@ function openAddModal() {
       <input id="sw_channelLink" class="promochannel-field-input" placeholder="https://youtube.com/@yourchannel">
       <label class="promochannel-field-label">🏷️ Channel Type</label>${typeSelectorHTML()}
       <div class="promochannel-modal-info">
-        💡 <strong>Tip:</strong> Choose a channel type that best describes your content. 
+        💡 <strong>Tip:</strong> Choose a channel type that best describes your content.
         This helps us match you with the right groups and tasks.
       </div>
     </div>`,
@@ -1164,7 +456,7 @@ function openAddModal() {
     showCancelButton: true,
     cancelButtonText: 'Cancel',
     customClass: {
-      popup: 'swal2-popup',
+      popup: 'swal-promo-popup',
       confirmButton: 'swal2-confirm',
       cancelButton: 'swal2-cancel'
     },
@@ -1172,10 +464,10 @@ function openAddModal() {
       const channelLink = document.getElementById('sw_channelLink').value.trim();
       const channelType = getSelectedChannelTypeValue();
       const isCustomType = document.getElementById('selectedChannelType')?.value === 'other';
-      
+
       if (!channelLink) { Swal.showValidationMessage('Please enter a channel link'); return false; }
       if (!channelType) { Swal.showValidationMessage('Please select or type a channel type'); return false; }
-      
+
       try {
         Swal.showLoading();
         const r = await fetch(ChannelCRUDScript
@@ -1193,13 +485,13 @@ function openAddModal() {
     }
   }).then(result => {
     if (result.isConfirmed) {
-      Swal.fire({ 
-        icon:'success', 
-        title:'🎉 Channel Added!', 
+      Swal.fire({
+        icon:'success',
+        title:'🎉 Channel Added!',
         text: 'Your promotional channel was added successfully. Issues cleared.',
-        timer: 2000, 
+        timer: 2000,
         showConfirmButton: false,
-        customClass: { popup: 'swal2-popup' }
+        customClass: { popup: 'swal-promo-popup' }
       });
       setTimeout(() => location.reload(), 2100);
     }
@@ -1233,7 +525,7 @@ async function openEditModal(channelId) {
       <input id="sw_editName" class="promochannel-field-input promochannel-field-input--disabled" value="${currName}" disabled>
       <label class="promochannel-field-label">Channel Type</label>${typeSelectorHTML(currType)}
       <div class="promochannel-modal-info">
-        💡 The channel name always reflects your real YouTube name. Use <strong>Save Changes</strong> to update the type shown here, or <strong>Sync YouTube</strong> to re-fetch live data (name, subscribers, image, etc). To switch to an entirely different channel, use <strong>🔁 Change Channel</strong> on the card instead.
+        💡 The channel name always reflects your real YouTube name. Use <strong>Save Changes</strong> to update the type shown here, or <strong>Sync YouTube</strong> to re-fetch live data. To switch to an entirely different channel, use <strong>🔁 Change Channel</strong> on the card instead.
       </div>
     </div>`,
     showConfirmButton: true,
@@ -1243,7 +535,7 @@ async function openEditModal(channelId) {
     denyButtonText: '🔄 Sync YouTube',
     cancelButtonText: 'Cancel',
     customClass: {
-      popup: 'swal2-popup',
+      popup: 'swal-promo-popup',
       confirmButton: 'swal2-confirm',
       denyButton: 'swal2-deny',
       cancelButton: 'swal2-cancel'
@@ -1268,20 +560,20 @@ async function openEditModal(channelId) {
     }
   }).then(async result => {
     if (result.isConfirmed) {
-      Swal.fire({ 
-        icon:'success', 
-        title:'Changes Saved!', 
-        timer: 1400, 
+      Swal.fire({
+        icon:'success',
+        title:'Changes Saved!',
+        timer: 1400,
         showConfirmButton: false,
-        customClass: { popup: 'swal2-popup' }
+        customClass: { popup: 'swal-promo-popup' }
       });
       setTimeout(() => location.reload(), 1500);
     } else if (result.isDenied) {
-      Swal.fire({ 
-        title:'Syncing from YouTube…', 
-        allowOutsideClick: false, 
+      Swal.fire({
+        title:'Syncing from YouTube…',
+        allowOutsideClick: false,
         didOpen: () => Swal.showLoading(),
-        customClass: { popup: 'swal2-popup' }
+        customClass: { popup: 'swal-promo-popup' }
       });
       try {
         const r = await fetch(ChannelCRUDScript
@@ -1297,40 +589,39 @@ async function openEditModal(channelId) {
             title:'Channel Deleted on YouTube!',
             text: d.message,
             confirmButtonText:'🔁 Change Channel Now',
-            confirmButtonColor:'#f59e0b',
             showCancelButton: true,
             cancelButtonText: 'Later',
-            customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm', cancelButton: 'swal2-cancel' }
+            customClass: { popup: 'swal-promo-popup', confirmButton: 'swal2-confirm', cancelButton: 'swal2-cancel' }
           }).then(res => {
             if (res.isConfirmed) openChangeChannelModal(channelId);
             else location.reload();
           });
           return;
         }
-        if (d.status !== 'success') { 
-          Swal.fire({ 
-            icon:'error', 
-            title:'Sync Failed', 
+        if (d.status !== 'success') {
+          Swal.fire({
+            icon:'error',
+            title:'Sync Failed',
             text: d.message,
-            customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm' }
-          }); 
-          return; 
+            customClass: { popup: 'swal-promo-popup' }
+          });
+          return;
         }
-        Swal.fire({ 
-          icon:'success', 
-          title:'Synced!', 
-          timer: 1400, 
+        Swal.fire({
+          icon:'success',
+          title:'Synced!',
+          timer: 1400,
           showConfirmButton: false,
-          customClass: { popup: 'swal2-popup' }
+          customClass: { popup: 'swal-promo-popup' }
         });
         setTimeout(() => location.reload(), 1500);
-      } catch(e) { 
-        Swal.fire({ 
-          icon:'error', 
-          title:'Error', 
+      } catch(e) {
+        Swal.fire({
+          icon:'error',
+          title:'Error',
           text:'Unable to sync',
-          customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm' }
-        }); 
+          customClass: { popup: 'swal-promo-popup' }
+        });
       }
     }
   });
@@ -1340,11 +631,11 @@ async function openEditModal(channelId) {
    SYNC FROM CARD
 ========================================================= */
 async function updateChannelYT(channelId) {
-  Swal.fire({ 
-    title:'Syncing from YouTube…', 
-    allowOutsideClick: false, 
+  Swal.fire({
+    title:'Syncing from YouTube…',
+    allowOutsideClick: false,
     didOpen: () => Swal.showLoading(),
-    customClass: { popup: 'swal2-popup' }
+    customClass: { popup: 'swal-promo-popup' }
   });
   try {
     const r = await fetch(ChannelCRUDScript
@@ -1360,40 +651,39 @@ async function updateChannelYT(channelId) {
         title:'Channel Deleted on YouTube!',
         text: d.message,
         confirmButtonText:'🔁 Change Channel Now',
-        confirmButtonColor:'#f59e0b',
         showCancelButton: true,
         cancelButtonText: 'Later',
-        customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm', cancelButton: 'swal2-cancel' }
+        customClass: { popup: 'swal-promo-popup', confirmButton: 'swal2-confirm', cancelButton: 'swal2-cancel' }
       }).then(res => {
         if (res.isConfirmed) openChangeChannelModal(channelId);
         else location.reload();
       });
       return;
     }
-    if (d.status !== 'success') { 
-      Swal.fire({ 
-        icon:'error', 
-        title:'Failed', 
+    if (d.status !== 'success') {
+      Swal.fire({
+        icon:'error',
+        title:'Failed',
         text: d.message,
-        customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm' }
-      }); 
-      return; 
+        customClass: { popup: 'swal-promo-popup' }
+      });
+      return;
     }
-    Swal.fire({ 
-      icon:'success', 
-      title:'Synced!', 
-      timer: 1400, 
+    Swal.fire({
+      icon:'success',
+      title:'Synced!',
+      timer: 1400,
       showConfirmButton: false,
-      customClass: { popup: 'swal2-popup' }
+      customClass: { popup: 'swal-promo-popup' }
     });
     setTimeout(() => location.reload(), 1500);
-  } catch(e) { 
-    Swal.fire({ 
-      icon:'error', 
-      title:'Error', 
+  } catch(e) {
+    Swal.fire({
+      icon:'error',
+      title:'Error',
       text:'Unable to sync',
-      customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm' }
-    }); 
+      customClass: { popup: 'swal-promo-popup' }
+    });
   }
 }
 
@@ -1412,11 +702,10 @@ function openChangeChannelModal(channelId) {
       </div>
     </div>`,
     confirmButtonText: '🔁 Change Channel',
-    confirmButtonColor: '#f59e0b',
     showCancelButton: true,
     cancelButtonText: 'Cancel',
     customClass: {
-      popup: 'swal2-popup',
+      popup: 'swal-promo-popup',
       confirmButton: 'swal2-confirm',
       cancelButton: 'swal2-cancel'
     },
@@ -1438,13 +727,13 @@ function openChangeChannelModal(channelId) {
     }
   }).then(result => {
     if (result.isConfirmed) {
-      Swal.fire({ 
-        icon:'success', 
-        title:'Channel Changed!', 
-        text: result.value.message || '', 
-        timer: 2600, 
+      Swal.fire({
+        icon:'success',
+        title:'Channel Changed!',
+        text: result.value.message || '',
+        timer: 2600,
         showConfirmButton: false,
-        customClass: { popup: 'swal2-popup' }
+        customClass: { popup: 'swal-promo-popup' }
       });
       setTimeout(() => location.reload(), 2700);
     }
@@ -1458,17 +747,15 @@ async function toggleMonetizedSwitch(channelId) {
   const switchEl = document.getElementById('monetizedSwitch-' + channelId);
   const statusEl = document.getElementById('monetizedStatus-' + channelId);
   const warningEl = document.getElementById('monetizedWarning-' + channelId);
-  
+
   if (!switchEl || !statusEl) return;
-  
-  // Disable switch while processing
+
   switchEl.disabled = true;
-  
+
   try {
-    // Get current state from switch
     const isCurrentlyYes = switchEl.checked;
     const newValue = isCurrentlyYes ? 'Yes' : 'No';
-    
+
     const r = await fetch(ChannelCRUDScript
       + `?action=toggleMonetized`
       + `&username=${encodeURIComponent(savedUsername)}`
@@ -1477,71 +764,64 @@ async function toggleMonetizedSwitch(channelId) {
       + `&monetized=${encodeURIComponent(newValue)}`
     );
     const d = await r.json();
-    
+
     if (d.status !== 'success') {
-      // Revert switch state on error
       switchEl.checked = !switchEl.checked;
-      
-      // Check if error is about Ad Watching group
+
       if (d.message && d.message.includes('Ad Watching Group')) {
         Swal.fire({
           icon: 'warning',
           title: 'Cannot Change Monetized Status',
           text: d.message,
           confirmButtonText: 'Leave Ad Watching Group First',
-          customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm' }
+          customClass: { popup: 'swal-promo-popup' }
         });
       } else {
         Swal.fire({
           icon: 'error',
           title: 'Failed to Update',
           text: d.message,
-          customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm' }
+          customClass: { popup: 'swal-promo-popup' }
         });
       }
       switchEl.disabled = false;
       return;
     }
-    
-    // Update UI based on new value
+
     const newMonetized = d.monetized || newValue;
     const isYes = newMonetized.toLowerCase() === 'yes';
-    
-    // Update status text
+
+    /* Update status pill */
     statusEl.textContent = isYes ? '✅ Yes' : '❌ No';
-    statusEl.style.background = isYes ? '#ACD1C0' : '#fecaca';
-    statusEl.style.color = isYes ? '#065f46' : '#991b1b';
-    
-    // Update warning
+    statusEl.classList.toggle('ch-monetized-status--yes', isYes);
+    statusEl.classList.toggle('ch-monetized-status--no', !isYes);
+
     if (warningEl) {
       warningEl.style.display = isYes ? 'none' : 'block';
     }
-    
-    // Ensure switch matches
+
     switchEl.checked = isYes;
-    
-    // Show success message
+
     Swal.fire({
       icon: 'success',
       title: 'Monetized Status Updated',
       text: `Status changed to: ${isYes ? 'Yes ✓' : 'No ✗'}`,
       timer: 1500,
       showConfirmButton: false,
-      customClass: { popup: 'swal2-popup' }
+      customClass: { popup: 'swal-promo-popup' }
     });
-    
+
   } catch (err) {
-    // Revert switch state on error
     switchEl.checked = !switchEl.checked;
-    
+
     Swal.fire({
       icon: 'error',
       title: 'Error',
       text: 'Unable to update monetized status: ' + err.message,
-      customClass: { popup: 'swal2-popup', confirmButton: 'swal2-confirm' }
+      customClass: { popup: 'swal-promo-popup' }
     });
   }
-  
+
   switchEl.disabled = false;
 }
 

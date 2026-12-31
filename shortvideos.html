@@ -16,150 +16,11 @@
 <script src="bg-rotator.js"></script>
 <link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
-<style>
-:root {
-    --bg: #F5F4EB;
-    --ink: #211F1F;
-    --mint: #ACD1C0;
-    --sand: #DBD4B7;
-    --muted: #6b7280;
-    --border: #211F1F;
-}
-
-* { font-family: 'Inter', sans-serif; box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
-
-.card {
-    background: #F5F4EB;
-    border: 2px solid #211F1F;
-    border-radius: 20px;
-    box-shadow: 4px 4px 0px 0px #211F1F;
-}
-
-.video-card {
-    background: #ffffff;
-    border: 2px solid #211F1F;
-    border-radius: 20px;
-    box-shadow: 4px 4px 0px 0px #211F1F;
-    transition: 0.2s ease;
-    overflow: hidden;
-}
-.video-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px 0px #211F1F; }
-.video-card.notready-card { border-color: #b45309; background: #fffbeb; }
-.video-card.notready-card:hover { box-shadow: 6px 6px 0px 0px #b45309; }
-.video-card.deleted-card { border-color: #9ca3af; background: #f9fafb; opacity: 0.85; }
-.video-card.deleted-card:hover { transform: none; box-shadow: 4px 4px 0px 0px #9ca3af; }
-
-.text-muted { color: var(--muted); }
-
-.btn-purple { background:#211F1F; color:#fff; border:2px solid #211F1F; border-radius:14px; box-shadow:3px 3px 0 0 #211F1F; transition:.15s; cursor:pointer; }
-.btn-purple:hover:not(:disabled) { transform: translate(-1px,-1px); box-shadow:4px 4px 0 0 #211F1F; }
-.btn-purple:disabled { opacity:.4; box-shadow:none; transform:none; cursor:not-allowed; }
-
-.btn-outline { background:#F5F4EB; border:2px solid #211F1F; color:#211F1F; border-radius:14px; transition:.15s; cursor:pointer; }
-.btn-outline:hover:not(:disabled) { background: var(--sand); }
-.btn-outline:disabled { opacity:.4; cursor:not-allowed; }
-
-.btn-teal { background:var(--mint); color:#211F1F; border:2px solid #211F1F; border-radius:14px; box-shadow:3px 3px 0 0 #211F1F; transition:.15s; cursor:pointer; }
-.btn-teal:hover:not(:disabled) { transform: translate(-1px,-1px); box-shadow:4px 4px 0 0 #211F1F; }
-.btn-teal:disabled { opacity:.4; box-shadow:none; transform:none; cursor:not-allowed; }
-
-.btn-amber { background:#fbbf24; color:#211F1F; border:2px solid #211F1F; border-radius:14px; box-shadow:3px 3px 0 0 #211F1F; transition:.15s; cursor:pointer; }
-.btn-amber:hover:not(:disabled) { transform: translate(-1px,-1px); box-shadow:4px 4px 0 0 #211F1F; }
-.btn-amber:disabled { opacity:.4; box-shadow:none; transform:none; cursor:not-allowed; }
-
-.filter-tab { background:#ffffff; border:2px solid #211F1F; transition:.2s; color:var(--ink); cursor:pointer; white-space:nowrap; }
-.filter-tab:hover { background: var(--sand); }
-.filter-tab.active { background:#211F1F; border-color:#211F1F; color:#fff; }
-
-.status-badge { display:inline-flex; align-items:center; gap:5px; font-size:11px; padding:3px 10px; border-radius:999px; font-weight:700; border:1px solid rgba(33,31,31,0.15); }
-.status-ready    { background:#dcfce7; color:#166534; }
-.status-notready { background:#fef3c7; color:#92400e; }
-.status-deleted  { background:#e5e7eb; color:#374151; }
-
-.dot { width:7px; height:7px; border-radius:50%; display:inline-block; flex-shrink:0; }
-
-.modal-bg { position:fixed; inset:0; background:rgba(33,31,31,0.55); backdrop-filter:blur(4px); z-index:200; display:flex; align-items:center; justify-content:center; padding:16px; opacity:0; visibility:hidden; transition:.25s; }
-.modal-bg.open { opacity:1; visibility:visible; }
-.modal-box { background:#F5F4EB; border:2px solid #211F1F; border-radius:24px; box-shadow:6px 6px 0 0 #211F1F; padding:28px; width:100%; max-width:460px; transform:scale(0.96); transition:.25s; max-height:90vh; overflow-y:auto; }
-.modal-bg.open .modal-box { transform:scale(1); }
-
-.skeleton { background:linear-gradient(90deg,#eceadd 25%,#ddd9c4 50%,#eceadd 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:24px; }
-@keyframes shimmer { 0% { background-position:200% 0 } 100% { background-position:-200% 0 } }
-
-#toast { position:fixed; bottom:24px; right:24px; z-index:999; background:#211F1F; color:#fff; padding:13px 22px; border-radius:14px; font-size:13px; font-weight:600; transform:translateY(80px); opacity:0; transition:.3s; pointer-events:none; max-width:320px; border:2px solid #211F1F; }
-#toast.show { transform:translateY(0); opacity:1; }
-#toast.error { background:#b91c1c; }
-
-.spinner { width:40px; height:40px; border-radius:50%; border:3px solid rgba(33,31,31,0.15); border-top-color:#211F1F; animation:spin .7s linear infinite; }
-@keyframes spin { to { transform:rotate(360deg); } }
-
-/* Portrait wrapper for Shorts */
-.video-thumb-wrap { position:relative; width:100%; aspect-ratio:9/16; background:#e8e5d8; border-bottom:2px solid #211F1F; overflow:hidden; }
-.video-thumb-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
-.video-thumb-wrap .play-badge { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(33,31,31,0.08); font-size:30px; }
-.duration-chip { position:absolute; bottom:8px; right:8px; background:#211F1F; color:#fff; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:6px; }
-
-.toggle-switch { position:relative; width:46px; height:26px; border-radius:999px; background:#e5e7eb; border:2px solid #211F1F; cursor:pointer; flex-shrink:0; transition:.2s; padding:0; }
-.toggle-switch.on { background: var(--mint); }
-.toggle-switch .knob { position:absolute; top:1px; left:1px; width:18px; height:18px; border-radius:50%; background:#211F1F; transition:.2s; }
-.toggle-switch.on .knob { transform:translateX(20px); }
-.toggle-switch:disabled { opacity:.4; cursor:not-allowed; }
-
-.progress-track { background:#ffffff; border:2px solid #211F1F; height:14px; border-radius:999px; overflow:hidden; }
-.progress-fill { height:100%; border-radius:999px; transition:width .8s ease; }
-
-/* SweetAlert2 neo-brutalist theme */
-.swal2-popup { background:#F5F4EB !important; border:2px solid #211F1F !important; color:#211F1F !important; border-radius:24px !important; font-family:'Inter',sans-serif !important; box-shadow:6px 6px 0 0 #211F1F !important; }
-.swal2-title { color:#211F1F !important; font-family:'Inter',sans-serif !important; }
-.swal2-html-container { color:#4b5563 !important; font-family:'Inter',sans-serif !important; }
-.swal2-confirm { background:#211F1F !important; border-radius:14px !important; font-weight:700 !important; }
-.swal2-cancel { background:transparent !important; border:2px solid #211F1F !important; color:#211F1F !important; border-radius:14px !important; }
-.swal2-deny { background:var(--mint) !important; color:#211F1F !important; border-radius:14px !important; font-weight:700 !important; }
-
-/* Hashtag note callout */
-.hashtag-callout {
-    background: #fef3c7;
-    border: 2px solid #d97706;
-    border-radius: 16px;
-    box-shadow: 4px 4px 0 0 #d97706;
-    padding: 14px 18px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-}
-.hashtag-callout .icon { font-size: 24px; flex-shrink: 0; }
-.hashtag-callout .text { font-size: 13px; line-height: 1.5; color: #78350f; }
-.hashtag-callout .text strong { color: #92400e; }
-
-/* Requirement list inside callout */
-.rule-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    margin-top: 4px;
-}
-.rule-item .rule-num {
-    flex-shrink: 0;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: #d97706;
-    color: #fff;
-    font-weight: 800;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1px;
-}
-</style>
 <base target="_blank">
 </head>
 <body>
 
-<div id="toast"></div>
+<div id="toast" class="vid-toast"></div>
 
 <div id="navbar-root"></div>
 <script src="navbar.js"></script>
@@ -172,20 +33,21 @@ body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
   <!-- LOADING -->
   <div id="loadingState" class="flex flex-col items-center justify-center py-32 gap-5">
     <div class="spinner"></div>
-    <div class="text-gray-500 text-sm">Loading your Short Videos…</div>
+    <div class="text-sm" style="color: var(--muted);">Loading your Short Videos…</div>
   </div>
 
   <!-- ERROR -->
   <div id="errorState" class="hidden text-center py-32">
     <div class="text-5xl mb-4">⚠️</div>
-    <div class="text-xl font-bold mb-2">Could not load short videos data</div>
-    <div id="errorMsg" class="text-gray-500 text-sm mb-6"></div>
-    <button onclick="init()" class="btn-purple px-6 py-3 rounded-xl font-semibold text-sm">Retry</button>
+    <div class="text-xl font-bold mb-2" style="color: var(--ink);">Could not load short videos data</div>
+    <div id="errorMsg" class="text-sm mb-6" style="color: var(--muted);"></div>
+    <button onclick="init()" class="btn-retro btn-charcoal">Retry</button>
   </div>
 
   <!-- DASHBOARD -->
   <div id="dashContent" class="hidden">
 
+    <!-- ── HEADER ── -->
     <div class="nb-dashboard-header">
       <div class="nb-badge-container">
         <div class="nb-status-card nb-status-static">
@@ -195,7 +57,7 @@ body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
         <div class="nb-status-card">
           <span class="nb-card-icon">✅</span>
           <span class="nb-card-title">Ready Shorts</span>
-          <span id="badgeReady" class="nb-pill" style="background:#dcfce7;color:#166534;border-color:#166534;">0</span>
+          <span id="badgeReady" class="nb-pill" style="background: var(--mint); color: #1F4A2D;">0</span>
         </div>
         <div class="nb-status-card">
           <span class="nb-card-icon">⏸️</span>
@@ -207,162 +69,173 @@ body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
           <span class="nb-card-title">Channel Settings</span>
         </a>
       </div>
-      <h1 class="text-4xl font-black text-[#211F1F]">Short Videos</h1>
-      <div id="welcomeSubtitle" class="text-gray-500 text-sm mt-1 leading-6" style="width: auto;">
+      <h1 class="text-4xl font-black" style="color: var(--ink);">Short Videos</h1>
+      <div id="welcomeSubtitle" class="text-sm mt-1 leading-6" style="color: var(--muted);">
         Manage your YouTube Shorts configured for target view distributions. Only videos with
-        <strong class="text-[#211F1F]">#shorts</strong> in the title <strong class="text-[#211F1F]">AND</strong> a duration of at least
-        <strong class="text-[#211F1F]">30 seconds</strong> will appear here.
+        <strong style="color: var(--ink);">#shorts</strong> in the title <strong style="color: var(--ink);">AND</strong> a duration of at least
+        <strong style="color: var(--ink);">30 seconds</strong> will appear here.
       </div>
     </div>
 
-    <!-- Hashtag + 30s reminder callout -->
-    <div class="hashtag-callout" style="margin-top: 16px;">
-      <span class="icon">⚠️</span>
-      <div class="text">
+    <!-- ── SHORTS ELIGIBILITY CALLOUT ── -->
+    <div class="vid-callout">
+      <span class="vid-callout-icon">⚠️</span>
+      <div class="vid-callout-text">
         <strong>Important — Shorts eligibility requirements:</strong>
-        <div class="rule-item">
-          <span class="rule-num">1</span>
+        <div class="vid-rule-item">
+          <span class="vid-rule-num">1</span>
           <span>Add <strong>#shorts</strong> or <strong>#short</strong> in your YouTube Shorts video title or description.</span>
         </div>
-        <div class="rule-item">
-          <span class="rule-num">2</span>
+        <div class="vid-rule-item">
+          <span class="vid-rule-num">2</span>
           <span>The Short must be <strong>at least 30 seconds long</strong>. Shorter clips are automatically skipped by our system.</span>
         </div>
-        <div style="margin-top: 8px; font-size: 12px; color:#78350f;">
+        <div class="vid-callout-foot">
           Shorts that don't meet <strong>both</strong> requirements will not be added to your library and cannot be used in tasks.
         </div>
       </div>
     </div>
 
-    <div class="flex flex-col lg:flex-row gap-6 mt-6">
+    <!-- ── MAIN LAYOUT ── -->
+    <div class="vid-layout" style="margin-top: 20px;">
 
-    <aside class="w-full lg:w-[280px] xl:w-[300px] space-y-5 lg:sticky lg:top-6 lg:self-start flex-shrink-0">
+      <!-- ── SIDEBAR ── -->
+      <aside class="vid-sidebar">
 
-        <div id="noChannelCard" class="hidden card rounded-3xl p-6 text-center">
-            <div class="text-4xl mb-3">📺</div>
-            <h3 class="font-semibold text-base mb-2">No Connected Channel</h3>
-            <p class="text-muted text-xs mb-4 leading-relaxed">Add your channel first to start pulling in your Shorts.</p>
-            <a href="channels.html?view=promotional" class="btn-purple px-5 py-2.5 rounded-2xl font-semibold text-xs inline-block">+ Add Channel</a>
+        <div id="noChannelCard" class="hidden vid-side-card text-center">
+          <div class="text-4xl mb-3">📺</div>
+          <h3 class="font-bold text-base mb-2" style="color: var(--ink);">No Connected Channel</h3>
+          <p class="text-xs mb-4 leading-relaxed" style="color: var(--muted);">Add your channel first to start pulling in your Shorts.</p>
+          <a href="channels.html?view=promotional" class="btn-retro btn-charcoal vid-btn-block">+ Add Channel</a>
         </div>
 
-        <div id="channelCard" class="hidden card rounded-3xl p-5">
-            <h2 class="font-semibold text-base mb-3">Active Channel</h2>
-            <div class="flex items-center gap-3 mb-3">
-                <img id="chanImage" src="" alt="" class="w-11 h-11 rounded-full object-cover border-2 border-[#211F1F]" onerror="this.style.display='none'">
-                <div class="min-w-0">
-                    <div id="chanName" class="font-bold text-sm truncate">—</div>
-                    <div id="chanHandle" class="text-xs text-muted font-mono truncate">—</div>
-                </div>
+        <div id="channelCard" class="hidden vid-side-card">
+          <h2 class="vid-side-title">Active Channel</h2>
+          <div class="vid-channel-row">
+            <img id="chanImage" src="" alt="" class="vid-channel-img" onerror="this.style.display='none'">
+            <div class="vid-channel-info">
+              <div id="chanName" class="vid-channel-name">—</div>
+              <div id="chanHandle" class="vid-channel-handle">—</div>
             </div>
-            <a id="chanLink" href="#" class="text-xs text-[#211F1F] underline font-semibold">Open Channel →</a>
+          </div>
+          <a id="chanLink" href="#" class="vid-channel-link">Open Channel →</a>
         </div>
 
-        <div id="statsCard" class="hidden card rounded-3xl p-5">
-            <h2 class="font-semibold text-base mb-4">Shorts Allocation</h2>
-            <div class="space-y-3 text-sm mb-4">
-                <div class="flex items-center justify-between">
-                    <span class="flex items-center gap-2 text-muted"><span class="dot bg-green-400"></span>Ready Shorts</span>
-                    <span id="st-ready" class="font-bold">—</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="flex items-center gap-2 text-muted"><span class="dot bg-amber-400"></span>Not Ready</span>
-                    <span id="st-notready" class="font-bold">—</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="flex items-center gap-2 text-muted"><span class="dot bg-gray-400"></span>Removed / Deleted</span>
-                    <span id="st-deleted" class="font-bold">—</span>
-                </div>
-                <div class="border-t-2 border-[#211F1F]/10 pt-3 flex items-center justify-between">
-                    <span class="text-muted">Total Short Videos</span>
-                    <span id="st-total" class="font-bold text-[#211F1F]">—</span>
-                </div>
+        <div id="statsCard" class="hidden vid-side-card">
+          <h2 class="vid-side-title">Shorts Allocation</h2>
+
+          <div>
+            <div class="vid-stat-row vid-stat-row--compact">
+              <span class="vid-stat-label"><span class="vid-dot vid-dot--ready"></span>Ready Shorts</span>
+              <span id="st-ready" class="vid-stat-value">—</span>
             </div>
-
-            <div class="mb-1 flex justify-between text-[11px] font-semibold text-muted">
-                <span>Shorts Coverage</span>
-                <span id="st-readypct">0%</span>
+            <div class="vid-stat-row vid-stat-row--compact">
+              <span class="vid-stat-label"><span class="vid-dot vid-dot--notready"></span>Not Ready</span>
+              <span id="st-notready" class="vid-stat-value">—</span>
             </div>
-            <div class="progress-track mb-1">
-                <div id="readyBar" class="progress-fill bg-[#ACD1C0]" style="width:0%"></div>
+            <div class="vid-stat-row vid-stat-row--compact">
+              <span class="vid-stat-label"><span class="vid-dot vid-dot--deleted"></span>Removed / Deleted</span>
+              <span id="st-deleted" class="vid-stat-value">—</span>
             </div>
-        </div>
-
-        <div id="bulkCard" class="hidden card rounded-3xl p-5">
-            <h2 class="font-semibold text-base mb-3">Quick Actions</h2>
-            <div class="space-y-2.5">
-                <button id="bulkReadyBtn" onclick="bulkSetStatus('Ready')" class="btn-teal w-full py-2.5 rounded-2xl text-xs font-semibold">✅ Enable All Shorts</button>
-                <button id="bulkNotReadyBtn" onclick="bulkSetStatus('NotReady')" class="btn-amber w-full py-2.5 rounded-2xl text-xs font-semibold">⏸️ Disable All Shorts</button>
+            <div class="vid-stat-row vid-stat-divider vid-stat-row--compact">
+              <span class="vid-stat-label">Total Short Videos</span>
+              <span id="st-total" class="vid-stat-value">—</span>
             </div>
-            <div class="border-t-2 border-[#211F1F]/10 mt-4 pt-4 space-y-2.5">
-                <button id="syncBtn" onclick="doSyncVideos()" class="btn-outline w-full py-2.5 rounded-2xl text-xs font-semibold">🔄 Sync Shorts from YT</button>
-                <button id="fixBtn" onclick="doFixVideos()" class="btn-outline w-full py-2.5 rounded-2xl text-xs font-semibold">🧹 Remove Deleted</button>
+          </div>
+
+          <div class="mt-4">
+            <div class="vid-progress-label">
+              <span>Shorts Coverage</span>
+              <span id="st-readypct">0%</span>
             </div>
-        </div>
-
-    </aside>
-
-    <main class="flex-1 min-w-0">
-
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-                <h2 class="text-2xl font-bold">My Shorts Library</h2>
-                <p class="text-muted mt-1 text-sm">Toggle individual Shorts in or out of the distribution pool</p>
+            <div class="vid-progress-track">
+              <div id="readyBar" class="vid-progress-fill" style="width: 0%;"></div>
             </div>
-            <button id="importBtn" onclick="doImportVideos()" class="btn-purple px-5 rounded-2xl font-semibold h-[46px] flex items-center justify-center gap-2 text-sm">
-                ⬇️ Import Shorts
-            </button>
+          </div>
         </div>
 
-        <div class="flex flex-wrap gap-2 mb-6">
-            <button id="tab-all" class="filter-tab active px-4 py-2 rounded-2xl text-sm font-medium" data-tab="All" onclick="setTab('All',this)">All Shorts</button>
-            <button class="filter-tab px-4 py-2 rounded-2xl text-sm font-medium" data-tab="Ready" onclick="setTab('Ready',this)">
-                <span class="dot bg-green-400 mr-1"></span>Ready
-            </button>
-            <button class="filter-tab px-4 py-2 rounded-2xl text-sm font-medium" data-tab="NotReady" onclick="setTab('NotReady',this)">
-                <span class="dot bg-amber-400 mr-1"></span>Not Ready
-            </button>
-            <button class="filter-tab px-4 py-2 rounded-2xl text-sm font-medium" data-tab="Deleted" onclick="setTab('Deleted',this)">
-                <span class="dot bg-gray-400 mr-1"></span>Removed
-            </button>
+        <div id="bulkCard" class="hidden vid-side-card">
+          <h2 class="vid-side-title">Quick Actions</h2>
+          <div class="vid-bulk-stack">
+            <button id="bulkReadyBtn" onclick="bulkSetStatus('Ready')" class="btn-retro btn-mint vid-btn-block">✅ Enable All Shorts</button>
+            <button id="bulkNotReadyBtn" onclick="bulkSetStatus('NotReady')" class="btn-retro btn-sand vid-btn-block">⏸️ Disable All Shorts</button>
+          </div>
+          <div class="vid-bulk-divider"></div>
+          <div class="vid-bulk-stack">
+            <button id="syncBtn" onclick="doSyncVideos()" class="btn-retro btn-sand vid-btn-block">🔄 Sync Shorts from YT</button>
+            <button id="fixBtn" onclick="doFixVideos()" class="btn-retro btn-sand vid-btn-block">🧹 Remove Deleted</button>
+          </div>
         </div>
 
-        <div id="videoGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-5">
-            <div class="skeleton aspect-[9/16]"></div>
-            <div class="skeleton aspect-[9/16]"></div>
-            <div class="skeleton aspect-[9/16]"></div>
-            <div class="skeleton aspect-[9/16]"></div>
+      </aside>
+
+      <!-- ── MAIN PANEL ── -->
+      <main class="vid-main">
+
+        <div class="vid-main-head">
+          <div>
+            <h2 class="vid-main-title">My Shorts Library</h2>
+            <p class="vid-main-sub">Toggle individual Shorts in or out of the distribution pool</p>
+          </div>
+          <button id="importBtn" onclick="doImportVideos()" class="btn-retro btn-charcoal" style="height: 46px; padding: 0 20px;">
+            ⬇️ Import Shorts
+          </button>
         </div>
 
-        <div id="emptyState" class="hidden card rounded-3xl p-14 text-center">
-            <div class="text-5xl mb-4">⚡</div>
-            <h3 class="text-xl font-semibold mb-2">No Eligible Shorts Found</h3>
-            <p class="text-muted text-sm mb-4 leading-relaxed">
-                No Shorts meeting the eligibility rules were found on your channel yet.
-            </p>
-            <div style="text-align:left; max-width: 420px; margin: 0 auto 28px;">
-                <p style="font-weight: 700; font-size: 13px; margin-bottom: 10px; color: #211F1F;">Eligibility requirements:</p>
-                <div class="rule-item" style="margin-bottom:6px;">
-                    <span class="rule-num" style="background:#166534;">1</span>
-                    <span style="font-size:13px;color:#4b5563;"><strong>#shorts</strong> or <strong>#short</strong> in the title or description</span>
-                </div>
-                <div class="rule-item">
-                    <span class="rule-num" style="background:#166534;">2</span>
-                    <span style="font-size:13px;color:#4b5563;">Duration of <strong>at least 30 seconds</strong></span>
-                </div>
+        <!-- ── FILTER TABS ── -->
+        <div class="vid-tabs">
+          <button id="tab-all" class="vid-tab active" data-tab="All" onclick="setTab('All', this)">All Shorts</button>
+          <button class="vid-tab" data-tab="Ready" onclick="setTab('Ready', this)">
+            <span class="vid-dot vid-dot--ready"></span>Ready
+          </button>
+          <button class="vid-tab" data-tab="NotReady" onclick="setTab('NotReady', this)">
+            <span class="vid-dot vid-dot--notready"></span>Not Ready
+          </button>
+          <button class="vid-tab" data-tab="Deleted" onclick="setTab('Deleted', this)">
+            <span class="vid-dot vid-dot--deleted"></span>Removed
+          </button>
+        </div>
+
+        <!-- ── GRID ── -->
+        <div id="videoGrid" class="vid-grid--short">
+          <div class="vid-skeleton vid-skeleton--short"></div>
+          <div class="vid-skeleton vid-skeleton--short"></div>
+          <div class="vid-skeleton vid-skeleton--short"></div>
+          <div class="vid-skeleton vid-skeleton--short"></div>
+        </div>
+
+        <!-- ── EMPTY STATE ── -->
+        <div id="emptyState" class="hidden vid-empty">
+          <span class="vid-empty-icon">⚡</span>
+          <h3 class="vid-empty-title">No Eligible Shorts Found</h3>
+          <p class="vid-empty-desc">
+            No Shorts meeting the eligibility rules were found on your channel yet.
+          </p>
+          <div class="vid-empty-rules">
+            <div class="vid-empty-rules-title">Eligibility requirements:</div>
+            <div class="vid-empty-rule">
+              <span class="vid-empty-rule-num">1</span>
+              <span><strong>#shorts</strong> or <strong>#short</strong> in the title or description</span>
             </div>
-            <p class="text-muted text-xs mb-7 leading-relaxed">
-                Update your Shorts on YouTube, then click Import Shorts.
-            </p>
-            <button onclick="doImportVideos()" class="btn-purple px-8 py-3 rounded-2xl font-semibold text-sm inline-block">⬇️ Import Shorts</button>
+            <div class="vid-empty-rule">
+              <span class="vid-empty-rule-num">2</span>
+              <span>Duration of <strong>at least 30 seconds</strong></span>
+            </div>
+          </div>
+          <p class="vid-empty-desc" style="margin-bottom: 22px;">
+            Update your Shorts on YouTube, then click Import Shorts.
+          </p>
+          <button onclick="doImportVideos()" class="btn-retro btn-charcoal">⬇️ Import Shorts</button>
         </div>
 
-        <div id="paginationBar" class="hidden flex items-center justify-between mt-8 gap-4">
-            <button id="prevBtn" onclick="changePage(-1)" class="btn-outline px-6 py-3 rounded-2xl text-sm font-medium">← Previous</button>
-            <span id="pageInfo" class="text-muted text-sm text-center">Page 1 of 1</span>
-            <button id="nextBtn" onclick="changePage(1)" class="btn-outline px-6 py-3 rounded-2xl text-sm font-medium">Next →</button>
+        <!-- ── PAGINATION ── -->
+        <div id="paginationBar" class="hidden vid-pagination">
+          <button id="prevBtn" onclick="changePage(-1)" class="btn-retro btn-sand">← Previous</button>
+          <span id="pageInfo" class="vid-pagination-info">Page 1 of 1</span>
+          <button id="nextBtn" onclick="changePage(1)" class="btn-retro btn-sand">Next →</button>
         </div>
 
-    </main>
+      </main>
     </div>
 
   </div>
@@ -371,14 +244,15 @@ body { background: var(--bg); color: var(--ink); overflow-x: hidden; }
 </main>
 </main>
 
-<div id="detailModal" class="modal-bg" onclick="if(event.target===this)closeDetailModal()">
-    <div class="modal-box">
-        <div class="flex items-center justify-between mb-5">
-            <h2 class="text-lg font-bold">Shorts Asset Properties</h2>
-            <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-white border-2 border-[#211F1F] flex items-center justify-center text-muted hover:text-[#211F1F] transition text-lg">✕</button>
-        </div>
-        <div id="detailBody" class="space-y-3"></div>
+<!-- ── DETAIL MODAL ── -->
+<div id="detailModal" class="vid-modal-bg" onclick="if(event.target===this)closeDetailModal()">
+  <div class="vid-modal-box">
+    <div class="vid-modal-head">
+      <h2 class="vid-modal-title">Shorts Asset Properties</h2>
+      <button onclick="closeDetailModal()" class="vid-modal-close">✕</button>
     </div>
+    <div id="detailBody" class="vid-modal-body"></div>
+  </div>
 </div>
 
 <script>
@@ -404,7 +278,7 @@ function logoutUser() {
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxUQ-Hkxvb7Kwcpawmt1usPCwYRE6KmWqMqTbxN4a3sII0-ulf7Huka1JQI_cNsxfNOeg/exec';
 
 /* ────────────────────────────────────────
-   ★ SHORTS ELIGIBILITY RULE
+   SHORTS ELIGIBILITY RULE
    30 seconds minimum duration
 ──────────────────────────────────────── */
 const MIN_SHORT_DURATION_SECONDS = 30;
@@ -433,15 +307,14 @@ function hide(id) { const el = document.getElementById(id); if (el) el.classList
 function showToast(msg, isError = false) {
     const t = document.getElementById('toast');
     t.textContent = msg;
-    t.className   = isError ? 'error show' : 'show';
-    setTimeout(() => { t.className = ''; }, 3200);
+    t.className   = isError ? 'vid-toast error show' : 'vid-toast show';
+    setTimeout(() => { t.className = 'vid-toast'; }, 3200);
 }
 
 function escapeAttr(s) {
     return String(s || '').replace(/'/g, "&#39;").replace(/"/g, '&quot;');
 }
 
-/* Case-insensitive, trim-safe VideoType normalizer */
 function normalizeType(raw) {
     const s = String(raw || '').trim().toLowerCase();
     if (s === 'short' || s === 'shorts') return 'Short';
@@ -450,7 +323,6 @@ function normalizeType(raw) {
     return '';
 }
 
-/* Case-insensitive status normalizer */
 function normalizeStatus(raw) {
     const s = String(raw || '').trim().toLowerCase();
     if (s === 'ready')    return 'Ready';
@@ -482,37 +354,36 @@ async function callApi(action, params = {}) {
 const HASHTAG_ALERT_KEY = 'exsub_shorts_requirements_alert_dismissed';
 
 async function maybeShowRequirementsAlert() {
-    // Only show if not previously dismissed
     if (localStorage.getItem(HASHTAG_ALERT_KEY) === 'yes') return;
 
     const result = await Swal.fire({
         icon: 'warning',
         title: '⚠️ Important: Shorts eligibility rules',
         html: `
-            <div style="text-align:left; line-height:1.7; font-size:14px; color:#4b5563;">
+            <div style="text-align:left; line-height:1.7; font-size:14px; color:#4A433B;">
                 <p style="margin-bottom:12px;">Our system enforces <strong>two rules</strong> before a Short appears on this page:</p>
 
-                <div style="background:rgba(109,40,217,0.08); border:2px solid #6d28d9; border-radius:12px; padding:12px 14px; margin-bottom:10px;">
+                <div style="background:rgba(130,112,184,0.12); border:1px solid #8270B8; border-radius:12px; padding:12px 14px; margin-bottom:10px;">
                     <div style="display:flex; align-items:flex-start; gap:8px;">
-                        <span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#6d28d9; color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center;">1</span>
+                        <span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#8270B8; color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center;">1</span>
                         <div>
-                            <strong style="color:#6d28d9;">Hashtag in title</strong><br>
+                            <strong style="color:#5B21B6;">Hashtag in title</strong><br>
                             Add <strong>#shorts</strong> or <strong>#short</strong> at the end of the video title or in the description.
                         </div>
                     </div>
                 </div>
 
-                <div style="background:rgba(109,40,217,0.08); border:2px solid #6d28d9; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
+                <div style="background:rgba(130,112,184,0.12); border:1px solid #8270B8; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
                     <div style="display:flex; align-items:flex-start; gap:8px;">
-                        <span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#6d28d9; color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center;">2</span>
+                        <span style="flex-shrink:0; width:22px; height:22px; border-radius:50%; background:#8270B8; color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center;">2</span>
                         <div>
-                            <strong style="color:#6d28d9;">30+ seconds duration</strong><br>
+                            <strong style="color:#5B21B6;">30+ seconds duration</strong><br>
                             The Short must be at least <strong>30 seconds long</strong>. Shorter clips are automatically skipped.
                         </div>
                     </div>
                 </div>
 
-                <p style="margin-bottom:12px; font-weight:600; color:#211F1F;">How to fix your Shorts:</p>
+                <p style="margin-bottom:12px; font-weight:800; color:#2B2622;">How to fix your Shorts:</p>
                 <ol style="margin-left:20px; list-style:decimal; margin-bottom:14px;">
                     <li style="margin-bottom:6px;">Open <strong>YouTube Studio</strong> on your channel.</li>
                     <li style="margin-bottom:6px;">Edit each Short to add <strong>#shorts</strong> in the title/description.</li>
@@ -520,7 +391,7 @@ async function maybeShowRequirementsAlert() {
                     <li style="margin-bottom:6px;">Save, come back here, click <strong>Import Shorts</strong>.</li>
                 </ol>
 
-                <div style="background:rgba(239,68,68,0.08); border:2px solid #dc2626; border-radius:12px; padding:12px 14px; font-size:13px; color:#b91c1c;">
+                <div style="background:rgba(229,162,154,0.35); border:1px solid #E5A29A; border-radius:12px; padding:12px 14px; font-size:13px; color:#6B1D1D;">
                     <strong>⚠️ Why?</strong> Shorts missing either requirement cannot be used in the Shorts task system and won't appear here.
                 </div>
             </div>
@@ -528,11 +399,10 @@ async function maybeShowRequirementsAlert() {
         showCancelButton: true,
         confirmButtonText: '✅ I Understand',
         cancelButtonText: 'Remind Me Later',
-        confirmButtonColor: '#211F1F',
-        cancelButtonColor: '#6b7280',
         allowOutsideClick: false,
         allowEscapeKey: false,
-        width: 540
+        width: 540,
+        customClass: { popup: 'swal-promo-popup' }
     });
 
     if (result.isConfirmed) {
@@ -579,7 +449,6 @@ window.addEventListener('DOMContentLoaded', init);
 async function init() {
     show('loadingState'); hide('errorState'); hide('dashContent');
 
-    // ★ Show requirements reminder (only once per browser until dismissed)
     maybeShowRequirementsAlert();
 
     try {
@@ -612,7 +481,7 @@ async function init() {
 }
 
 async function loadVideos() {
-    const data = await callApi('getMyShorts');   // ← Short-only backend endpoint
+    const data = await callApi('getMyShorts');
     if (data.status !== 'success') throw new Error(data.message || 'Could not load videos');
 
     allVideos = data.videos || [];
@@ -649,13 +518,12 @@ function updateStatsDisplay(ready, notReady, deleted, total) {
 function setTab(tab, btn) {
     activeTab   = tab;
     currentPage = 1;
-    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.vid-tab').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     applyFilter();
 }
 
 function applyFilter() {
-    // ★ Only Shorts that meet BOTH the type AND 30s minimum duration rules
     let shortsOnly = allVideos.filter(v => isShortRow(v) && isShortLongEnoughSeconds(v));
 
     let ready = 0, notReady = 0, deleted = 0;
@@ -730,39 +598,52 @@ function getVideoByUrl(url) {
 }
 
 /* ────────────────────────────────────────
-   VIDEO CARD
+   VIDEO CARD (compact, 9:16 thumb)
 ──────────────────────────────────────── */
 function videoCard(v) {
     const status = statusOf(v);
-    const cardCls  = status === 'NotReady' ? 'notready-card' : (status === 'Deleted' ? 'deleted-card' : '');
-    const badgeCls = status === 'NotReady' ? 'status-notready' : (status === 'Deleted' ? 'status-deleted' : 'status-ready');
-    const badgeDot = status === 'NotReady' ? 'bg-amber-400' : (status === 'Deleted' ? 'bg-gray-400' : 'bg-green-400');
-    const badgeLbl = status === 'NotReady' ? 'Disabled' : (status === 'Deleted' ? 'Removed' : 'Active');
-
-    const url   = escapeAttr(v.VideoUrl);
-    const isOn  = status === 'Ready';
     const isDel = status === 'Deleted';
 
-    let toggleHtml = isDel ? '' : `<button class="toggle-switch ${isOn ? 'on' : ''}" onclick="toggleVideo('${url}')"><span class="knob"></span></button>`;
+    let cardMod = ' vid-card--compact';
+    if (status === 'NotReady') cardMod += ' vid-card--notready';
+    else if (isDel) cardMod += ' vid-card--deleted';
+
+    let badgeCls = 'vid-status-badge--ready';
+    let badgeDot = 'vid-dot--ready';
+    let badgeLbl = 'Active';
+    if (status === 'NotReady') { badgeCls = 'vid-status-badge--notready'; badgeDot = 'vid-dot--notready'; badgeLbl = 'Disabled'; }
+    else if (isDel) { badgeCls = 'vid-status-badge--deleted'; badgeDot = 'vid-dot--deleted'; badgeLbl = 'Removed'; }
+
+    const url  = escapeAttr(v.VideoUrl);
+    const isOn = status === 'Ready';
+
+    let toggleHtml = '';
+    if (!isDel) {
+        toggleHtml = `<button class="vid-toggle ${isOn ? 'on' : ''}" onclick="toggleVideo('${url}')" title="${isOn ? 'Turn Disabled' : 'Turn Active'}"><span class="vid-toggle-knob"></span></button>`;
+    }
 
     return `
-    <div class="video-card ${cardCls} flex flex-col justify-between h-full">
-        <div class="video-thumb-wrap">
-            ${v.VideoThumbnail ? `<img src="${v.VideoThumbnail}" alt="">` : `<div class="play-badge">⚡</div>`}
-            <span class="duration-chip">${formatDuration(v)}</span>
+    <div class="vid-card${cardMod}">
+        <div class="vid-thumb vid-thumb--short">
+            ${v.VideoThumbnail
+                ? `<img src="${v.VideoThumbnail}" alt="">`
+                : `<div class="vid-thumb-placeholder">⚡</div>`}
+            <span class="vid-duration-chip">${formatDuration(v)}</span>
         </div>
-        <div class="p-3 flex-1 flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="status-badge ${badgeCls}"><span class="dot ${badgeDot}"></span>${badgeLbl}</span>
-                    ${toggleHtml}
-                </div>
-                <div class="text-xs font-bold text-[#211F1F] leading-snug mb-1 truncate">${v.VideoTitle || 'Untitled Short'}</div>
-                <div class="text-[10px] text-muted mb-3">Pulled: ${fmtDate(v.CreatedDate)}</div>
+        <div class="vid-body">
+            <div class="vid-card-head-row">
+                <span class="vid-status-badge ${badgeCls}">
+                    <span class="vid-dot ${badgeDot}"></span>${badgeLbl}
+                </span>
+                ${toggleHtml}
             </div>
-            <div class="flex gap-1.5 mt-2">
-                <a href="${v.VideoUrl}" target="_blank" class="btn-outline flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-center no-underline">▶ Open</a>
-                <button onclick="openDetail('${url}')" class="btn-outline flex-1 py-1.5 rounded-xl text-[11px] font-semibold">Specs</button>
+            <div class="vid-title">${v.VideoTitle || 'Untitled Short'}</div>
+            <div class="vid-meta vid-meta-item--muted">
+                <span class="vid-meta-item">Pulled: <strong>${fmtDate(v.CreatedDate)}</strong></span>
+            </div>
+            <div class="vid-card-actions">
+                <a href="${v.VideoUrl}" target="_blank" rel="noopener" class="btn-retro btn-sand" style="text-decoration:none;">▶ Open</a>
+                <button onclick="openDetail('${url}')" class="btn-retro btn-sand">Specs</button>
             </div>
         </div>
     </div>`;
@@ -801,12 +682,11 @@ async function bulkSetStatus(newStatus) {
         showCancelButton: true,
         confirmButtonText: 'Confirm',
         cancelButtonText: 'Dismiss',
-        confirmButtonColor: '#211F1F'
+        customClass: { popup: 'swal-promo-popup' }
     });
     if (!result.isConfirmed) return;
 
     try {
-        // Pass videoType: 'Short' so backend only updates shorts
         const data = await callApi('bulkSetVideoStatus', { newStatus, videoType: 'Short' });
         if (data.status === 'success') {
             allVideos.forEach(v => {
@@ -833,7 +713,7 @@ async function doImportVideos() {
     btn.disabled = true; btn.textContent = 'Importing Shorts...';
 
     try {
-        const data = await callApi('importShorts');   // ← Short-only endpoint
+        const data = await callApi('importShorts');
         showToast(data.message || `Imported ${data.addedCount || 0} Shorts.`);
         await loadVideos();
     } catch (e) {
@@ -851,7 +731,7 @@ async function doSyncVideos() {
     btn.disabled = true; btn.textContent = 'Syncing…';
 
     try {
-        const data = await callApi('syncShorts', { channelId: myChannel.ChannelId });  // ← Short-only endpoint
+        const data = await callApi('syncShorts', { channelId: myChannel.ChannelId });
         showToast(data.message || 'Shorts synced.');
         await loadVideos();
     } catch (e) {
@@ -871,7 +751,7 @@ async function doFixVideos() {
         showCancelButton: true,
         confirmButtonText: 'Yes, remove them',
         cancelButtonText: 'Cancel',
-        background: '#F5F4EB', color: '#211F1F', confirmButtonColor: '#dc2626'
+        customClass: { popup: 'swal-promo-popup' }
     });
     if (!result.isConfirmed) return;
 
@@ -880,7 +760,7 @@ async function doFixVideos() {
     btn.disabled = true; btn.textContent = 'Checking…';
 
     try {
-        const data = await callApi('fixShorts', { channelId: myChannel.ChannelId });  // ← Short-only endpoint
+        const data = await callApi('fixShorts', { channelId: myChannel.ChannelId });
         showToast(data.message || 'Cleanup complete.');
         await loadVideos();
     } catch (e) {
@@ -896,28 +776,38 @@ async function doFixVideos() {
 function openDetail(videoUrl) {
     const v = getVideoByUrl(videoUrl);
     if (!v) return;
+
     const status = statusOf(v);
-    const badgeCls = status === 'NotReady' ? 'status-notready' : (status === 'Deleted' ? 'status-deleted' : 'status-ready');
-    const badgeLbl = status === 'NotReady' ? 'Not Active' : (status === 'Deleted' ? 'Removed' : 'Active Pool');
+    let badgeCls = 'vid-status-badge--ready';
+    let badgeLbl = 'Active Pool';
+    if (status === 'NotReady') { badgeCls = 'vid-status-badge--notready'; badgeLbl = 'Not Active'; }
+    else if (status === 'Deleted') { badgeCls = 'vid-status-badge--deleted'; badgeLbl = 'Removed'; }
 
     document.getElementById('detailBody').innerHTML = `
-        <div class="video-thumb-wrap rounded-2xl overflow-hidden border-2 border-[#211F1F] max-w-[200px] mx-auto mb-2">
-            ${v.VideoThumbnail ? `<img src="${v.VideoThumbnail}" alt="">` : `<div class="play-badge">⚡</div>`}
+        <div class="vid-modal-thumb vid-modal-thumb--short">
+            ${v.VideoThumbnail
+                ? `<img src="${v.VideoThumbnail}" alt="">`
+                : `<div class="vid-thumb-placeholder">⚡</div>`}
         </div>
-        <div class="text-sm font-bold text-[#211F1F] text-center">${v.VideoTitle || 'Untitled Short'}</div>
-        <div class="text-center mt-1"><span class="status-badge ${badgeCls}">${badgeLbl}</span></div>
-        <div class="grid grid-cols-2 gap-3 text-xs mt-3">
-            <div class="bg-white border-2 border-[#211F1F] rounded-xl p-2.5">
-                <div class="text-muted mb-0.5">Duration metric</div>
-                <div class="font-semibold">${formatDuration(v)}</div>
+        <div class="vid-title" style="text-align:center;">${v.VideoTitle || 'Untitled Short'}</div>
+        <div class="vid-modal-badge-center">
+            <span class="vid-status-badge ${badgeCls}">${badgeLbl}</span>
+        </div>
+
+        <div class="vid-modal-grid">
+            <div class="vid-modal-stat">
+                <div class="vid-modal-stat-label">Duration</div>
+                <div class="vid-modal-stat-value">${formatDuration(v)}</div>
             </div>
-            <div class="bg-white border-2 border-[#211F1F] rounded-xl p-2.5">
-                <div class="text-muted mb-0.5">Index Date</div>
-                <div class="font-semibold">${fmtDate(v.CreatedDate)}</div>
+            <div class="vid-modal-stat">
+                <div class="vid-modal-stat-label">Index Date</div>
+                <div class="vid-modal-stat-value">${fmtDate(v.CreatedDate)}</div>
             </div>
         </div>
-        <a href="${v.VideoUrl}" target="_blank" class="btn-purple w-full py-2.5 rounded-xl text-xs font-semibold text-center block mt-4 no-underline">▶ Open in Shorts Feed</a>
+
+        <a href="${v.VideoUrl}" target="_blank" rel="noopener" class="btn-retro btn-charcoal vid-btn-block" style="text-decoration:none;">▶ Open in Shorts Feed</a>
     `;
+
     document.getElementById('detailModal').classList.add('open');
 }
 
