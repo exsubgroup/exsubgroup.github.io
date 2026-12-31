@@ -15,9 +15,92 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="session-manager.js"></script>
 <link rel="stylesheet" href="style.css">
 <script src="bg-rotator.js"></script>
+
+<style>
+/* Avatar Picker & Status Helpers styled to match style.css soft-3D theme */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+.avatar-option {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--edge);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  object-fit: cover;
+  background: var(--sand);
+  box-shadow: var(--shadow-xs);
+}
+.avatar-option:hover {
+  border-color: var(--ink);
+  transform: scale(1.08);
+}
+.avatar-option.selected {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--mint), var(--shadow-xs);
+  transform: scale(1.05);
+}
+.avatar-preview {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  background: #1e212c;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Username real-time availability status */
+.uname-status {
+  font-size: 11.5px;
+  margin-top: 6px;
+  font-weight: 700;
+  min-height: 16px;
+}
+.uname-status.ok { color: #16a34a; }
+.uname-status.bad { color: #dc2626; }
+.uname-status.checking { color: #ca8a04; }
+
+/* Strength label row */
+.strength-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.strength-row .auth-strength {
+  flex: 1;
+  margin-top: 0;
+}
+.strength-label {
+  font-size: 11px;
+  font-weight: 800;
+  min-width: 48px;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* Button inline spinner */
+.btn-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--ink);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: -2px;
+}
+</style>
 </head>
 <body>
 
@@ -32,6 +115,7 @@
     <div class="hidden md:flex items-center gap-7 text-[13px]">
       <a href="communitymembers.html" class="hover:text-gray-200 transition">Members</a>
       <a href="HowtoWork.html" class="hover:text-gray-200 transition">How to Work</a>
+      <a href="ExsubExtension.html" class="hover:text-gray-200 transition">Browser Extension</a>
     </div>
 
     <div class="flex items-center gap-3">
@@ -48,6 +132,7 @@
   <div id="mobileMenu" class="hidden md:hidden mt-2 glass-nav rounded-2xl p-5 flex flex-col gap-5 text-[14px]">
     <a href="communitymembers.html">Members</a>
     <a href="HowtoWork.html">How to Work</a>
+    <a href="ExsubExtension.html">Browser Extension</a>
     <div class="border-t border-white/10 pt-4 flex flex-col gap-3">
       <a href="signup.html" class="auth-btn text-center">Create Account</a>
       <a href="signin.html" class="bg-white text-center text-black py-3 rounded-full font-medium">Log In</a>
@@ -63,12 +148,27 @@
       <img src="images/logo.svg" class="auth-logo" alt="Exsub Group Logo">
       <h1 class="auth-title">Create Account</h1>
       <p class="auth-subtitle">
-        Join EXSUB Group and start growing your YouTube channel with real engagement.
+        Join EXSUB Group and start growing your YouTube channel with real engagement and active creators.
       </p>
     </div>
 
     <div class="auth-card">
       <form id="signupForm" class="auth-form">
+
+        <!-- Profile Picture / Avatar Picker (from old_signup.html) -->
+        <div class="auth-field">
+          <label class="auth-label">Profile Picture</label>
+          <div class="flex items-center gap-4 mb-3">
+            <img id="avatarPreview" class="avatar-preview" src="" alt="Selected Avatar">
+            <div>
+              <p class="text-[12.5px] font-extrabold" style="color: var(--ink);">Selected Avatar</p>
+              <p class="text-[11px]" style="color: var(--muted);">Choose an avatar from the grid below</p>
+            </div>
+          </div>
+          <div id="avatarGridWrap">
+            <div class="avatar-grid" id="avatarGrid"></div>
+          </div>
+        </div>
 
         <!-- Username -->
         <div class="auth-field">
@@ -79,21 +179,10 @@
             placeholder="Choose a username"
             class="auth-input"
             maxlength="15"
-            autocomplete="username"
+            autocomplete="off"
             required>
-          <p class="auth-hint">5–10 characters, no spaces.</p>
-        </div>
-
-        <!-- Email -->
-        <div class="auth-field">
-          <label class="auth-label" for="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            placeholder="you@example.com"
-            class="auth-input"
-            autocomplete="email"
-            required>
+          <p class="auth-hint">5–15 chars. Letters, numbers, underscore only. Cannot start with a number.</p>
+          <div id="unameStatus" class="uname-status"></div>
         </div>
 
         <!-- Password -->
@@ -126,29 +215,29 @@
             </button>
           </div>
           <!-- Strength meter -->
-          <div class="auth-strength" id="strengthMeter" aria-hidden="true">
-            <div class="auth-strength-bar" data-bar="1"></div>
-            <div class="auth-strength-bar" data-bar="2"></div>
-            <div class="auth-strength-bar" data-bar="3"></div>
-            <div class="auth-strength-bar" data-bar="4"></div>
+          <div class="strength-row">
+            <div class="auth-strength" id="strengthMeter" aria-hidden="true">
+              <div class="auth-strength-bar" data-bar="1"></div>
+              <div class="auth-strength-bar" data-bar="2"></div>
+              <div class="auth-strength-bar" data-bar="3"></div>
+              <div class="auth-strength-bar" data-bar="4"></div>
+            </div>
+            <span id="strengthLabel" class="strength-label">—</span>
           </div>
           <p class="auth-hint">5–15 characters, no spaces. Use letters + numbers for a stronger password.</p>
         </div>
 
-        <!-- Confirm Password -->
+        <!-- Country (auto-detected, editable) -->
         <div class="auth-field">
-          <label class="auth-label" for="confirmPassword">Confirm Password</label>
-          <input
-            type="password"
-            id="confirmPassword"
-            maxlength="15"
-            placeholder="Re-enter password"
-            class="auth-input"
-            autocomplete="new-password"
-            required>
+          <label class="auth-label" for="country">
+            Country <span id="countryAuto" class="text-[11px] font-medium" style="color: var(--muted);"></span>
+          </label>
+          <select id="country" class="auth-input" autocomplete="country-name" required>
+            <option value="" disabled selected>Select your country</option>
+          </select>
         </div>
 
-        <!-- Terms -->
+        <!-- Terms (from new signup.html) -->
         <label class="auth-terms">
           <input type="checkbox" id="terms" required>
           <span>
@@ -170,29 +259,126 @@
       </p>
     </div>
 
+    <!-- HELP BOX (from old_signup.html, styled with auth-card) -->
+    <div class="auth-card mt-6 !p-5">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-green-500/15 border border-green-600/30 flex items-center justify-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#16a34a">
+              <path d="M20.52 3.48A11.8 11.8 0 0012.04 0C5.52 0 .2 5.32.2 11.84c0 2.08.56 4.12 1.6 5.92L0 24l6.44-1.68a11.83 11.83 0 005.6 1.44h.04c6.52 0 11.84-5.32 11.84-11.84 0-3.16-1.24-6.12-3.4-8.44z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-[15px] font-extrabold" style="color: var(--ink);">Need Help Creating Your Account?</h3>
+            <p class="text-[12px] mt-1 leading-relaxed" style="color: var(--ink-soft);">
+              If you face any problem while creating your EXSUB account, contact our support team on WhatsApp for quick help.
+            </p>
+          </div>
+        </div>
+        <a href="https://wa.me/923118937287" target="_blank" rel="noopener"
+           class="bg-[#22c55e] hover:bg-[#16a34a] transition text-white text-center px-4 py-2.5 rounded-full text-[12.5px] font-bold shrink-0 w-full sm:w-auto border border-[#2B2622]">
+          WhatsApp Support
+        </a>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <script>
 /* ══════════════════════════════════════════════════════════════
-   CONFIG
+   CONFIG (Matches your Apps Script deployment)
    ══════════════════════════════════════════════════════════════ */
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyQFfOvWUTNDG4dZSJBA4tPGGJohs_zoqPGgtl0CNvHY6FbXN4rsJIRz_xI0av1QYlmcg/exec";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzQm8dJEuZ2v54xYoEjOX3rCS7s74_Z6ZZMUfsCKYwMnXttDy0qR2JMVR9NMqiFDJEHgQ/exec";
+
+const RESERVED = [
+  "admin","exsub","support","moderator","mod","root","system","official",
+  "help","staff","owner","null","undefined","test","guest","anonymous"
+];
 
 /* ══════════════════════════════════════════════════════════════
-   MOBILE MENU
+   1. AVATARS (from old_signup.html)
+   ══════════════════════════════════════════════════════════════ */
+const SEEDS = ["alpha","bravo","charlie","delta","echo","foxtrot","golf","hotel","india","juliet"];
+const avUrl = s => `https://api.dicebear.com/8.x/adventurer/svg?seed=${s}&backgroundColor=1e212c`;
+
+let selectedAvatarUrl = avUrl(SEEDS[0]);
+const avatarPreview = document.getElementById("avatarPreview");
+const avatarGrid    = document.getElementById("avatarGrid");
+
+SEEDS.forEach((seed, idx) => {
+  const img = document.createElement("img");
+  img.src = avUrl(seed);
+  img.alt = seed;
+  img.className = "avatar-option" + (idx === 0 ? " selected" : "");
+  img.addEventListener("click", () => {
+    document.querySelectorAll(".avatar-option").forEach(el => el.classList.remove("selected"));
+    img.classList.add("selected");
+    selectedAvatarUrl = avUrl(seed);
+    avatarPreview.src = selectedAvatarUrl;
+  });
+  avatarGrid.appendChild(img);
+});
+avatarPreview.src = selectedAvatarUrl;
+
+/* ══════════════════════════════════════════════════════════════
+   2. COUNTRY LIST + AUTO-DETECTION (ipapi.co)
+   ══════════════════════════════════════════════════════════════ */
+const COUNTRIES = [
+  "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia",
+  "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium",
+  "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria",
+  "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad",
+  "Chile", "China", "Colombia", "Comoros", "Congo (Brazzaville)", "Congo (Kinshasa)", "Costa Rica", "Côte d'Ivoire",
+  "Croatia", "Cuba", "Cyprus", "Czechia", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador",
+  "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland",
+  "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea",
+  "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indonesia", "Iran",
+  "Iraq", "Ireland", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait",
+  "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Libya", "Lithuania", "Luxembourg", "Malaysia", "Maldives", "Mali",
+  "Malta", "Mauritius", "Mexico", "Moldova", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar",
+  "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Nigeria", "North Macedonia", "Norway", "Oman", "Pakistan",
+  "Panama", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Qatar", "Romania", "Russia", "Rwanda",
+  "Saudi Arabia", "Senegal", "Serbia", "Singapore", "Slovakia", "Slovenia", "Somalia", "South Africa", "South Korea",
+  "Spain", "Sri Lanka", "Sudan", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand",
+  "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "UAE", "Uganda", "Ukraine", "United Kingdom",
+  "United States", "Uruguay", "Uzbekistan", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"
+];
+
+const countrySelect = document.getElementById("country");
+const countryAuto   = document.getElementById("countryAuto");
+COUNTRIES.forEach(name => countrySelect.add(new Option(name, name)));
+
+fetch("https://ipapi.co/json/")
+  .then(r => r.json())
+  .then(d => {
+    if (!d || !d.country_name) return;
+    const name = d.country_name;
+    const opts = Array.from(countrySelect.options).map(o => o.value);
+    if (opts.includes(name)) {
+      countrySelect.value = name;
+      countryAuto.textContent = "(auto-detected — you can change it)";
+    } else if (name === "United States of America" && opts.includes("United States")) {
+      countrySelect.value = "United States";
+      countryAuto.textContent = "(auto-detected — you can change it)";
+    } else if (name === "United Arab Emirates" && opts.includes("UAE")) {
+      countrySelect.value = "UAE";
+      countryAuto.textContent = "(auto-detected — you can change it)";
+    }
+  })
+  .catch(() => { /* silent fail — user picks manually */ });
+
+/* ══════════════════════════════════════════════════════════════
+   3. MOBILE MENU & PASSWORD TOGGLE
    ══════════════════════════════════════════════════════════════ */
 document.getElementById("menuBtn").addEventListener("click", () => {
   document.getElementById("mobileMenu").classList.toggle("hidden");
 });
 
-/* ══════════════════════════════════════════════════════════════
-   PASSWORD TOGGLE
-   ══════════════════════════════════════════════════════════════ */
 const togglePassword = document.getElementById("togglePassword");
-const eyeOpen  = document.getElementById("eyeOpen");
-const eyeClose = document.getElementById("eyeClose");
-const passwordInput = document.getElementById("password");
+const eyeOpen        = document.getElementById("eyeOpen");
+const eyeClose       = document.getElementById("eyeClose");
+const passwordInput  = document.getElementById("password");
 
 togglePassword.addEventListener("click", () => {
   const isPw = passwordInput.type === "password";
@@ -202,113 +388,291 @@ togglePassword.addEventListener("click", () => {
 });
 
 /* ══════════════════════════════════════════════════════════════
-   INPUTS
+   4. USERNAME RULES + REAL-TIME AVAILABILITY CHECK
    ══════════════════════════════════════════════════════════════ */
-const usernameInput   = document.getElementById("username");
-const emailInput      = document.getElementById("email");
-const confirmInput    = document.getElementById("confirmPassword");
-const signupForm      = document.getElementById("signupForm");
-const signupBtn       = document.getElementById("signupBtn");
+const usernameInput = document.getElementById("username");
+const unameStatus   = document.getElementById("unameStatus");
+const signupForm    = document.getElementById("signupForm");
+const signupBtn     = document.getElementById("signupBtn");
+
+const UNAME_REGEX = /^[a-zA-Z0-9_]+$/;
+
+function validateUsernameRules(u) {
+  if (u.length < 5)                       return "Username must be at least 5 characters";
+  if (u.length > 15)                      return "Username cannot exceed 15 characters";
+  if (!UNAME_REGEX.test(u))               return "Only letters, numbers and _ allowed";
+  if (/^[0-9]/.test(u))                   return "Username cannot start with a number";
+  if (RESERVED.includes(u.toLowerCase())) return "This username is reserved";
+  return null;
+}
+
+let usernameTimer = null;
+let lastCheckedUsername = "";
+let usernameAvailable = false;
+
+function checkUsernameAvailability() {
+  const u = usernameInput.value.trim();
+
+  unameStatus.className = "uname-status";
+  unameStatus.textContent = "";
+  usernameAvailable = false;
+
+  if (!u) return;
+
+  const ruleErr = validateUsernameRules(u);
+  if (ruleErr) {
+    unameStatus.className = "uname-status bad";
+    unameStatus.textContent = "✖ " + ruleErr;
+    return;
+  }
+
+  if (u === lastCheckedUsername) return;
+  lastCheckedUsername = u;
+
+  unameStatus.className = "uname-status checking";
+  unameStatus.textContent = "⏳ Checking availability...";
+
+  fetch(WEB_APP_URL + "?action=checkUsername&username=" + encodeURIComponent(u))
+    .then(r => r.json())
+    .then(d => {
+      if (usernameInput.value.trim() !== u) return;
+      if (d.available) {
+        unameStatus.className = "uname-status ok";
+        unameStatus.textContent = "✔ Username is available";
+        usernameAvailable = true;
+      } else {
+        unameStatus.className = "uname-status bad";
+        unameStatus.textContent = "✖ " + (d.message || "Username already taken");
+        usernameAvailable = false;
+      }
+    })
+    .catch(() => {
+      unameStatus.className = "uname-status bad";
+      unameStatus.textContent = "⚠ Could not verify availability";
+    });
+}
 
 usernameInput.addEventListener("input", () => {
   usernameInput.value = usernameInput.value.replace(/\s/g, "").slice(0, 15);
-});
-passwordInput.addEventListener("input", () => {
-  passwordInput.value = passwordInput.value.replace(/\s/g, "").slice(0, 15);
-});
-confirmInput.addEventListener("input", () => {
-  confirmInput.value = confirmInput.value.replace(/\s/g, "").slice(0, 15);
+  lastCheckedUsername = "";
+  clearTimeout(usernameTimer);
+  usernameTimer = setTimeout(checkUsernameAvailability, 600);
 });
 
 /* ══════════════════════════════════════════════════════════════
-   PASSWORD STRENGTH METER
+   5. PASSWORD STRENGTH METER
    ══════════════════════════════════════════════════════════════ */
-const strengthBars = document.querySelectorAll(".auth-strength-bar");
+const strengthBars  = document.querySelectorAll(".auth-strength-bar");
+const strengthLabel = document.getElementById("strengthLabel");
+
 function updateStrength(pw) {
+  if (!pw) {
+    strengthBars.forEach(b => b.classList.remove("auth-strength-bar--weak", "auth-strength-bar--ok", "auth-strength-bar--strong"));
+    strengthLabel.textContent = "—";
+    strengthLabel.style.color = "var(--muted)";
+    return;
+  }
+
   let score = 0;
-  if (pw.length >= 5)   score++;
-  if (pw.length >= 10)  score++;
+  if (pw.length >= 5) score++;
+  if (pw.length >= 8) score++;
   if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
-  if (/\d/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score++;
+  if (/\d/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+  const filled = Math.min(4, Math.max(1, score));
+  let label = "Weak", color = "#dc2626", cls = "auth-strength-bar--weak";
+  if (score === 2) { label = "Fair"; color = "#d97706"; cls = "auth-strength-bar--ok"; }
+  else if (score === 3) { label = "Good"; color = "#ca8a04"; cls = "auth-strength-bar--ok"; }
+  else if (score >= 4) { label = "Strong"; color = "#16a34a"; cls = "auth-strength-bar--strong"; }
 
   strengthBars.forEach((bar, i) => {
-    bar.classList.remove(
-      "auth-strength-bar--weak",
-      "auth-strength-bar--ok",
-      "auth-strength-bar--strong"
-    );
-    if (i < score) {
-      if (score <= 1)      bar.classList.add("auth-strength-bar--weak");
-      else if (score <= 2) bar.classList.add("auth-strength-bar--ok");
-      else                 bar.classList.add("auth-strength-bar--strong");
-    }
+    bar.classList.remove("auth-strength-bar--weak", "auth-strength-bar--ok", "auth-strength-bar--strong");
+    if (i < filled) bar.classList.add(cls);
   });
+  strengthLabel.textContent = label;
+  strengthLabel.style.color = color;
 }
-passwordInput.addEventListener("input", () => updateStrength(passwordInput.value));
+
+passwordInput.addEventListener("input", () => {
+  passwordInput.value = passwordInput.value.replace(/\s/g, "").slice(0, 15);
+  updateStrength(passwordInput.value);
+});
 
 /* ══════════════════════════════════════════════════════════════
-   SIGN UP
+   6. RATE LIMITING (from old_signup.html)
    ══════════════════════════════════════════════════════════════ */
+const RATE_KEY = "exsub_signup_attempts";
+const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_MAX = 3;
+
+function getAttempts() {
+  try {
+    const raw = localStorage.getItem(RATE_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    const cutoff = Date.now() - RATE_WINDOW_MS;
+    return arr.filter(t => t > cutoff);
+  } catch { return []; }
+}
+
+function recordAttempt() {
+  const arr = getAttempts();
+  arr.push(Date.now());
+  localStorage.setItem(RATE_KEY, JSON.stringify(arr));
+}
+
+function rateLimitExceeded() {
+  return getAttempts().length >= RATE_MAX;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. FORM SUBMIT (Matches Apps Script doPost & saves session)
+   ══════════════════════════════════════════════════════════════ */
+const err = (title, text) => Swal.fire({
+  icon: "error", title, text,
+  background: "#F5ECE0", color: "#2B2622",
+  confirmButtonColor: "#2B2622",
+  customClass: { popup: "swal-promo-popup" }
+});
+
 signupForm.addEventListener("submit", async e => {
   e.preventDefault();
 
+  if (rateLimitExceeded()) {
+    return err("Too Many Attempts", "You've tried to sign up too many times. Please wait 10 minutes and try again.");
+  }
+
   const username = usernameInput.value.trim();
-  const email    = emailInput.value.trim();
   const password = passwordInput.value.trim();
-  const confirm  = confirmInput.value.trim();
+  const country  = countrySelect.value;
   const terms    = document.getElementById("terms").checked;
 
-  const err = (title, text) => Swal.fire({
-    icon: "error", title, text,
-    background: "#F5ECE0", color: "#2B2622",
-    confirmButtonColor: "#2B2622",
-    customClass: { popup: "swal-promo-popup" }
-  });
-
-  if (username.length < 5)   return err("Invalid Username", "Username must be at least 5 characters");
-  if (username.length > 15)  return err("Invalid Username", "Username cannot be more than 15 characters");
+  const ruleErr = validateUsernameRules(username);
+  if (ruleErr)               return err("Invalid Username", ruleErr);
   if (/\s/.test(username))   return err("Invalid Username", "Username cannot contain spaces");
-  if (!/^\S+@\S+\.\S+$/.test(email)) return err("Invalid Email", "Please enter a valid email address");
   if (password.length < 5)   return err("Invalid Password", "Password must be at least 5 characters");
   if (password.length > 15)  return err("Invalid Password", "Password cannot be more than 15 characters");
   if (/\s/.test(password))   return err("Invalid Password", "Password cannot contain spaces");
-  if (password !== confirm)  return err("Passwords Don't Match", "Please make sure both passwords match");
+  if (!country)              return err("Country Required", "Please select your country");
   if (!terms)                return err("Terms Required", "Please accept the Terms of Service to continue");
 
-  signupBtn.innerText = "Creating Account...";
   signupBtn.disabled  = true;
+  signupBtn.innerHTML = '<span class="btn-spinner"></span> Creating Account...';
 
   try {
+    // Matches Apps Script doPost: { username, password, country, profilePicture }
     const response = await fetch(WEB_APP_URL, {
       method: "POST",
-      body: JSON.stringify({ action: "signup", username, email, password })
+      body: JSON.stringify({
+        username,
+        password,
+        country,
+        profilePicture: selectedAvatarUrl
+      })
     });
     const data = await response.json();
 
     if (data.status === "success") {
+      recordAttempt();
+
+      // Store credentials just like old_signup.html
+      if (data.username) localStorage.setItem("username", data.username);
+      if (data.usercode) localStorage.setItem("usercode", data.usercode);
+
+      // Confetti celebration
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 140,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ["#ACD1C0", "#22c55e", "#2B2622", "#8b5cf6"]
+        });
+        setTimeout(() => {
+          confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 } });
+          confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 } });
+        }, 250);
+      }
+
       Swal.fire({
         icon: "success",
-        title: "Account Created",
-        text: "Welcome to EXSUB Group! Redirecting to login…",
-        background: "#F5ECE0", color: "#2B2622",
+        title: "Account Created 🎉",
+        text: "Welcome to EXSUB Group! Redirecting...",
+        background: "#F5ECE0",
+        color: "#2B2622",
         confirmButtonColor: "#2B2622",
-        timer: 1800,
-        showConfirmButton: false,
+        timer: 2200,
+        timerProgressBar: true,
+        showConfirmButton: true,
         customClass: { popup: "swal-promo-popup" }
       }).then(() => {
-        window.location.href = "signin.html";
+        window.location.href = "analytics.html";
       });
-    } else {
-      err("Sign Up Failed", data.message || "Could not create account. Please try again.");
+      return;
     }
+
+    recordAttempt();
+    err("Sign Up Failed", data.message || "Could not create account. Please try again.");
 
   } catch (error) {
     console.error("Signup error:", error);
+    recordAttempt();
     err("Server Error", "Something went wrong. Please check your connection and try again.");
   }
 
   signupBtn.innerText = "Create Account";
   signupBtn.disabled  = false;
+});
+
+/* ══════════════════════════════════════════════════════════════
+   8. AUTO-FILL VALID USERNAME & PASSWORD ON LOAD (from old_signup.html)
+   ══════════════════════════════════════════════════════════════ */
+function randomUsername(len) {
+  const letters = "abcdefghijklmnopqrstuvwxyz";
+  const chars   = "abcdefghijklmnopqrstuvwxyz0123456789_";
+  let r = letters[Math.floor(Math.random() * letters.length)];
+  for (let i = 1; i < len; i++) {
+    r += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return r;
+}
+
+function randomPassword(len) {
+  const lower  = "abcdefghijklmnopqrstuvwxyz";
+  const upper  = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const digits = "0123456789";
+  const all    = lower + upper + digits;
+
+  let r = "";
+  r += lower[Math.floor(Math.random() * lower.length)];
+  r += upper[Math.floor(Math.random() * upper.length)];
+  r += digits[Math.floor(Math.random() * digits.length)];
+
+  for (let i = 3; i < len; i++) {
+    r += all[Math.floor(Math.random() * all.length)];
+  }
+  return r.split("").sort(() => Math.random() - 0.5).join("");
+}
+
+window.addEventListener("load", () => {
+  if (!usernameInput.value) {
+    for (let i = 0; i < 10; i++) {
+      const candidate = randomUsername(8);
+      if (!validateUsernameRules(candidate)) {
+        usernameInput.value = candidate;
+        break;
+      }
+    }
+    if (!usernameInput.value) usernameInput.value = "user" + Math.floor(1000 + Math.random() * 9000);
+
+    clearTimeout(usernameTimer);
+    usernameTimer = setTimeout(checkUsernameAvailability, 600);
+  }
+
+  if (!passwordInput.value) {
+    passwordInput.value = randomPassword(10);
+  }
+  passwordInput.dispatchEvent(new Event("input"));
 });
 </script>
 </body>

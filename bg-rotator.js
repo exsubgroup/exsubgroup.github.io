@@ -6,7 +6,7 @@
 
 
   var BACKGROUNDS = [
-  'ill-pine-forest'
+  'bg-dunes'
   ];
 
 
