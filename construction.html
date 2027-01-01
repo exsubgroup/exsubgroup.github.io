@@ -3,50 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Under Construction — Exsub Group</title>
-<link rel="icon" href="images/favicon.ico" sizes="any">
-<link rel="icon" type="images/png" href="/favicon-32x32.png" sizes="32x32">
-<link rel="icon" type="images/png" href="/favicon-16x16.png" sizes="16x16">
-<link rel="apple-touch-icon" href="images/android-chrome-192x192.png">
+<title>Under Construction — BEE-BOT OS</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
 <script src="bg-rotator.js"></script>
 </head>
-<body class="con-body">
+<body>
 
-<div class="con-wrap">
-  <div class="con-card">
+<!-- ══════════════════ PAGE LOADER ══════════════════ -->
+<div id="pageLoader" class="sub-loader">
+  <div class="spinner"></div>
+  <p class="sub-loader-text">Loading…</p>
+</div>
 
-    <span class="con-badge">
-      <span class="con-dot"></span>
-      Work in Progress
-    </span>
+<!-- ══════════════════ SHARED NAVBAR ══════════════════ -->
+<div id="navbar-root"></div>
+<script src="navbar.js"></script>
+<script src="session-manager.js"></script>
 
-    <span class="con-icon">🚧</span>
+<!-- ══════════════════ MAIN CONTENT ══════════════════ -->
+<main class="page-content relative z-10 pb-20 px-4">
+<main class="relative z-10 pt-5 pb-20 px-4">
+<div class="max-w-[1200px] mx-auto">
 
-    <h1 class="con-title">Under Construction</h1>
-    <div class="con-subtitle">We're building something great</div>
-
-    <div class="con-divider"></div>
-
-    <p class="con-desc">
-      This page is currently being developed and will be available soon.
-      Our team is working hard to bring you a better experience — please
-      check back later.
-    </p>
-
-    <div class="con-actions">
-      <button onclick="window.location.reload()" class="con-btn">
-        🔄 Reload Page
-      </button>
+    <!-- Header -->
+    <div class="nb-dashboard-header">
+      <div class="nb-badge-container">
+        <div class="nb-status-card nb-status-static">
+          <span class="nb-card-icon">🚧</span>
+          <span class="nb-card-title">Under Construction</span>
+        </div>
+        <div class="nb-status-card">
+          <span class="nb-card-icon">⏳</span>
+          <span>Coming Soon</span>
+        </div>
+      </div>
+      <h1 class="text-4xl font-black" style="color: var(--ink);">Page Under Construction</h1>
+      <div class="text-sm mt-1" style="color: var(--muted); max-width: 700px;">
+        This section is currently being built. Please check back later.
+      </div>
     </div>
 
-    <div class="con-note">
-      Need help? <strong>Contact support</strong> if you have any questions.
-    </div>
+    <!-- Construction panel -->
+    <section class="construction-panel fade-in delay-1">
+      <span class="con-badge">
+        <span class="con-dot"></span> In Progress
+      </span>
+
+      <span class="con-icon" aria-hidden="true">🚧</span>
+
+      <h2 class="con-title">Coming Soon</h2>
+      <p class="con-subtitle">We're building this feature right now</p>
+      <div class="con-divider"></div>
+
+      <p class="con-desc">
+        This part is currently under construction.
+        Our team is working on it — please check back later,
+        or contact support if you need access urgently.
+      </p>
+
+   
+    </section>
 
   </div>
-</div>
+</main>
+</main>
+
+<script>
+/* Auth guard */
+function logoutUser() { localStorage.clear(); window.location.href = "signin.html"; }
+const savedUsername = localStorage.getItem("username") || "";
+const savedPassword = localStorage.getItem("password") || "";
+if (!savedUsername || !savedPassword) window.location.href = "signin.html";
+
+/* Hide loader once DOM is ready */
+window.addEventListener('DOMContentLoaded', () => {
+  const l = document.getElementById('pageLoader');
+  if (l) { l.classList.add('hidden'); setTimeout(() => l.style.display = 'none', 400); }
+});
+</script>
 
 </body>
 </html>

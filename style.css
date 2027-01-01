@@ -14127,3 +14127,186 @@ body.bg-cocoa  main.page-content {
   .vproof-lightbox-prev { left: 8px; }
   .vproof-lightbox-next { right: 8px; }
 }
+
+/* ==========================================================================
+   35. CONSTRUCTION PAGE — SHELL MODE
+   Scoped to .construction-panel so it works inside #navbar-root + main.page-content
+   ========================================================================== */
+
+.construction-panel {
+  background: linear-gradient(180deg, #F8F0E5, #F0E5D6);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  padding: 56px 32px;
+  margin-top: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: rise .5s ease both;
+}
+
+.construction-panel .con-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mint);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 6px 18px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+.construction-panel .con-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2F6B45;
+  animation: con-pulse 1.4s ease-in-out infinite;
+}
+.construction-panel .con-icon {
+  font-size: 88px;
+  line-height: 1;
+  display: block;
+  margin-bottom: 16px;
+  animation: con-float 3s ease-in-out infinite;
+}
+.construction-panel .con-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.construction-panel .con-subtitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  opacity: .8;
+  margin: 0 0 20px;
+}
+.construction-panel .con-divider {
+  width: 72px;
+  height: 4px;
+  background: var(--mint);
+  border-radius: var(--radius-pill);
+  margin: 0 auto 28px;
+}
+.construction-panel .con-desc {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  max-width: 560px;
+  margin: 0 auto 36px;
+}
+.construction-panel .con-actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.construction-panel .con-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 40px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 800;
+  font-family: inherit;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--mint);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+  white-space: nowrap;
+}
+.construction-panel .con-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+.construction-panel .con-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-xs);
+}
+.construction-panel .con-note {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+.construction-panel .con-note strong { color: var(--ink); }
+.construction-panel .con-note a {
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: none;
+}
+.construction-panel .con-note a:hover { text-decoration: underline; }
+
+/* ── Keyframes (defined globally so both standalone and shell modes work) ── */
+@keyframes con-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .35; transform: scale(.75); }
+}
+@keyframes con-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-10px) rotate(3deg); }
+}
+@keyframes rise {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ── Optional: neutralize old standalone con-body rules if that HTML still exists ── */
+body.con-body {
+  padding: 16px !important;
+  display: block;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body.con-body .con-wrap {
+  display: contents;
+}
+body.con-body .con-card {
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  padding: 48px 32px;
+  background: linear-gradient(180deg, #F8F0E5, #F0E5D6);
+  border: 1px solid var(--edge);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .construction-panel {
+    padding: 36px 20px;
+    margin-top: 12px;
+  }
+  .construction-panel .con-icon { font-size: 64px; }
+  .construction-panel .con-btn {
+    width: 100%;
+    padding: 14px 20px;
+  }
+  .construction-panel .con-actions { width: 100%; }
+}
+@media (max-width: 480px) {
+  .construction-panel { padding: 24px 16px; }
+  .construction-panel .con-title { font-size: 26px; }
+  .construction-panel .con-icon { font-size: 52px; }
+  .construction-panel .con-desc {
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+}
