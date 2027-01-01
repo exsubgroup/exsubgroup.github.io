@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Video Tutorials – Exsub Group</title>
 <link rel="icon" href="images/favicon.ico" sizes="any">
-<link rel="icon" type="images/png" href="/favicon-32x32.png" sizes="32x32">
-<link rel="icon" type="images/png" href="/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,21 +16,44 @@
 <link rel="stylesheet" href="style.css">
 <script src="bg-rotator.js"></script>
 <style>
-  .video-embed-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #000;
-    overflow: hidden;
+  @layer utilities {
+    .video-embed-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
   }
-  .video-embed-box iframe {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100% !important;
-    border: 0 !important;
+
+  /* Beat unlayered rules in style.css / navbar.css on mobile and desktop */
+  .htw-step-card .video-embed-box,
+  .htw-step-card .video-embed-box > iframe,
+  .htw-step-card iframe[src*="youtube.com"],
+  .htw-step-card iframe[src*="youtube-nocookie.com"] {
+    position: relative;
     display: block !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 9 !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    transform: none !important;
+    flex: 0 0 auto !important;
+  }
+
+  @media (max-width: 767px) {
+    .htw-step-card {
+      border-radius: 0 !important;
+      margin-left: -0.5rem;
+      margin-right: -0.5rem;
+    }
   }
 </style>
 </head>
@@ -65,12 +88,11 @@
         <div class="p-0 md:p-5 md:pb-0">
           <div class="video-embed-box md:rounded-2xl md:border md:border-[var(--edge)] shadow-sm">
             <iframe
-              src="https://www.youtube.com/embed/ZCoew5tOgfM"
+              src="https://www.youtube-nocookie.com/embed/ZCoew5tOgfM?rel=0&playsinline=1"
               title="Create Your Account"
               referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              loading="lazy">
+              allowfullscreen>
             </iframe>
           </div>
         </div>
@@ -106,12 +128,11 @@
         <div class="p-0 md:p-5 md:pb-0">
           <div class="video-embed-box md:rounded-2xl md:border md:border-[var(--edge)] shadow-sm">
             <iframe
-              src="https://www.youtube.com/embed/70XKa1Ld42E"
+              src="https://www.youtube-nocookie.com/embed/70XKa1Ld42E?rel=0&playsinline=1"
               title="Setup Account"
               referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              loading="lazy">
+              allowfullscreen>
             </iframe>
           </div>
         </div>
@@ -147,12 +168,11 @@
         <div class="p-0 md:p-5 md:pb-0">
           <div class="video-embed-box md:rounded-2xl md:border md:border-[var(--edge)] shadow-sm">
             <iframe
-              src="https://www.youtube.com/embed/ad4epWJFqcw"
+              src="https://www.youtube-nocookie.com/embed/ad4epWJFqcw?rel=0&playsinline=1"
               title="Join Group"
               referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              loading="lazy">
+              allowfullscreen>
             </iframe>
           </div>
         </div>
@@ -188,12 +208,11 @@
         <div class="p-0 md:p-5 md:pb-0">
           <div class="video-embed-box md:rounded-2xl md:border md:border-[var(--edge)] shadow-sm">
             <iframe
-              src="https://www.youtube.com/embed/aVyG7p6P0nw"
+              src="https://www.youtube-nocookie.com/embed/aVyG7p6P0nw?rel=0&playsinline=1"
               title="Other Settings and Unsub Check"
               referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              loading="lazy">
+              allowfullscreen>
             </iframe>
           </div>
         </div>
@@ -232,15 +251,11 @@
 <script>
 'use strict';
 
-/* ── SESSION ── */
-var usercode = (localStorage.getItem("usercode") || "").trim().toUpperCase();
-var username = localStorage.getItem("username") || "";
-if (!usercode || !username) { window.location.replace("signin.html"); }
-
-/* ── LOGOUT ── */
+/* Public tutorial page: no login redirect. */
 function logoutUser() {
   if (!confirm("Are you sure you want to logout?")) return;
-  localStorage.clear(); sessionStorage.clear();
+  localStorage.clear();
+  sessionStorage.clear();
   window.location.replace("signin.html");
 }
 </script>
