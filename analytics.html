@@ -17,6 +17,12 @@
 </head>
 <body>
 
+
+
+<div id="navbar-root"></div>
+<script src="navbar.js"></script>
+<script src="session-manager.js"></script>
+
 <!-- LOADING OVERLAY -->
 <div id="loadingOverlay">
   <div class="loader-ring"></div>
@@ -25,10 +31,6 @@
     <span></span><span></span><span></span>
   </div>
 </div>
-
-<div id="navbar-root"></div>
-<script src="navbar.js"></script>
-<script src="session-manager.js"></script>
 
 <!-- ══════════════════ MAIN ══════════════════ -->
 <main class="page-content relative z-10 pb-5 px-4">
@@ -793,11 +795,11 @@ function renderSubscribersTab(sp) {
           <div class="mt-4 font-black text-sm text-[#211F1F]">Retention Effectiveness</div>
           <p class="text-xs text-gray-600 mt-1 max-w-[200px] leading-relaxed">Percentage of valid non-dropped subscriptions out of overall interactions.</p>
         </div>
-        <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-5 rounded-2xl shadow-[4px_4px_0px_0px_#211F1F]">
-          <div class="flex justify-between text-xs font-bold text-[#211F1F] mb-2"><span>Earning Threshold Limit</span><span><span id="subsLimitUsed">0</span> / <span id="subsLimitMax">0</span></span></div>
+        <div class="tab-content-panel flex flex-col items-center justify-center text-center">
+          <div class="flex justify-between text-xs font-bold text-[#211F1F] mb-2"><span>Subscription work limit </span><span><span id="subsLimitUsed"> 0</span> / <span id="subsLimitMax">0</span></span></div>
           <div class="w-full bg-white border-2 border-[#211F1F] h-3 rounded-full overflow-hidden mb-2"><div id="subsLimitBar" class="h-full bg-[#ACD1C0]" style="width:0%"></div></div>
           <div id="subsLimitMsg" class="text-[11px] font-semibold text-gray-700 leading-normal">0% of your subscriber limit used.</div>
-          <div class="border-t border-[#211F1F]/20 mt-3 pt-3 flex items-center justify-between"><span id="subsLastWorkTxt" class="text-[11px] font-medium text-gray-500">No activity yet</span><a href="subscriberstask.html" class="text-[11px] font-black text-[#211F1F] underline flex items-center gap-1">Open Group ➜</a></div>
+          <div class="border-t border-[#211F1F]/20 mt-3 pt-3 flex items-center justify-between"><span id="subsLastWorkTxt" class="text-[11px] font-medium text-gray-500">No activity yet</span><a href="subscriberstask.html" class="text-[11px] font-black text-[#211F1F] underline flex items-center gap-1">  Open Group ➜</a></div>
         </div>
       </div>
     </div>`;
