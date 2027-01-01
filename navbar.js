@@ -7,7 +7,7 @@ const NAVBAR_TEMPLATE = `
 <div id="mobileTopBar">
   <button id="mobileMenuBtn" aria-label="Open menu">☰</button>
   <div class="mobile-brand">
-    <img src="images/logo.svg" alt="Logo">
+    <!--<img src="images/logo.svg" alt="Logo">-->
     <span>Exsub Group</span>
   </div>
   <div style="width:44px"></div>

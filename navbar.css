@@ -372,7 +372,7 @@ svg {
   gap:8px; 
   color:#211F1F; 
   font-weight: 800; 
-  font-size:15px;
+  font-size:20px;
   line-height:1;
 }
 #mobileTopBar .mobile-brand img{ 
@@ -380,7 +380,7 @@ svg {
   height:22px;
   display:block;
   flex-shrink:0;
-  border: 2px solid #211F1F;
+  /* border: 2px solid #211F1F; */
   border-radius: 6px;
 }
 #mobileTopBar .mobile-brand span{

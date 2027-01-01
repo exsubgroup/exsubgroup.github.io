@@ -70,13 +70,6 @@
           <span id="statusPill" class="nb-pill nb-pill-warning">ACTIVE</span>
         </div>
 
-        <div id="extensionStatus" class="nb-status-card nb-ext-not-ready">
-          <span id="extIcon" class="nb-card-icon">🔌</span>
-          <span class="nb-card-title">Extension</span>
-          <span id="extBadge" class="nb-pill nb-pill-warning">PENDING</span>
-          <a id="extCTA" href="exsubextension.html" class="nb-card-btn">Setup</a>
-        </div>
-
         <a id="violationBadgeCard" href="support.html" class="nb-status-card nb-status-link hidden">
           <span class="nb-card-icon">⚠️</span>
           <span class="nb-card-title">Account Notice</span>
@@ -480,7 +473,6 @@ function populateForm(p) {
   statusPill.style.background = isActive ? "var(--mint)" : "";
   statusPill.style.color = isActive ? "#1F4A2D" : "";
 
-  renderExtensionStatus(p.extensionReady);
   renderViolation(p);
 
   renderPromoBadge("promoSubs", p.subscribersPromotionActive);
@@ -509,30 +501,6 @@ function renderPromoBadge(id, val) {
   const on = String(val || "").toLowerCase() === "yes";
   el.textContent = on ? "Yes" : "No";
   el.className = "profile-badge " + (on ? "profile-badge-yes" : "profile-badge-no");
-}
-
-function renderExtensionStatus(isReady) {
-  const icon  = document.getElementById('extIcon');
-  const badge = document.getElementById('extBadge');
-  const cta   = document.getElementById('extCTA');
-
-  const readyStatus = String(isReady || "").trim().toLowerCase();
-
-  if (readyStatus === "yes") {
-    icon.textContent  = '✅';
-    badge.textContent = 'ACTIVE';
-    badge.className   = 'nb-pill';
-    badge.style.background = 'var(--mint)';
-    badge.style.color = '#1F4A2D';
-    cta.style.display = 'none';
-  } else {
-    icon.textContent  = '🔌';
-    badge.textContent = 'PENDING';
-    badge.className   = 'nb-pill nb-pill-warning';
-    badge.style.background = '';
-    badge.style.color = '';
-    cta.style.display = 'inline-flex';
-  }
 }
 
 function renderViolation(p) {

@@ -10,10 +10,10 @@
 <link rel="apple-touch-icon" href="images/android-chrome-192x192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
 <script src="bg-rotator.js"></script>
-
 </head>
 <body>
 
@@ -31,7 +31,6 @@
 <script src="session-manager.js"></script>
 
 <!-- ══════════════════ MAIN ══════════════════ -->
-
 <main class="page-content relative z-10 pb-5 px-4">
 <main class="relative z-10 pt-5 pb-5 px-4">
 <div class="max-w-[1200px] mx-auto">
@@ -124,15 +123,42 @@
 var API = "https://script.google.com/macros/s/AKfycbxA53Uevz8uQh1e2-HoUvtlE5Dr4p2xgp1xsTsNKe8McmwFJjEwoYxTiwiUI4lIMIDV6g/exec";
 
 /* ── SESSION ── */
-/* ── SESSION ── */
 var usercode = (localStorage.getItem("usercode") || "").trim().toUpperCase();
 var username = localStorage.getItem("username") || "";
 
-// CREDENTIAL CHECK: Only require usercode + username
-if (!usercode || !username) { 
-  window.location.replace("signin.html"); 
+if (!usercode || !username) {
+  window.location.replace("signin.html");
 }
 
+/* ── CACHE (per-user, survives reload & new session) ── */
+var CACHE_KEY = "analytics_cache_" + usercode;
+var CACHE_TS  = "analytics_cache_ts_" + usercode;
+var CACHE_TTL = 10 * 60 * 1000; /* 10 min */
+
+function saveCache(data) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    localStorage.setItem(CACHE_TS, String(Date.now()));
+  } catch (e) {}
+}
+
+function loadCache() {
+  try {
+    var raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) { return null; }
+}
+
+function cacheAge() {
+  var ts = parseInt(localStorage.getItem(CACHE_TS) || "0", 10);
+  return ts ? (Date.now() - ts) : Infinity;
+}
+
+function clearCache() {
+  localStorage.removeItem(CACHE_KEY);
+  localStorage.removeItem(CACHE_TS);
+}
 
 function hideLoading() {
   const overlay = document.getElementById('loadingOverlay');
@@ -143,24 +169,44 @@ function hideLoading() {
 }
 
 /* ══════════════════ LOAD ══════════════════ */
-async function loadDashboard() {
-  // Show loading overlay
-  const overlay = document.getElementById('loadingOverlay');
-  if (overlay) overlay.classList.remove('hide');
-  
+async function loadDashboard(opts) {
+  opts = opts || {};
+  var overlay = document.getElementById('loadingOverlay');
+
+  /* 1) Instant paint from cache */
+  if (!opts.force) {
+    var cached = loadCache();
+    if (cached) {
+      try {
+        renderDashboard(cached);
+        hideLoading();
+      } catch (e) { /* ignore bad cache */ }
+    } else if (overlay) {
+      overlay.classList.remove('hide');
+      overlay.style.display = '';
+    }
+  }
+
+  /* 2) Fetch fresh from server */
   try {
     var res = await fetch(API + "?action=dashboard&usercode=" + encodeURIComponent(usercode));
     var data = await res.json();
-    
+
     if (data.error) throw new Error(data.error);
-    
+
+    saveCache(data);
     renderDashboard(data);
     hideLoading();
-    
-  } catch(err) {
+
+  } catch (err) {
     hideLoading();
     console.error("Dashboard error:", err);
-    showErrorState(err.message || "Network error. Please try again.");
+
+    if (loadCache()) {
+      console.warn("Using cached dashboard (network failed)");
+    } else {
+      showErrorState(err.message || "Network error. Please try again.");
+    }
   }
 }
 
@@ -172,30 +218,52 @@ function showErrorState(message) {
         <div class="text-5xl mb-4">⚠️</div>
         <div class="text-xl font-bold mb-2">Could not load data</div>
         <div class="text-gray-400 text-sm mb-6">${message}</div>
-        <button onclick="loadDashboard()" class="start-task-btn" style="background:#211F1F;color:#FFFFFF;border-color:#211F1F;padding:12px 28px;font-size:14px;">Retry</button>
+        <button onclick="loadDashboard({force:true})" class="start-task-btn" style="background:#211F1F;color:#FFFFFF;border-color:#211F1F;padding:12px 28px;font-size:14px;">Retry</button>
       </div>
     `;
     content.classList.remove('hidden');
   }
 }
 
-/* ══════════════════ SETUP GUIDE ══════════════════ */
+/* ══════════════════ SETUP GUIDE (5 steps with details) ══════════════════ */
 function showSetupGuide() {
   const steps = [
-    { icon: '📺', text: 'Add a Promotional Channel' },
-    { icon: '🎬', text: 'Add Videos to your channel' },
-    { icon: '⏱️', text: 'Create a Playlist' },
-    { icon: '🔧', text: 'Add a Working Channel' },
-    { icon: '👥', text: 'Join a Work Group' },
-    { icon: '🔌', text: 'Install & Login Extension' }
+    {
+      icon: '📺',
+      text: 'Add a Promotional Channel',
+      detail: 'Connect the YouTube channel you want to grow. Add its link so the system can assign real subscribers and watch tasks to boost your channel faster.'
+    },
+    {
+      icon: '🎬',
+      text: 'Add Videos to your channel',
+      detail: 'Add the specific videos you want real members to watch, like, and comment on. Higher watch time improves your video rankings and recommendations.'
+    },
+    {
+      icon: '⏱️',
+      text: 'Create a Playlist',
+      detail: 'Group your videos into a playlist for watch-time tasks. Members will watch your playlist in sequence to build strong session watch time and channel authority.'
+    },
+    {
+      icon: '🔧',
+      text: 'Add a Working Channel',
+      detail: 'Add the channel you will use to complete tasks for other members (subscribe, watch, like, comment). This enables the two-way exchange system.'
+    },
+    {
+      icon: '👥',
+      text: 'Join a Work Group',
+      detail: 'Join any group like Subscribers, Video Watch, Playlist, or Like & Comment. Once joined, you can start receiving real engagement.'
+    }
   ];
 
   const stepsHtml = steps.map(function(step, index) {
     return `
-      <div class="setup-step-item">
-        <span class="step-num">${index + 1}</span>
-        <span class="step-icon">${step.icon}</span>
-        <span class="step-text">${step.text}</span>
+      <div class="setup-step-item" style="align-items: flex-start; text-align: left;">
+        <span class="step-num" style="margin-top: 2px;">${index + 1}</span>
+        <span class="step-icon" style="margin-top: 1px;">${step.icon}</span>
+        <div class="step-text" style="flex: 1;">
+          <div style="font-weight: 800; font-size: 13.5px; color: #211F1F; margin-bottom: 2px;">${step.text}</div>
+          <div style="font-size: 11.5px; font-weight: 500; color: #6b7280; line-height: 1.45;">${step.detail}</div>
+        </div>
       </div>
     `;
   }).join('');
@@ -214,7 +282,7 @@ function showSetupGuide() {
     showCancelButton: true,
     cancelButtonText: 'Close',
     allowOutsideClick: true,
-    width: '520px',
+    width: '560px',
     customClass: {
       popup: 'swal-setup-popup',
       confirmButton: 'swal2-confirm',
@@ -230,7 +298,7 @@ function renderDashboard(data) {
   var vp = data.videoPerformance     || {};
   var ep = data.engagementPerformance|| {};
   var pp = data.playlistPerformance  || {};
-  
+
   renderIssues(data.issues || []);
 
   if (m.status) localStorage.setItem("status", m.status);
@@ -266,7 +334,7 @@ function renderDashboard(data) {
   /* ── ACCOUNT COMPLETION BANNER ── */
   if (!isAccountCompleted) {
     hide("groupsTabSection");
-    
+
     var noGroups = document.getElementById("noGroupsMsg");
     if (noGroups) {
       noGroups.classList.remove("hidden");
@@ -274,7 +342,7 @@ function renderDashboard(data) {
         <div class="no-groups-card">
           <div class="icon">🚀</div>
           <div class="title">Complete Your Account Setup</div>
-          <div class="desc">Complete all 6 steps in the setup guide to unlock groups and start earning.</div>
+          <div class="desc">Complete all steps in the setup guide to unlock groups and start earning.</div>
           <button onclick="showSetupGuide()" class="start-task-btn" style="margin:0 auto;background:#211F1F;color:#FFFFFF;border-color:#211F1F;padding:12px 28px;font-size:14px;">
             📘 View Setup Details →
           </button>
@@ -295,10 +363,8 @@ function renderDashboard(data) {
 
   var activeGroups = groupDefs.filter(function(g){ return m[g.key] === "Yes"; });
 
-  // ── ONLY SHOW GROUPS IF ACCOUNT IS COMPLETED ──
   if (isAccountCompleted) {
     if (activeGroups.length > 0) {
-      // Render group tabs using neo-brutalist style
       renderGroupTabs(m, sp, vp, ep, pp);
     } else {
       show("noGroupsMsg");
@@ -312,57 +378,13 @@ function renderDashboard(data) {
 /* ══════════════════ NEO-BRUTALIST GROUP TABS ══════════════════ */
 function renderGroupTabs(m, sp, vp, ep, pp) {
   const TABS = [
-    { 
-      key: "inSubscribersWork", 
-      id: "subs",
-      name: "Subscribers", 
-      emoji: "👥",
-      color: "#b3a1f5",
-      flap: "#b3a1f5",
-      count: "subscribers",
-      desc: "Exchange subscriptions with other members and grow your channel.",
-      render: function() { return renderSubscribersTab(sp); }
-    },
-    { 
-      key: "inVideoTaskWork", 
-      id: "video",
-      name: "Video Watch", 
-      emoji: "🎬",
-      color: "#7fc7e8",
-      flap: "#7fc7e8",
-      count: "videos",
-      desc: "Watch videos from other members and earn watch-time for yours.",
-      render: function() { return renderVideoTab(vp); }
-    },
-    { 
-      key: "inWatchtimeWork", 
-      id: "playlist",
-      name: "Playlist", 
-      emoji: "⏱",
-      color: "#e0bd7a",
-      flap: "#e0bd7a",
-      count: "playlists",
-      desc: "Complete playlist watch tasks and boost your channel watchtime.",
-      render: function() { return renderPlaylistTab(pp); }
-    },
-    { 
-      key: "inLikeAndCommentWork", 
-      id: "engage",
-      name: "Engagement", 
-      emoji: "💬",
-      color: "#79cdc0",
-      flap: "#79cdc0",
-      count: "interactions",
-      desc: "Give and receive likes and comments to boost engagement.",
-      render: function() { return renderEngagementTab(ep); }
-    }
+    { key:"inSubscribersWork",  id:"subs",     name:"Subscribers", emoji:"👥", color:"#b3a1f5", flap:"#b3a1f5", count:"subscribers",  desc:"Exchange subscriptions with other members and grow your channel.", render:function(){ return renderSubscribersTab(sp); } },
+    { key:"inVideoTaskWork",    id:"video",    name:"Video Watch", emoji:"🎬", color:"#7fc7e8", flap:"#7fc7e8", count:"videos",       desc:"Watch videos from other members and earn watch-time for yours.",  render:function(){ return renderVideoTab(vp); } },
+    { key:"inWatchtimeWork",    id:"playlist", name:"Playlist",    emoji:"⏱", color:"#e0bd7a", flap:"#e0bd7a", count:"playlists",    desc:"Complete playlist watch tasks and boost your channel watchtime.",  render:function(){ return renderPlaylistTab(pp); } },
+    { key:"inLikeAndCommentWork", id:"engage", name:"Engagement",  emoji:"💬", color:"#79cdc0", flap:"#79cdc0", count:"interactions", desc:"Give and receive likes and comments to boost engagement.",          render:function(){ return renderEngagementTab(ep); } }
   ];
 
-  // Filter active groups
-  const activeGroups = TABS.filter(function(tab) { 
-    return m[tab.key] === "Yes"; 
-  });
-  
+  const activeGroups = TABS.filter(function(tab){ return m[tab.key] === "Yes"; });
   if (activeGroups.length === 0) return;
 
   const tabsContainer = document.getElementById('groupTabs');
@@ -383,14 +405,14 @@ function renderGroupTabs(m, sp, vp, ep, pp) {
         </div>
       </div>
     `;
-    
+
     tabDiv.addEventListener('click', function() {
-      document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
       tabDiv.classList.add('active');
-      
+
       const content = tab.render();
       const panel = document.getElementById('tabContent');
-      
+
       panel.innerHTML = `
         <div class="tab-header" style="background:${tab.color};">
           <span style="font-size:2rem;">${tab.emoji}</span>
@@ -401,15 +423,14 @@ function renderGroupTabs(m, sp, vp, ep, pp) {
         </div>
         ${content}
       `;
-      
+
       initTabStats(tab.id, sp, vp, ep, pp);
       tabDiv.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     });
-    
+
     tabsContainer.appendChild(tabDiv);
   });
 
-  // Render first tab content
   document.getElementById('tabContent').innerHTML = activeGroups[0].render();
   initTabStats(activeGroups[0].id, sp, vp, ep, pp);
   show("groupsTabSection");
@@ -425,16 +446,16 @@ function renderIssues(rawIssues) {
     const inlineBadge = document.getElementById("inlineIssuesBadge");
     const inlineCount = document.getElementById("inlineIssuesCount");
 
-    if (myIssues.length === 0) { 
-      hide("allIssuesSection"); 
+    if (myIssues.length === 0) {
+      hide("allIssuesSection");
       if (inlineBadge) inlineBadge.classList.add("hidden");
-      if (container) { container.classList.remove("blink-alert"); }
-      if (countBadge) { countBadge.classList.remove("badge-blink-alert"); }
-      return; 
+      if (container) container.classList.remove("blink-alert");
+      if (countBadge) countBadge.classList.remove("badge-blink-alert");
+      return;
     }
 
-    if (container) { container.classList.add("blink-alert"); }
-    if (countBadge) { countBadge.classList.add("badge-blink-alert"); }
+    if (container) container.classList.add("blink-alert");
+    if (countBadge) countBadge.classList.add("badge-blink-alert");
 
     var grouped = {};
     myIssues.forEach(function(issue){
@@ -504,12 +525,10 @@ function setRing(id, pct, circ) {
   var el = document.getElementById(id);
   if (el) el.style.strokeDashoffset = circ - (pct / 100) * circ;
 }
-
 function setProg(id, pct) {
   var el = document.getElementById(id);
   if (el) el.style.width = Math.min(Math.max(pct, 0), 100) + "%";
 }
-
 function after(ms, fn) { setTimeout(fn, ms); }
 
 /* ══════════════════ DOM HELPERS ══════════════════ */
@@ -519,13 +538,11 @@ function show(id) {
   el.classList.remove("hidden");
   if (el.style.display === "none") el.style.display = "";
 }
-
 function hide(id) {
   var el = document.getElementById(id);
   if (!el) return;
   el.classList.add("hidden");
 }
-
 function setText(id, val) {
   var el = document.getElementById(id);
   if (el) el.textContent = val;
@@ -536,26 +553,19 @@ function fmt(n) {
   var num = parseFloat(n);
   return isNaN(num) ? "0" : num.toLocaleString();
 }
-
 function fmtDate(d) {
   if (!d) return "";
   var dt = new Date(d);
   if (isNaN(dt.getTime())) return String(d);
   return dt.toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
 }
-
 function toggleIssueDesc(idx) {
   var desc = document.getElementById('issueDesc' + idx);
   var btn = document.getElementById('issueReadBtn' + idx);
   if (!desc || !btn) return;
   var isClamped = desc.classList.contains('clamped');
-  if (isClamped) {
-    desc.classList.remove('clamped');
-    btn.textContent = 'Read less ▴';
-  } else {
-    desc.classList.add('clamped');
-    btn.textContent = 'Read more ▾';
-  }
+  if (isClamped) { desc.classList.remove('clamped'); btn.textContent = 'Read less ▴'; }
+  else { desc.classList.add('clamped'); btn.textContent = 'Read more ▾'; }
 }
 
 /* ══════════════════ GLOBAL UPDATER ══════════════════ */
@@ -592,7 +602,7 @@ function initTabStats(type, sp, vp, ep, pp) {
       setProg("subsLimitBar",   limitPct);
     });
   }
-  
+
   if (type === "video") {
     var vw         = +(vp.totalVideoWatched                       || 0);
     var vpf        = +(vp.totalVideoWatchedPendingFromOthers      || 0);
@@ -700,13 +710,23 @@ function initTabStats(type, sp, vp, ep, pp) {
 /* ══════════════════ LOGOUT ══════════════════ */
 function logoutUser() {
   if (!confirm("Are you sure you want to logout?")) return;
-  localStorage.clear(); 
+  clearCache();
+  localStorage.clear();
   sessionStorage.clear();
   window.location.replace("signin.html");
 }
 
 /* ── KICK OFF ── */
 loadDashboard();
+
+/* Silent background refresh when tab becomes visible again */
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'visible') {
+    if (cacheAge() > 5 * 60 * 1000) {
+      loadDashboard();
+    }
+  }
+});
 </script>
 
 <!-- ── TAB RENDERER FUNCTIONS ── -->
