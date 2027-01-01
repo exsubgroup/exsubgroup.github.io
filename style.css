@@ -14310,3 +14310,66 @@ body.con-body .con-card {
     margin-bottom: 28px;
   }
 }
+
+/* ==========================================================================
+   32. HOW TO WORK — VIDEO TUTORIAL LINKS
+   ========================================================================== */
+.htw-video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--edge);
+  background: var(--rose);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  transition: transform .12s ease, box-shadow .12s ease;
+  white-space: nowrap;
+}
+.htw-video-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-sm);
+}
+.htw-video-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 0 var(--ink);
+}
+.htw-video-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 9px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.htw-video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--edge);
+  background: var(--rose);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.htw-video-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-sm);
+}
