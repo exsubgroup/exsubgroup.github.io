@@ -15,6 +15,24 @@
 <link rel="stylesheet" href="navbar.css">
 <link rel="stylesheet" href="style.css">
 <script src="bg-rotator.js"></script>
+<style>
+  .video-embed-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+  }
+  .video-embed-box iframe {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    border: 0 !important;
+    display: block !important;
+  }
+</style>
 </head>
 <body>
 
@@ -22,35 +40,34 @@
 <script src="navbar.js"></script>
 <script src="session-manager.js"></script>
 
-<main class="page-content relative z-10 pb-20 px-4">
+<main class="page-content relative z-10 pb-20 px-2 sm:px-4">
   <div class="max-w-[1200px] mx-auto pt-5">
 
     <!-- ═══════════ HEADER ═══════════ -->
-    <div class="nb-dashboard-header mb-10">
+    <div class="nb-dashboard-header mb-8 px-2 sm:px-0">
       <div class="nb-badge-container">
         <div class="nb-status-card nb-status-static">
           <span class="nb-card-icon">🎬</span>
           <span class="nb-card-title">Video Walkthroughs</span>
         </div>
       </div>
-      <h1 class="text-4xl font-black mt-8" style="color: var(--ink);">Video Tutorials</h1>
+      <h1 class="text-3xl sm:text-4xl font-black mt-6 sm:mt-8" style="color: var(--ink);">Video Tutorials</h1>
       <div class="text-sm mt-1" style="color: var(--muted);">
         Watch step-by-step guides to create your account, set up your channels, join groups, and manage settings.
       </div>
     </div>
 
     <!-- ═══════════ VIDEO TUTORIALS GRID ═══════════ -->
-    <div class="grid md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
       <!-- VIDEO 1: CREATE ACCOUNT -->
-      <div class="htw-step-card flex flex-col">
-        <div class="p-5 pb-0">
-          <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-[var(--edge)] bg-black shadow-sm">
+      <div class="htw-step-card flex flex-col overflow-hidden">
+        <div class="p-0 md:p-5 md:pb-0">
+          <div class="video-embed-box md:rounded-2xl md:border md:border-[var(--edge)] shadow-sm">
             <iframe
-              class="w-full h-full"
               src="https://www.youtube.com/embed/ZCoew5tOgfM"
               title="Create Your Account"
-              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
               loading="lazy">
@@ -85,14 +102,13 @@
       </div>
 
       <!-- VIDEO 2: SETUP ACCOUNT -->
-      <div class="htw-step-card flex flex-col">
-        <div class="p-5 pb-0">
-          <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-[var(--edge)] bg-black shadow-sm">
+      <div class="htw-step-card flex flex-col overflow-hidden">
+        <div class="p-0 md:p-5 md:pb-0">
+          <div class="video-embed-box md:rounded-2xl md:border md:border-[var(--edge)] shadow-sm">
             <iframe
-              class="w-full h-full"
               src="https://www.youtube.com/embed/70XKa1Ld42E"
               title="Setup Account"
-              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
               loading="lazy">
@@ -127,14 +143,13 @@
       </div>
 
       <!-- VIDEO 3: JOIN GROUP -->
-      <div class="htw-step-card flex flex-col">
-        <div class="p-5 pb-0">
-          <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-[var(--edge)] bg-black shadow-sm">
+      <div class="htw-step-card flex flex-col overflow-hidden">
+        <div class="p-0 md:p-5 md:pb-0">
+          <div class="video-embed-box md:rounded-2xl md:border md:border-[var(--edge)] shadow-sm">
             <iframe
-              class="w-full h-full"
               src="https://www.youtube.com/embed/ad4epWJFqcw"
               title="Join Group"
-              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
               loading="lazy">
@@ -169,14 +184,13 @@
       </div>
 
       <!-- VIDEO 4: OTHER SETTINGS & UNSUB CHECK -->
-      <div class="htw-step-card flex flex-col">
-        <div class="p-5 pb-0">
-          <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-[var(--edge)] bg-black shadow-sm">
+      <div class="htw-step-card flex flex-col overflow-hidden">
+        <div class="p-0 md:p-5 md:pb-0">
+          <div class="video-embed-box md:rounded-2xl md:border md:border-[var(--edge)] shadow-sm">
             <iframe
-              class="w-full h-full"
               src="https://www.youtube.com/embed/aVyG7p6P0nw"
               title="Other Settings and Unsub Check"
-              frameborder="0"
+              referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
               loading="lazy">
