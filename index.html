@@ -549,23 +549,22 @@
 
       /* ── Logged-in check ── */
       function isUserLoggedIn() {
-        const username = localStorage.getItem("username") || sessionStorage.getItem("username");
-        const password = localStorage.getItem("password");
         const usercode = localStorage.getItem("usercode");
-        return !!(username && password && usercode);
+        const username = localStorage.getItem("username") || sessionStorage.getItem("username");
+        return !!(usercode && username);
       }
 
       function isSessionValid() {
-        const loginTime = localStorage.getItem("loginTime");
+        const loginTime = localStorage.getItem("loginTime") || sessionStorage.getItem("loginTime");
         if (!loginTime) return false;
         const SESSION_DURATION = 12 * 60 * 60 * 1000;
-        return (Date.now() - parseInt(loginTime)) < SESSION_DURATION;
+        return (Date.now() - parseInt(loginTime, 10)) < SESSION_DURATION;
       }
 
       function isRememberMeValid() {
         const rememberExpiry = localStorage.getItem("rememberExpiry");
         if (!rememberExpiry) return true;
-        return Date.now() < parseInt(rememberExpiry);
+        return Date.now() < parseInt(rememberExpiry, 10);
       }
 
       function clearAllStorage() {
@@ -575,6 +574,7 @@
         localStorage.removeItem("loginTime");
         localStorage.removeItem("rememberExpiry");
         sessionStorage.removeItem("username");
+        sessionStorage.removeItem("loginTime");
         Object.keys(localStorage).forEach(key => {
           if (key.startsWith("loginAttempts_")) localStorage.removeItem(key);
           if (key.startsWith("loginAttemptsTime_")) localStorage.removeItem(key);
@@ -585,19 +585,14 @@
       const KEY_SEEN_VERSION = "exsub_seen_version";
 
       function shouldShowConstruction() {
-        // 1. Manual flag in <head> wins
         if (window.__UNDER_CONSTRUCTION__ === true) return true;
 
-        // 2. Bump version when you push an update. Logged-out visitors
-        //    who have an older "seen version" get the construction page
-        //    once — then we mark the current version as seen.
         const latest = window.__APP_VERSION__ || null;
         if (!latest) return false;
 
         let seen = null;
         try { seen = localStorage.getItem(KEY_SEEN_VERSION); } catch (e) {}
         if (seen && seen !== latest) {
-          // They've seen an older version — show construction
           return true;
         }
         return false;
@@ -624,7 +619,6 @@
 
         /* 2. Logged-out users — construction guard */
         if (shouldShowConstruction()) {
-          // Mark seen BEFORE redirect so a single refresh clears it
           markVersionSeen();
           window.location.replace("construction.html");
           return;

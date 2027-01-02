@@ -70,6 +70,7 @@
       </div>
     </div>
   </nav>
+
 <!-- ══════════════════ LOGIN ══════════════════ -->
 <section class="auth-shell">
   <div class="auth-wrap">
@@ -202,11 +203,20 @@ passwordInput.addEventListener("input", () => {
    SAVE MEMBER
    ══════════════════════════════════════════════════════════════ */
 function saveMember(member, password, remember) {
+  // Always store identity + session timestamp (this is what index.html checks)
+  localStorage.setItem("usercode", member.usercode);
+  localStorage.setItem("username", member.username);
+  localStorage.setItem("loginTime", Date.now());
+
+  // Remember Me → keep password + set expiry; otherwise don't store password
   if (remember) {
-    localStorage.setItem("username", member.username);
     localStorage.setItem("password", password);
+    localStorage.setItem("rememberExpiry", Date.now() + 30 * 24 * 60 * 60 * 1000);
+  } else {
+    localStorage.removeItem("password");
+    localStorage.removeItem("rememberExpiry");
   }
-  localStorage.setItem("usercode",                    member.usercode);
+
   localStorage.setItem("status",                      member.accountStatus);
   localStorage.setItem("profilePicture",              member.profilePicture || "");
   localStorage.setItem("bio",                         member.bio || "");
@@ -234,7 +244,7 @@ function saveMember(member, password, remember) {
    ══════════════════════════════════════════════════════════════ */
 function clearSession() {
   const keys = [
-    "username", "password", "usercode", "status",
+    "username", "password", "usercode", "status", "loginTime", "rememberExpiry",
     "profilePicture", "bio", "whatsappNumber", "facebookId",
     "dateOfJoin", "country", "accountCompleted",
     "inSubscribersWork", "inVideoTaskWork", "inWatchtimeWork", "inLikeAndCommentWork",
@@ -244,6 +254,8 @@ function clearSession() {
     "memberData"
   ];
   keys.forEach(k => localStorage.removeItem(k));
+  sessionStorage.removeItem("username");
+  sessionStorage.removeItem("loginTime");
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -273,12 +285,15 @@ function showBannedAlert() {
 window.addEventListener("load", () => {
   const savedUsername = localStorage.getItem("username");
   const savedPassword = localStorage.getItem("password");
+  const rememberExpiry = localStorage.getItem("rememberExpiry");
 
   if (savedUsername) {
     usernameInput.value = savedUsername;
     document.getElementById("rememberMe").checked = true;
   }
-  if (savedPassword) {
+
+  // Only pre-fill password if Remember Me is still valid
+  if (savedPassword && rememberExpiry && Date.now() < parseInt(rememberExpiry, 10)) {
     passwordInput.value = savedPassword;
   }
 });
@@ -327,6 +342,10 @@ loginForm.addEventListener("submit", async e => {
       }
 
       saveMember(data.member, password, rememberMe);
+
+      // Session-scoped copies so index.html can detect login even without Remember Me
+      sessionStorage.setItem("username", data.member.username);
+      sessionStorage.setItem("loginTime", Date.now());
 
       if (data.member && data.member.usercode) {
         sessionManager.createSession(data.member.usercode, data.member.username);

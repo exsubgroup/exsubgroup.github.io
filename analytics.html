@@ -739,28 +739,28 @@ function renderSubscribersTab(sp) {
       <div class="lg:col-span-2 space-y-6">
         <div class="tab-content-panel">
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+            <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Subscribers Gained</div>
               <div id="subsTotal" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
-              <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Channels You Subbed</div>
+               <div class="mem-stat-box">
+              <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Subscribed Channels</div>
               <div id="subsDone" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
-              <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">You Unsubscribed</div>
+                <div class="mem-stat-box">
+              <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Unsubscribed</div>
               <div id="subsUnsubByYou" class="text-3xl font-black mt-1 text-red-600">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
-              <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Pending Actions Out</div>
+               <div class="mem-stat-box">
+              <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Pending Tasks</div>
               <div id="subsPendOut" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+                <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Unsubbed By Others</div>
               <div id="subsUnsubByOthers" class="text-3xl font-black mt-1 text-red-500">0</div>
             </div>
-            <div class="bg-[#EBE492] border-2 border-[#211F1F] p-4 rounded-xl">
-              <div class="text-[11px] font-black uppercase tracking-wider text-[#211F1F]">Pending Requests In</div>
+             <div class="mem-stat-box">
+              <div class="text-[11px] font-black uppercase tracking-wider text-[#211F1F]">Queued Subscribers</div>
               <div id="subsPendIn" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
           </div>
@@ -811,23 +811,23 @@ function renderVideoTab(vp) {
       <div class="lg:col-span-2 space-y-6">
         <div class="tab-content-panel">
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Total Watched</div>
               <div id="videoWatched" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#EBE492] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-[#211F1F]">Pending From Others</div>
               <div id="videoPendIn" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Pending By You</div>
               <div id="videoPendOut" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+          <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Your Rejections</div>
               <div id="videoYourRejects" class="text-3xl font-black mt-1 text-red-600">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl col-span-2 sm:col-span-1">
+              <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Others Rejections</div>
               <div id="videoOthersRejects" class="text-3xl font-black mt-1 text-orange-600">0</div>
             </div>
@@ -865,11 +865,11 @@ function renderPlaylistTab(pp) {
       <div class="lg:col-span-2 space-y-6">
         <div class="tab-content-panel">
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Playlists Completed</div>
               <div id="playlistWatched" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Pending Outbound</div>
               <div id="playlistPendOut" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
@@ -877,7 +877,7 @@ function renderPlaylistTab(pp) {
               <div class="text-[11px] font-black uppercase tracking-wider text-[#211F1F]">Pending Inbound</div>
               <div id="playlistPendIn" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Cheating Stripped (You)</div>
               <div id="playlistCheatByYou" class="text-3xl font-black mt-1 text-red-600">0</div>
             </div>
@@ -929,27 +929,27 @@ function renderEngagementTab(ep) {
       <div class="lg:col-span-2 space-y-6">
         <div class="tab-content-panel">
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Interactions Received</div>
               <div id="engageTotal" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Interactions Given</div>
               <div id="engageDone" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Removed By You</div>
               <div id="engageDeletedByYou" class="text-3xl font-black mt-1 text-red-500">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Removed By Others</div>
               <div id="engageDeletedByOthers" class="text-3xl font-black mt-1 text-red-600">0</div>
             </div>
-            <div class="bg-[#F5F4EB] border-2 border-[#211F1F] p-4 rounded-xl">
+               <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-gray-600">Pending Outbound</div>
               <div id="engagePendOut" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
-            <div class="bg-[#EBE492] border-2 border-[#211F1F] p-4 rounded-xl">
+            <div class="mem-stat-box">
               <div class="text-[11px] font-black uppercase tracking-wider text-[#211F1F]">Pending Inbound</div>
               <div id="engagePendIn" class="text-3xl font-black mt-1 text-[#211F1F]">0</div>
             </div>
